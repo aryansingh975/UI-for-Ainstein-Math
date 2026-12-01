@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AInstein Mockup — Real-Notebook Persistent Strikethrough History</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=JetBrains+Mono:wght@400;600;700&family=Patrick+Hand&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .font-pen {
+      font-family: 'Patrick Hand', 'Caveat', cursive, sans-serif;
+    }
+    .font-mono-math {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .notebook-header-band {
+      background-color: #fdfcf7;
+      background-image: linear-gradient(90deg, transparent 54px, #fca5a5 55px, #fca5a5 56px, transparent 57px);
+    }
+    .notebook-clean-sheet {
+      background-color: #fdfcf7;
+      background-image:
+        linear-gradient(90deg, transparent 54px, #fca5a5 55px, #fca5a5 56px, transparent 57px),
+        linear-gradient(#e2e8f0 1px, transparent 1px);
+      background-size: 100% 100%, 100% 30px;
+      line-height: 30px;
+    }
+    .ink-student {
+      color: #0f2b5c;
+    }
+    .highlight-marker {
+      background: linear-gradient(104deg, rgba(254, 240, 138, 0.9) 0%, rgba(253, 224, 71, 0.85) 100%);
+      padding: 0.05rem 0.45rem;
+      border-radius: 4px;
+    }
+    /* Authentic hand-drawn pen strike-through */
+    .pen-strike {
+      position: relative;
+      display: inline-block;
+      color: #64748b;
+    }
+    .pen-strike::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      top: 52%;
+      height: 2.5px;
+      background: rgba(220, 38, 38, 0.78);
+      border-radius: 2px;
+      transform: rotate(-1.2deg);
+    }
+    /* Double-slash school-notebook neat cut style */
+    .pen-double-strike {
+      position: relative;
+      display: inline-block;
+      color: #94a3b8;
+    }
+    .pen-double-strike::before,
+    .pen-double-strike::after {
+      content: '';
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      height: 1.8px;
+      background: rgba(185, 28, 28, 0.7);
+      border-radius: 2px;
+    }
+    .pen-double-strike::before {
+      top: 46%;
+      transform: rotate(-0.8deg);
+    }
+    .pen-double-strike::after {
+      top: 56%;
+      transform: rotate(-1.5deg);
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-800 antialiased h-screen flex flex-col overflow-hidden">
+
+  <!-- TOP DESIGN CONTROLS BAR -->
+  <header class="bg-slate-900 text-white px-4 py-2.5 border-b border-slate-700 shrink-0">
+    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-sm font-extrabold tracking-tight flex items-center gap-2">
+          <span>📓</span> Real-Notebook Persistent Strikethrough Mockup
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+            Visual Preview
+          </span>
+        </h1>
+        <p class="text-[11px] text-slate-400">
+          Crossed-out mistakes &amp; step-jumps stay permanently in your notebook above the corrected steps (until Reset).
+        </p>
+      </div>
+
+      <!-- Live View Toggle -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-[11px] font-bold text-indigo-300 bg-indigo-500/20 border border-indigo-400/30 px-2.5 py-1 rounded-lg">
+          ✨ Unified Style: Cut: text + (annotation)
+        </span>
+
+        <button
+          onclick="toggleMistakesVisibility()"
+          id="btn-toggle-mistakes"
+          class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-slate-200 cursor-pointer transition"
+        >
+          👁️ Hide Cuts (Clean View)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN COMPARISON AREA -->
+  <main class="flex-1 min-h-0 max-w-[1600px] w-full mx-auto p-3 grid grid-cols-1 lg:grid-cols-12 gap-3 overflow-hidden">
+
+    <!-- LEFT: LIVE INTERACTIVE NOTEBOOK (NEW IDEA) -->
+    <section class="lg:col-span-8 bg-white rounded-xl border border-slate-300 shadow-lg flex flex-col min-h-0 overflow-hidden">
+      <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-extrabold text-indigo-950">✨ Proposed Behavior — Persistent Real Notebook</span>
+          <span class="text-[10px] font-semibold text-slate-500">(Try adding mistakes or right steps below!)</span>
+        </div>
+        <button
+          onclick="resetDemo()"
+          class="text-[11px] font-bold text-slate-600 hover:text-rose-600 px-2 py-0.5 rounded border border-slate-200 bg-white cursor-pointer"
+        >
+          ↺ Reset Page
+        </button>
+      </div>
+
+      <!-- Pinned Question Band (Option 2B) -->
+      <div class="notebook-header-band shrink-0 border-b border-indigo-200/80 relative">
+        <div class="absolute left-0 top-3 w-[54px] flex justify-center select-none">
+          <span class="text-[11px] font-extrabold text-rose-700 bg-rose-50 border border-rose-200/80 px-1.5 py-0.5 rounded">Q2</span>
+        </div>
+        <div class="pl-16 pr-4 pt-2 pb-2">
+          <div class="text-[11px] text-slate-500 font-mono-math flex items-center gap-2 mb-0.5">
+            <span class="font-bold text-slate-600">Date: Nov 26, 2026</span>
+            <span>•</span>
+            <span class="font-bold text-indigo-900">Algebra Play • Class 8</span>
+          </div>
+          <p class="font-serif text-[14px] text-slate-800 leading-relaxed">
+            Mother is 5 times her daughter's present age. After 6 years, the mother will be 3 times her daughter's age. Find the present age of daughter.
+          </p>
+        </div>
+      </div>
+
+      <!-- Scrollable Ruled Notebook Body -->
+      <div id="notebook-body" class="notebook-clean-sheet flex-1 min-h-0 overflow-y-auto custom-scrollbar pl-16 pr-4 pt-2 pb-6 space-y-3">
+
+        <!-- SECTION 1: GIVEN -->
+        <div>
+          <h3 class="font-pen text-xl font-extrabold text-indigo-950">Given :</h3>
+          <div id="section-given" class="space-y-0.5 font-pen text-lg ink-student"></div>
+        </div>
+
+        <!-- SECTION 2: TO FIND -->
+        <div>
+          <h3 class="font-pen text-xl font-extrabold text-indigo-950">To Find :</h3>
+          <div id="section-goal" class="space-y-0.5 font-pen text-lg ink-student"></div>
+        </div>
+
+        <!-- SECTION 3: CALCULATION -->
+        <div>
+          <h3 class="font-pen text-xl font-extrabold text-indigo-950 flex items-center gap-2">
+            <span>Calculation :</span>
+            <span class="text-[10px] font-sans font-bold text-indigo-600 bg-indigo-50 px-1.5 py-0.2 rounded-md border border-indigo-200/60">
+              Chronological Notebook Ink
+            </span>
+          </h3>
+          <div id="section-calc" class="space-y-1 font-pen text-lg ink-student"></div>
+        </div>
+
+      </div>
+
+      <!-- Interactive Demo Action Dock -->
+      <div class="bg-slate-50 border-t border-slate-200 px-3.5 py-2.5 shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Simulate Next Turn:</span>
+          <button
+            onclick="addStep('wrong', '5x - 6 = 3x + 18', 'Mistake: Sign error')"
+            class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold cursor-pointer transition"
+          >
+            + Wrong Equation
+          </button>
+          <button
+            onclick="addStep('jump', '6 years', 'Step Jump')"
+            class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer transition"
+          >
+            + Step Jump ('6 years')
+          </button>
+          <button
+            onclick="addStep('right', '2x = 12 => x = 6', 'Verified')"
+            class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition shadow-2xs"
+          >
+            + Right Step
+          </button>
+        </div>
+        <span class="text-[11px] text-slate-500">Notice: Wrong lines stay crossed out above the right step!</span>
+      </div>
+    </section>
+
+    <!-- RIGHT: SIDE-BY-SIDE COMPARISON & IMPLEMENTATION NOTES -->
+    <aside class="lg:col-span-4 flex flex-col gap-3 min-h-0 overflow-y-auto custom-scrollbar">
+
+      <!-- Comparison Card -->
+      <div class="bg-white rounded-xl border border-slate-300 p-3.5 space-y-3 shadow-xs">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
+          <span>🔄</span> Current vs. Real-Notebook Behavior
+        </h2>
+
+        <div class="p-2.5 rounded-lg bg-rose-50/70 border border-rose-200 text-xs space-y-1">
+          <p class="font-bold text-rose-900">❌ Current Behavior (Temporary Draft)</p>
+          <p class="text-rose-800 leading-relaxed">
+            When you type <code class="bg-white px-1 rounded">6 years</code> prematurely, it appears as <span class="line-through text-slate-500">Draft: 6 years</span>. As soon as you enter the correct step next, that crossed-out line <strong>disappears completely</strong>.
+          </p>
+        </div>
+
+        <div class="p-2.5 rounded-lg bg-emerald-50/70 border border-emerald-200 text-xs space-y-1">
+          <p class="font-bold text-emerald-950">✅ New Real-Notebook Behavior</p>
+          <p class="text-emerald-900 leading-relaxed">
+            Every attempt stays permanently in the notebook order just like real pen-on-paper: wrong steps remain gently <strong>crossed out with a red pen cut</strong> right above your corrected attempt, giving teachers &amp; students an authentic trail of how they got the answer!
+          </p>
+        </div>
+      </div>
+
+      <!-- Unified Design Details -->
+      <div class="bg-white rounded-xl border border-slate-300 p-3.5 space-y-2.5 shadow-xs text-xs">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-800">🎨 Unified Cut Style</h2>
+        <div class="space-y-2 text-slate-600 leading-relaxed">
+          <p>
+            <strong class="text-slate-900">Cut Prefix + Bold Pen Slash (from Style B):</strong> Each mistake keeps the clear <code class="text-rose-600 font-bold">Cut:</code> prefix and red pen slash across the entry (e.g. <span class="font-mono-math text-[10px] text-rose-500 font-bold">Cut:</span> <span class="pen-strike font-pen">6 years</span>).
+          </p>
+          <p>
+            <strong class="text-slate-900">Clean Margin Annotation (from Style A):</strong> Followed by a quiet italic note without heavy pill boxes — <span class="italic text-rose-600">(Incomplete)</span> or <span class="italic text-amber-700">(Step Jump)</span>.
+          </p>
+          <p>
+            <strong class="text-slate-900">Optional "Clean View" Toggle:</strong> Lets the student temporarily hide crossed-out lines when reviewing their final neat proof, without erasing history.
+          </p>
+        </div>
+      </div>
+
+      <!-- How We Will Implement It -->
+      <div class="bg-slate-800 text-slate-100 rounded-xl border border-slate-700 p-3.5 space-y-2 text-xs">
+        <h2 class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">🛠️ Technical Implementation</h2>
+        <ul class="space-y-1.5 text-slate-300 list-disc pl-4 leading-relaxed">
+          <li><strong>Zero backend changes needed:</strong> <code class="text-indigo-300">session.history</code> already preserves every turn in order with <code class="text-indigo-300">node_id</code>, <code class="text-indigo-300">verdict</code>, and <code class="text-indigo-300">is_correct</code>.</li>
+          <li><strong>Phase grouping in <code class="text-indigo-300">LiveSolutionNotebook.jsx</code>:</strong> Render turns from <code class="text-indigo-300">session.history</code> chronologically inside Given, To Find, and Calculation instead of replacing <code class="text-indigo-300">lastAttemptedInput</code>.</li>
+          <li><strong>Step numbering:</strong> Only accepted steps increment <code class="text-indigo-300">Step 1, Step 2...</code>; crossed-out lines stay unnumbered in sequence until <code class="text-indigo-300">↺ Reset</code> clears history.</li>
+        </ul>
+      </div>
+
+    </aside>
+  </main>
+
+  <script>
+    let hideMistakes = false;
+
+    const initialState = {
+      given: [
+        { kind: 'wrong', text: 'mother age = 5', tag: 'Incomplete' },
+        { kind: 'right', text: 'Mother is 5 times daughter\'s age; after 6 yrs 3 times', label: 'Verified Givens' }
+      ],
+      goal: [
+        { kind: 'wrong', text: '6 years', tag: 'Premature Answer' },
+        { kind: 'right', text: 'Present age of daughter', label: 'Required Value' }
+      ],
+      calc: [
+        { kind: 'right', text: 'mother = 5x' },
+        { kind: 'jump', text: '6 years', tag: 'Step Jump' },
+        { kind: 'right', text: 'x + 6 and 5x + 6' },
+        { kind: 'wrong', text: '5x + 6 = 3x + 6', tag: 'Forgot to multiply 6 by 3' },
+        { kind: 'right', text: '5x + 6 = 3(x + 6)' }
+      ]
+    };
+
+    let state = JSON.parse(JSON.stringify(initialState));
+
+    function toggleMistakesVisibility() {
+      hideMistakes = !hideMistakes;
+      const btn = document.getElementById('btn-toggle-mistakes');
+      btn.textContent = hideMistakes ? '👁️ Show Crossed-Out Cuts' : '👁️ Hide Cuts (Clean View)';
+      btn.className = hideMistakes
+        ? 'px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 border border-amber-500 text-[11px] font-bold text-white cursor-pointer transition'
+        : 'px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-bold text-slate-200 cursor-pointer transition';
+      render();
+    }
+
+    function renderWrongRow(item) {
+      if (hideMistakes) return '';
+      const isJump = item.kind === 'jump';
+      return `
+        <div class="flex items-center gap-2.5 flex-wrap opacity-85">
+          <span class="font-mono-math text-[10px] text-rose-500 font-bold">Cut:</span>
+          <span class="pen-strike text-[17px] font-pen tracking-wide">${item.text}</span>
+          <span class="font-sans text-[10px] italic ${isJump ? 'text-amber-700/85' : 'text-rose-600/80'}">
+            (${item.tag || 'crossed out'})
+          </span>
+        </div>
+      `;
+    }
+
+    function render() {
+      // Given
+      document.getElementById('section-given').innerHTML = state.given.map(item => {
+        if (item.kind !== 'right') return renderWrongRow(item);
+        return `
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-bold text-indigo-900">• ${item.label}</span>
+            <span>=</span>
+            <span class="highlight-marker font-bold text-indigo-950">${item.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Goal
+      document.getElementById('section-goal').innerHTML = state.goal.map(item => {
+        if (item.kind !== 'right') return renderWrongRow(item);
+        return `
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="font-bold text-indigo-900">• ${item.label}</span>
+            <span>=</span>
+            <span class="px-2 py-0.2 rounded-lg bg-indigo-50/70 border border-indigo-200/70 text-indigo-950 font-bold">${item.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Calc (only increment Step N for right steps)
+      let stepCounter = 0;
+      document.getElementById('section-calc').innerHTML = state.calc.map(item => {
+        if (item.kind !== 'right') return renderWrongRow(item);
+        stepCounter += 1;
+        return `
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="font-mono-math text-[11px] text-slate-400 font-bold">Step ${stepCounter}:</span>
+            <span class="bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm">${item.text}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addStep(kind, text, tag) {
+      state.calc.push({ kind, text, tag });
+      render();
+      const body = document.getElementById('notebook-body');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function resetDemo() {
+      state = JSON.parse(JSON.stringify(initialState));
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -63,10 +63,48 @@ function TypewriterText({ text, speed = 25, onComplete, cursorSymbol = "✒️",
       }
     }, speed);
 
-    return () => clearInterval(interval);
+    const renderCutLine = (cut) => {
+    if (hideCuts) return null;
+    return (
+      <div key={cut.key} className="flex items-center gap-2.5 flex-wrap opacity-85 animate-stage-appear">
+        <span className="font-mono-math text-[10px] text-rose-500 font-bold">Cut:</span>
+        <span className="strikethrough-line text-lg sm:text-xl text-slate-400 font-pen tracking-wide font-medium">
+          {cut.text}
+        </span>
+        <span
+          className={`font-sans text-[10px] italic ${
+            cut.isJump ? 'text-amber-700/85' : 'text-rose-600/80'
+          }`}
+        >
+          ({cut.annotation})
+        </span>
+      </div>
+    );
+  };
+
+  return () => clearInterval(interval);
   }, [text, speed]);
 
   const visibleText = text ? text.slice(0, displayedLength) : '';
+
+  const renderCutLine = (cut) => {
+    if (hideCuts) return null;
+    return (
+      <div key={cut.key} className="flex items-center gap-2.5 flex-wrap opacity-85 animate-stage-appear">
+        <span className="font-mono-math text-[10px] text-rose-500 font-bold">Cut:</span>
+        <span className="strikethrough-line text-lg sm:text-xl text-slate-400 font-pen tracking-wide font-medium">
+          {cut.text}
+        </span>
+        <span
+          className={`font-sans text-[10px] italic ${
+            cut.isJump ? 'text-amber-700/85' : 'text-rose-600/80'
+          }`}
+        >
+          ({cut.annotation})
+        </span>
+      </div>
+    );
+  };
 
   return (
     <span className="inline-flex items-center flex-wrap">
@@ -174,6 +212,109 @@ export default function LiveSolutionNotebook({
   const calcSteps = trail.filter(
     (t) => t.nodeId !== 'given_extraction' && t.nodeId !== 'goal_extraction' && t.nodeId !== 'start'
   );
+
+  // Toggle to temporarily hide crossed-out lines without erasing history
+  const [hideCuts, setHideCuts] = useState(false);
+
+  const getCutAnnotation = (turn) => {
+    const v = (turn?.verdict || '').toUpperCase();
+    if (v === 'STEP_JUMP') return 'Step Jump';
+    if (v === 'EXTRACTION_REQUIRED') return 'Premature Calculation';
+    if (v === 'METHOD_LOCKED') return 'Different Method';
+    if (v === 'MISCONCEPTION') return 'Concept Trap';
+    if (v === 'WRONG_CLAIM' || v === 'WRONG_ANSWER' || v === 'CONCLUSION_WRONG') return 'Math Mistake';
+    if (v === 'PARTIAL_EXTRACTION') return 'Incomplete';
+    if (v === 'GARBAGE' || v === 'UNPARSED') return 'Not Recognized';
+    return 'Crossed Out';
+  };
+
+  // Build chronological notebook items from session.history (persistent real-notebook trail)
+  const { givenCuts, goalCuts, calcTimeline, cutTurnsCount } = useMemo(() => {
+    const gCuts = [];
+    const glCuts = [];
+    const cTimeline = [];
+    let cutsCount = 0;
+    let trailIdx = 0;
+    let stepNum = 0;
+
+    for (let i = 0; i < history.length; i++) {
+      const turn = history[i];
+      if (!turn || !turn.input) continue;
+      const v = (turn.verdict || '').toUpperCase();
+      const phase =
+        turn.node_id === 'given_extraction'
+          ? 'given'
+          : turn.node_id === 'goal_extraction'
+          ? 'goal'
+          : 'calc';
+
+      if (turn.is_correct) {
+        if (phase === 'calc' && v !== 'WORKING') {
+          if (v === 'MULTI_STEP_ACCEPT') {
+            // Compound input may span multiple trail entries
+            let matchedAny = false;
+            while (trailIdx < calcSteps.length) {
+              const s = calcSteps[trailIdx];
+              stepNum += 1;
+              cTimeline.push({ kind: 'step', stepNum, input: s.input, key: `step-${i}-${trailIdx}` });
+              trailIdx += 1;
+              matchedAny = true;
+              if (!turn.input.includes(s.input)) break;
+            }
+            if (!matchedAny) {
+              stepNum += 1;
+              cTimeline.push({ kind: 'step', stepNum, input: turn.input, key: `step-${i}` });
+            }
+          } else {
+            const trailEntry = trailIdx < calcSteps.length ? calcSteps[trailIdx] : null;
+            if (trailEntry) trailIdx += 1;
+            stepNum += 1;
+            cTimeline.push({
+              kind: 'step',
+              stepNum,
+              input: trailEntry ? trailEntry.input : turn.input,
+              key: `step-${i}`
+            });
+          }
+        }
+        continue;
+      }
+
+      // Skip showing partial extraction as a cut when it helped advance extraction
+      if (v === 'PARTIAL_EXTRACTION') continue;
+
+      cutsCount += 1;
+      const cutItem = {
+        kind: 'cut',
+        text: turn.input,
+        annotation: getCutAnnotation(turn),
+        isJump: v === 'STEP_JUMP' || v === 'EXTRACTION_REQUIRED',
+        key: `cut-${i}`
+      };
+
+      if (phase === 'given') {
+        gCuts.push(cutItem);
+      } else if (phase === 'goal') {
+        glCuts.push(cutItem);
+      } else {
+        cTimeline.push(cutItem);
+      }
+    }
+
+    // Safety fallback for any remaining trail steps
+    while (trailIdx < calcSteps.length) {
+      stepNum += 1;
+      cTimeline.push({
+        kind: 'step',
+        stepNum,
+        input: calcSteps[trailIdx].input,
+        key: `trail-extra-${trailIdx}`
+      });
+      trailIdx += 1;
+    }
+
+    return { givenCuts: gCuts, goalCuts: glCuts, calcTimeline: cTimeline, cutTurnsCount: cutsCount };
+  }, [history, calcSteps]);
 
   // Section visibility:
   // 1. Given: always visible
@@ -368,8 +509,9 @@ export default function LiveSolutionNotebook({
     return "Focus on the key relationships given in the problem statement.";
   }, [session?.hint, session?.hints, stepResult?.hint]);
 
-  // Auto-scroll notebook canvas: reset to top when switching problems
+  // Auto-scroll notebook canvas & reset cut visibility when switching problems
   useEffect(() => {
+    setHideCuts(false);
     if (scrollRef.current) {
       scrollRef.current.scrollTop = 0;
     }
@@ -381,6 +523,25 @@ export default function LiveSolutionNotebook({
       tutorFeedRef.current.scrollTop = tutorFeedRef.current.scrollHeight;
     }
   }, [history.length, isErrorState, jevMessage, isChecking, isCompleted, showHint]);
+
+  const renderCutLine = (cut) => {
+    if (hideCuts) return null;
+    return (
+      <div key={cut.key} className="flex items-center gap-2.5 flex-wrap opacity-85 animate-stage-appear">
+        <span className="font-mono-math text-[10px] text-rose-500 font-bold">Cut:</span>
+        <span className="strikethrough-line text-lg sm:text-xl text-slate-400 font-pen tracking-wide font-medium">
+          {cut.text}
+        </span>
+        <span
+          className={`font-sans text-[10px] italic ${
+            cut.isJump ? 'text-amber-700/85' : 'text-rose-600/80'
+          }`}
+        >
+          ({cut.annotation})
+        </span>
+      </div>
+    );
+  };
 
   return (
     <div className="flex-1 min-w-0 flex flex-col lg:flex-row h-full min-h-0 items-stretch overflow-hidden">
@@ -413,6 +574,20 @@ export default function LiveSolutionNotebook({
                 <span className="font-semibold text-slate-500 truncate max-w-[220px] hidden sm:inline">
                   {problem?.title || ''}
                 </span>
+                {cutTurnsCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setHideCuts((prev) => !prev)}
+                    className={`text-[10px] font-sans font-bold px-2 py-0.5 rounded border transition cursor-pointer ${
+                      hideCuts
+                        ? 'bg-amber-600 text-white border-amber-500 hover:bg-amber-700'
+                        : 'bg-rose-50/80 text-rose-700 border-rose-200/80 hover:bg-rose-100'
+                    }`}
+                    title={hideCuts ? 'Show crossed-out attempts' : 'Hide crossed-out attempts for a clean view'}
+                  >
+                    {hideCuts ? `👁️ Show Cuts (${cutTurnsCount})` : `👁️ Hide Cuts (${cutTurnsCount})`}
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setIsQuestionCompact((prev) => !prev)}
@@ -449,6 +624,9 @@ export default function LiveSolutionNotebook({
             </h3>
 
             <div className="space-y-0.5 font-pen text-base sm:text-lg ink-student">
+              {/* Persistent Crossed-Out Attempts in Given Phase */}
+              {givenCuts.map((cut) => renderCutLine(cut))}
+
               {givensList.map((g, idx) => (
                 <div key={idx} className="flex items-center gap-2.5 flex-wrap">
                   <span className="font-bold text-indigo-900">• {g.label}</span>
@@ -487,21 +665,6 @@ export default function LiveSolutionNotebook({
                   />
                 </div>
               )}
-
-              {/* Error Strike-Through in Given Phase */}
-              {isGivenActive && isErrorState && lastAttemptedInput && (
-                <div className="space-y-1 animate-stage-appear pt-0.5">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono-math text-[11px] text-rose-500 font-bold">Draft:</span>
-                    <span className="strikethrough-line text-lg sm:text-xl text-slate-400 font-pen tracking-wide font-medium">
-                      {lastAttemptedInput}
-                    </span>
-                    <span className="text-[10px] font-sans font-bold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.2 rounded-full ml-1">
-                      ✗ crossed out
-                    </span>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
 
@@ -516,6 +679,11 @@ export default function LiveSolutionNotebook({
                   </span>
                 )}
               </h3>
+
+              {/* Persistent Crossed-Out Attempts in To Find Phase */}
+              <div className="space-y-0.5 font-pen text-base sm:text-lg ink-student">
+                {goalCuts.map((cut) => renderCutLine(cut))}
+              </div>
 
               <div className="font-pen text-base sm:text-lg ink-student flex items-center gap-2.5 flex-wrap">
                 <span className="font-bold text-indigo-900">• Required Value</span>
@@ -553,21 +721,6 @@ export default function LiveSolutionNotebook({
                   />
                 </div>
               )}
-
-              {/* Error Strike-Through in To Find Phase */}
-              {isGoalActive && isErrorState && lastAttemptedInput && (
-                <div className="space-y-1 animate-stage-appear pt-0.5">
-                  <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="font-mono-math text-[11px] text-rose-500 font-bold">Draft:</span>
-                    <span className="strikethrough-line text-lg sm:text-xl text-slate-400 font-pen tracking-wide font-medium">
-                      {lastAttemptedInput}
-                    </span>
-                    <span className="text-[10px] font-sans font-bold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.2 rounded-full ml-1">
-                      ✗ crossed out
-                    </span>
-                  </div>
-                </div>
-              )}
             </div>
           )}
 
@@ -582,27 +735,32 @@ export default function LiveSolutionNotebook({
               </h3>
 
               <div className="space-y-1.5 font-pen text-base sm:text-lg ink-student">
-                {/* Render Verified Steps Line by Line */}
-                {calcSteps.map((step, idx) => (
-                  <div key={idx} className="flex items-center gap-3 flex-wrap">
-                    <span className="font-mono-math text-[11px] text-slate-400 font-bold">Step {idx + 1}:</span>
-                    {animatingStepInput && step.input === animatingStepInput ? (
-                      <span className="bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm">
-                        <TypewriterText
-                          text={step.input}
-                          speed={typeSpeed}
-                          playSound={playPencilSound}
-                          onComplete={() => setAnimatingStepInput(null)}
+                {/* Render Chronological Calculation Steps & Persistent Crossed-Out Cuts */}
+                {calcTimeline.map((item) => {
+                  if (item.kind === 'cut') {
+                    return renderCutLine(item);
+                  }
+                  return (
+                    <div key={item.key} className="flex items-center gap-3 flex-wrap">
+                      <span className="font-mono-math text-[11px] text-slate-400 font-bold">Step {item.stepNum}:</span>
+                      {animatingStepInput && item.input === animatingStepInput ? (
+                        <span className="bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm">
+                          <TypewriterText
+                            text={item.input}
+                            speed={typeSpeed}
+                            playSound={playPencilSound}
+                            onComplete={() => setAnimatingStepInput(null)}
+                          />
+                        </span>
+                      ) : (
+                        <span
+                          className="bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm"
+                          dangerouslySetInnerHTML={{ __html: renderStudentTurn(item.input) }}
                         />
-                      </span>
-                    ) : (
-                      <span
-                        className="bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm"
-                        dangerouslySetInnerHTML={{ __html: renderStudentTurn(step.input) }}
-                      />
-                    )}
-                  </div>
-                ))}
+                      )}
+                    </div>
+                  );
+                })}
 
                 {/* Live Drafting Line while Pen is Writing */}
                 {!isGivenActive && !isGoalActive && isChecking && pendingDraft && (
@@ -620,23 +778,8 @@ export default function LiveSolutionNotebook({
                   </div>
                 )}
 
-                {/* STRIKE-THROUGH ON WRONG INPUT / MISCONCEPTION */}
-                {!isGivenActive && !isGoalActive && isErrorState && lastAttemptedInput && (
-                  <div className="space-y-1 animate-stage-appear pt-0.5">
-                    <div className="flex items-center gap-3 flex-wrap">
-                      <span className="font-mono-math text-[11px] text-rose-500 font-bold">Draft:</span>
-                      <span className="strikethrough-line text-lg sm:text-xl text-slate-400 font-pen tracking-wide font-medium">
-                        {lastAttemptedInput}
-                      </span>
-                      <span className="text-[10px] font-sans font-bold text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.2 rounded-full ml-1">
-                        ✗ crossed out
-                      </span>
-                    </div>
-                  </div>
-                )}
-
-                {/* If waiting for next calculation step without error */}
-                {!isCompleted && !isErrorState && !isGivenActive && !isGoalActive && !isChecking && (
+                {/* Next Step Prompt */}
+                {!isCompleted && !isGivenActive && !isGoalActive && !isChecking && (
                   <div className="flex items-center gap-2.5 text-slate-400 italic pt-0.5">
                     <span className="font-mono-math text-[11px] text-slate-400 font-bold not-italic">
                       Step {calcSteps.length + 1}:
