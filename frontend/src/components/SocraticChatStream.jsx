@@ -204,6 +204,7 @@ export default function SocraticChatStream({
           
           // Verdict classification (Problem 9 Target Fix)
           const isCorrect = item.is_correct || item.verdict === 'ACCEPT' || item.verdict === 'MULTI_STEP_ACCEPT' || item.verdict === 'CONCLUSION_RIGHT';
+          const isRevealed = item.verdict === 'STEP_REVEALED';
           const isPartial = item.verdict === 'PARTIAL_EXTRACTION';
           const isMisconception = item.verdict === 'MISCONCEPTION';
           const isWarn = item.verdict === 'IRRELEVANT_TRUE' || item.verdict === 'GARBAGE' || item.verdict === 'APPROACH_ONLY' || item.verdict === 'EXTRACTION_REQUIRED' || item.verdict === 'METHOD_LOCKED';
@@ -213,7 +214,7 @@ export default function SocraticChatStream({
             ? 'bg-emerald-50 border-emerald-300'
             : isPartial
             ? 'bg-sky-50 border-sky-300'
-            : isMisconception || isWarn
+            : isMisconception || isWarn || isRevealed
             ? 'bg-amber-50 border-amber-300'
             : 'bg-rose-50 border-rose-300';
 
@@ -221,16 +222,18 @@ export default function SocraticChatStream({
             ? 'text-emerald-800'
             : isPartial
             ? 'text-sky-900'
-            : isMisconception || isWarn
+            : isMisconception || isWarn || isRevealed
             ? 'text-amber-900'
             : 'text-rose-800';
 
-          const iconText = isCorrect ? '✓' : isPartial ? '📋' : isMisconception ? '💡' : isWarn ? '⚠️' : '✗';
+          const iconText = isCorrect ? '✓' : isPartial ? '📋' : isRevealed ? '🔓' : isMisconception ? '💡' : isWarn ? '⚠️' : '✗';
 
           const titleText = isCorrect
             ? 'Step Verified'
             : isPartial
             ? 'Given Fact Recorded'
+            : isRevealed
+            ? 'Step Revealed (Moving On)'
             : isMisconception
             ? 'Conceptual Tip'
             : isWarn
@@ -266,7 +269,7 @@ export default function SocraticChatStream({
                     ? 'bg-emerald-600'
                     : isPartial
                     ? 'bg-sky-600'
-                    : isMisconception || isWarn
+                    : isMisconception || isWarn || isRevealed
                     ? 'bg-amber-600'
                     : 'bg-rose-600'
                 }`}>

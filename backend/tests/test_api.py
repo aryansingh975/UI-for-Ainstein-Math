@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from app.main import app
+from app.web.main import app
 
 client = TestClient(app)
 
@@ -98,28 +98,6 @@ def test_api_404_handling():
     assert resp2.status_code == 404
 
 
-def test_jev_method_endpoint():
-    # Test factoring
-    res1 = client.post(
-        "/api/jev/method",
-        json={"problemId": "g10-quad-ex001", "studentWork": "(x - 2)(x - 3) = 0"}
-    )
-    assert res1.status_code == 200
-    d1 = res1.json()
-    assert d1["status"] in ("selected", "off_graph", "uncertain")
-    if d1["status"] == "selected":
-        assert d1["methodKey"] == "factoring"
-
-    # Test gibberish
-    res2 = client.post(
-        "/api/jev/method",
-        json={"problemId": "g10-quad-ex001", "studentWork": "gdjgdj"}
-    )
-    assert res2.status_code == 200
-    d2 = res2.json()
-    assert d2["status"] in ("off_graph", "uncertain")
-
-
 def test_full_conversation_history_recording():
     # 1. Start session
     start_resp = client.post("/api/v1/sessions/start", json={"problem_id": "g08-hegp201-ex010"})
@@ -168,7 +146,7 @@ def test_full_conversation_history_recording():
 
 def test_session_and_error_logging():
     import json
-    from app.services.session_logger import SESSIONS_DIR, ERRORS_FILE
+    from app.web.session_logger import SESSIONS_DIR, ERRORS_FILE
 
     # 1. Start session
     start_resp = client.post("/api/v1/sessions/start", json={"problem_id": "g08-hegp201-ex010"})

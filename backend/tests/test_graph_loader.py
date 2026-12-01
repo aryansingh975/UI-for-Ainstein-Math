@@ -1,6 +1,6 @@
 from pathlib import Path
 import pytest
-from app.graph_loader import find_graph_files, load_all_graphs, get_graph, list_problems
+from app.navigator.graph_loader import find_graph_files, load_all_graphs, get_graph, list_problems
 
 
 def test_finds_all_32_graph_files():

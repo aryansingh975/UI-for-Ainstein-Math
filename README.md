@@ -1,123 +1,105 @@
-
 # Ainstein Math
 
-Ainstein Math is an interactive, step-by-step math tutor for Grade 8 NCERT
-ratio and proportion problems. It provides two ways to practice:
+Ainstein Math is an interactive, step-by-step Socratic math tutor built around deterministic **Solution DAGs**, **SymPy symbolic math verification**, and **LLM-phrased conversational feedback**.
 
-- A browser-based tutor with a visual interface, free-form math input, LaTeX
-  preview, hints, and solution tracking.
-- A Python terminal tutor that validates one student step at a time using the
-  same problem dataset.
+Students solve Class 8 and Class 10 NCERT math problems one step at a time: each input is checked deterministically by the `navigator` engine (`normalizer` + `sympy/` + `text_ranker` + `path_validator`, with `jev_matcher` fallback), then turned into encouraging Socratic feedback by the `tutor` dialogue layer without ever letting an LLM fabricate mathematical truth or leak uncompleted answers.
 
-The current example asks whether the ratios `3 : 4` and `72 : 96` are
-proportional. The tutor accepts several valid solution methods, identifies
-incorrect or irrelevant steps, and guides the student toward a conclusion.
-
-## Features
-
-- Free-form student input for arithmetic and ratio steps.
-- Method detection for simplification, cross multiplication, decimals,
-  fractions, scaling, and related approaches.
-- Immediate feedback for correct, incorrect, irrelevant, or incomplete steps.
-- Solution graph data shared by the browser tutor and its tests.
-- Python validation engine backed by a structured JSON dataset.
-- Automated Node.js tests for parsing, matching, validation, and dialogue flow.
+---
 
 ## Project Structure
 
 ```text
 .
-├── index.html                         Browser tutor page
-├── styles.css                         Browser tutor styles
-├── app.js                             Browser UI and feedback logic
-├── server.js                          Local static server and Jev proxy
-├── tutor-engine.js                    JavaScript tutor and validation engine
-├── ainstein_math/
-│   ├── terminal_tutor.py              Interactive Python terminal tutor
-│   ├── verification_engine.py         Python validation engine
-│   ├── reusable_functions.py          Shared math helpers
-│   ├── tutor_hints.py                  Tutor hint definitions
-│   └── verification_engine_algorithm.md
-├── dataset/                            Validation datasets
-├── solution_graph/                     Solution graph JSON, JS, SVG, and notes
-├── problem_flowchart/                  Problem-solving flowchart documentation
-├── resource/                           Supporting learning resources
-├── test_tutor_engine.js                JavaScript tutor tests
-├── test_solution_graph.js              Solution graph matching tests
-├── test_jev_server.js                  Jev response and method mapping tests
-└── README.md                           Project documentation
+├── backend/                  FastAPI application, Navigator DAG engine & Tutor orchestrator
+│   ├── app/
+│   │   ├── navigator/        DAG loader, normalizer, SymPy + plugins, text ranker, JEV & path validator
+│   │   ├── tutor/            Single-step reactive tutor, OpenRouter client & responder
+│   │   └── web/              FastAPI app & /api/v1 endpoints (problems, sessions)
+│   ├── tests/                Integration, API & graph invariant tests
+│   └── pyproject.toml        Python dependencies managed via uv
+├── frontend/                 React + Vite web UI with KaTeX math rendering
+├── database/                 Problem catalog & source curriculum materials
+│   ├── class8_NCERT/         Class 8 solution DAGs (graph.json, graph.svg, notes)
+│   ├── class10_NCERT/        Class 10 solution DAGs (graph.json, graph.svg, notes)
+│   └── books/                Source NCERT PDFs & reference materials
+├── .env                      Local environment configuration (gitignored; OPENROUTER_API_KEY)
+├── .gitignore
+├── LICENSE
+└── README.md
 ```
+
+---
+
+## Architecture Overview
+
+Every tutoring turn runs a clean 3-stage loop:
+
+1. **Web (`backend/app/web`):** Receives one student step via `POST /api/v1/sessions/{session_id}/step`.
+2. **Navigator (`backend/app/navigator`):** Runs syntax & SymPy arithmetic/unit checks (`WRONG_CLAIM`, `UNIT_ISSUE`), node matching (Exact → SymPy/plugins → guarded Text Ranker → reachable-node `jev_matcher`), partial-step tracking (`WORKING`), and DAG reachability/step-jump checks (`ADVANCED`, `STEP_JUMP`, `INVALID_PATH`, `IRRELEVANT_TRUE`, `CONCLUSION_REACHED`, `NO_MATCH`).
+3. **Tutor (`backend/app/tutor`):** Updates session `fail_streak` (auto-revealing the next step at `fail_streak == 3`), `trail`, and `completed`, then calls `tutor/responder.py` (OpenRouter LLM with deterministic template fallback and an uncompleted-answer leak guard) to craft the student-facing response.
+
+---
 
 ## Requirements
 
-- Python 3.9 or newer for the terminal tutor.
-- Node.js 20.6 or newer for the Jev-enabled browser tutor and JavaScript tests.
-- A modern web browser for the browser tutor.
+- **Python** `>= 3.12` and [**`uv`**](https://docs.astral.sh/uv/)
+- **Node.js** `>= 18` and **`npm`**
+- Optional: `OPENROUTER_API_KEY` in `.env` for live LLM feedback phrasing (falls back cleanly to deterministic Socratic templates when omitted)
 
-The browser tutor and local Jev endpoint use Node.js built-ins and have no npm
-dependencies. The Python tutor uses only the standard library.
+---
 
-## Run the Browser Tutor
+## Running Locally
 
-From the project folder, create a `.env` file with your OpenRouter key if one
-does not already exist:
+### 1. Configure Environment (`.env`)
 
-```powershell
+Create `.env` in the repository root if needed:
+
+```dotenv
 OPENROUTER_API_KEY=your-openrouter-api-key
 ```
 
-Start the app and its same-origin Jev endpoint:
+### 2. Start the Backend (FastAPI)
 
-```powershell
-node --env-file=.env .\server.js
+```bash
+cd backend
+uv sync
+uv run uvicorn app.web.main:app --reload --port 8000
 ```
 
-Open <http://127.0.0.1:8000> in a browser. Jev is used to select a method for
-the Grade 10 quadratic problem; the tutor engine still checks each step.
+API docs (Swagger UI) will be available at <http://127.0.0.1:8000/docs>.
 
-Stop the server with `Ctrl+C`.
+### 3. Start the Frontend (Vite + React)
 
-## Run the Terminal Tutor
+In a separate terminal:
 
-From the project folder, run:
-
-```powershell
-python .\ainstein_math\terminal_tutor.py
+```bash
+cd frontend
+npm install
+npm run dev
 ```
 
-Enter one math step at a time at the `You:` prompt. Type `q`, `quit`, or
-`exit` to end the session.
+Open <http://localhost:5173> in your browser.
 
-## Run the Tests
+---
 
-Run the JavaScript tutor and solution graph tests from the project folder:
+## Running Tests & Navigator CLI
 
-```powershell
-node .\test_tutor_engine.js
-node .\test_solution_graph.js
-node .\test_jev_server.js
+Run the full backend + navigator test suite:
+
+```bash
+cd backend
+uv run pytest -v
 ```
 
-Compile-check the Python tutor with:
+Try the standalone interactive terminal Navigator on a single graph:
 
-```powershell
-python -m py_compile .\ainstein_math\terminal_tutor.py
+```bash
+cd backend
+uv run python -m app.navigator.cli ../database/class8_NCERT/chapter-7/ratio-proportion/g08-hegp107-ex001/graph.json
 ```
 
-## GitHub Repository
-
-Project repository:
-
-<https://github.com/aryansingh975/UI-for-Ainstein-Math>
-
-To clone the project:
-
-```powershell
-git clone https://github.com/aryansingh975/UI-for-Ainstein-Math.git
-cd UI-for-Ainstein-Math
-```
+---
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for
-details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.

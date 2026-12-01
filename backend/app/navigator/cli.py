@@ -20,27 +20,35 @@ if _WORKSPACE_ROOT not in sys.path:
 
 try:
     from .navigator import Navigator, NavigatorResult
-    from .ranker import DEFAULT_THRESHOLD
+    from .text_ranker import DEFAULT_THRESHOLD
 except (ImportError, ValueError):
     try:
         from app.navigator.navigator import Navigator, NavigatorResult
-        from app.navigator.ranker import DEFAULT_THRESHOLD
+        from app.navigator.text_ranker import DEFAULT_THRESHOLD
     except (ImportError, ValueError):
         from navigator.navigator import Navigator, NavigatorResult
-        from navigator.ranker import DEFAULT_THRESHOLD
+        from navigator.text_ranker import DEFAULT_THRESHOLD
+
+
+# ============================================================================
+# 1. Path Discovery & Standalone Formatting Helpers
+# ============================================================================
 
 
 def _find_default_dag() -> str:
     """Find default sample graph in local or repo parent directories."""
+    rel = "database/class8_NCERT/chapter-7/ratio-proportion/g08-hegp107-ex001/graph.json"
+    here = Path(__file__).resolve()
     candidates = [
-        Path(__file__).resolve().parent.parent / "solution_graph/class8_NCERT/chapter-7/ratio-proportion/g08-hegp107-ex001/graph.json",
-        Path(__file__).resolve().parent / "solution_graph/class8_NCERT/chapter-7/ratio-proportion/g08-hegp107-ex001/graph.json",
-        Path("solution_graph/class8_NCERT/chapter-7/ratio-proportion/g08-hegp107-ex001/graph.json"),
+        here.parent.parent.parent.parent / rel,
+        here.parent.parent / rel,
+        here.parent / rel,
+        Path(rel),
     ]
     for c in candidates:
         if c.exists():
             return str(c)
-    return "solution_graph/class8_NCERT/chapter-7/ratio-proportion/g08-hegp107-ex001/graph.json"
+    return rel
 
 
 DEFAULT_DAG = _find_default_dag()
@@ -123,6 +131,11 @@ def render_result(res: NavigatorResult) -> None:
     elif res.status == "NO_MATCH":
         print("\n✖ No matching node found. Please try again.")
         print(f"  [TOP SCORE]: {res.score:.4f} (Below threshold)")
+
+
+# ============================================================================
+# 2. Interactive REPL & CLI Argument Entry Point
+# ============================================================================
 
 
 def interactive_loop(nav: Navigator) -> None:

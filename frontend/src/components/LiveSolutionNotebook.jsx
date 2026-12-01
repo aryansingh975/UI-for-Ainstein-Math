@@ -583,26 +583,36 @@ export default function LiveSolutionNotebook({
 
               <div className="space-y-1.5 font-pen text-base sm:text-lg ink-student">
                 {/* Render Verified Steps Line by Line */}
-                {calcSteps.map((step, idx) => (
-                  <div key={idx} className="flex items-center gap-3 flex-wrap">
-                    <span className="font-mono-math text-[11px] text-slate-400 font-bold">Step {idx + 1}:</span>
-                    {animatingStepInput && step.input === animatingStepInput ? (
-                      <span className="bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm">
-                        <TypewriterText
-                          text={step.input}
-                          speed={typeSpeed}
-                          playSound={playPencilSound}
-                          onComplete={() => setAnimatingStepInput(null)}
+                {calcSteps.map((step, idx) => {
+                  const badgeStyle = step.revealed
+                    ? 'bg-amber-50 border border-amber-200 text-amber-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm'
+                    : 'bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm';
+                  return (
+                    <div key={idx} className="flex items-center gap-3 flex-wrap">
+                      <span className="font-mono-math text-[11px] text-slate-400 font-bold">Step {idx + 1}:</span>
+                      {animatingStepInput && step.input === animatingStepInput ? (
+                        <span className={badgeStyle}>
+                          <TypewriterText
+                            text={step.input}
+                            speed={typeSpeed}
+                            playSound={playPencilSound}
+                            onComplete={() => setAnimatingStepInput(null)}
+                          />
+                        </span>
+                      ) : (
+                        <span
+                          className={badgeStyle}
+                          dangerouslySetInnerHTML={{ __html: renderStudentTurn(step.input) }}
                         />
-                      </span>
-                    ) : (
-                      <span
-                        className="bg-emerald-50 border border-emerald-200 text-emerald-950 font-bold px-2 py-0.2 rounded font-mono-math text-xs sm:text-sm"
-                        dangerouslySetInnerHTML={{ __html: renderStudentTurn(step.input) }}
-                      />
-                    )}
-                  </div>
-                ))}
+                      )}
+                      {step.revealed && (
+                        <span className="text-[10px] font-bold text-amber-700 bg-amber-100 border border-amber-200 px-1.5 py-0.5 rounded">
+                          Revealed
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
 
                 {/* Live Drafting Line while Pen is Writing */}
                 {!isGivenActive && !isGoalActive && isChecking && pendingDraft && (

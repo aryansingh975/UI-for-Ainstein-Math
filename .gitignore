@@ -26,8 +26,11 @@ __pycache__/
 backend/logs/
 logs/
 
-# Secrets
+# Secrets & IDE
 .env
 .claude/
+.vscode/
+.pytest_cache/
+backend/.pytest_cache/
 
 
