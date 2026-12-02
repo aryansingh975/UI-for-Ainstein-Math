@@ -25,7 +25,7 @@ from app.engine.matcher import matches_accept_any
 from app.engine.method_classifier import classify_graph
 from app.engine.sympy_validator import validate
 from app.engine.concept_choice import evaluate_plan, _DONT_KNOW, _without_unknowns
-from app.engine import plan_llm
+from app.engine import plan_llm, step_llm
 from app.engine import linear_pair, polynomials
 from app.engine.plan_llm import check_plan
 
@@ -961,10 +961,12 @@ def _llm_hint(raw: str, answer: str, node: Node, claim: Optional[dict], fallback
 
 
 def _classify(raw: str, graph: SolutionGraph) -> Optional[dict]:
+    """Local Jev; when it finds no method, Qwen picks one from the student's words (step_llm.py), or none."""
     try:
-        return classify_graph(graph, raw)
+        jev = classify_graph(graph, raw)
     except Exception:
-        return None
+        jev = None
+    return step_llm.qwen_method(jev, raw, graph)
 
 
 def _attempted_method(jev: Optional[dict], choices: List[Node]) -> Optional[Node]:

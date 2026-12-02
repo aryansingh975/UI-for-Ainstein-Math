@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import copy
 import uuid
 from typing import Dict, Tuple
 from fastapi import APIRouter, HTTPException
@@ -24,10 +25,11 @@ from app.engine.state_machine import (
     begin_method,
     method_of,
 )
-from app.engine.tutor_engine import process_step
+from app.engine.tutor_engine import process_step, StepResult
 from app.engine.guided import is_guided, guided_step, first_question
 from app.engine.claims import Claim, explain_claim
 from app.services import session_logger
+from app.engine import step_llm
 
 router = APIRouter(prefix="/sessions")
 
@@ -102,6 +104,15 @@ def start_session(req: SessionStartRequest):
     )
 
 
+def _evaluate(raw: str, session: Session, graph: SolutionGraph, guided: bool):
+    """(result, hint, jev, plan) for one answer; moves the session on."""
+    if guided:
+        return guided_step(raw, session, graph)
+    result = process_step(raw, session, graph)
+    apply_result(session, result, graph)
+    return result, None, None, None
+
+
 @router.post("/{session_id}/step", response_model=StepResponse)
 def check_step(session_id: str, req: StepRequest):
     """Evaluate a student's step against the Socratic solution graph."""
@@ -112,12 +123,32 @@ def check_step(session_id: str, req: StepRequest):
     if session.completed:
         raise HTTPException(status_code=400, detail="Problem is already completed. Reset to start again.")
 
-    guided, guided_jev, plan = is_guided(graph), None, None
-    if guided:
-        result, guided_hint, guided_jev, plan = guided_step(req.student_input, session, graph)
-    else:
-        result = process_step(req.student_input, session, graph)
-        apply_result(session, result, graph)
+    guided = is_guided(graph)
+    before = copy.deepcopy(session)
+    result, guided_hint, guided_jev, plan = _evaluate(req.student_input, session, graph, guided)
+    checked_by_qwen = False
+    if result.verdict in step_llm.REJECTED and not plan:   # the lists missed it: does it mean an accepted answer?
+        found = step_llm.same_as(req.student_input, before, graph, guided)
+        meant, meant_node = found if found else (None, None)
+        if meant:
+            trial = copy.deepcopy(before)
+            again = _evaluate(meant, trial, graph, guided)
+            if again[0].verdict not in step_llm.ACCEPTED and meant_node.type == "conclusion" and not guided:
+                # the right final answer, but the tutor wants a working step first: say so, change nothing
+                session, checked_by_qwen = before, True
+                _SESSIONS[session_id] = (session, graph)
+                cur = next((n for n in graph.nodes if n.id == session.current_node_id), None)
+                ask = (cur.prompt if cur else None) or "Show the working step that leads to it."
+                result = StepResult(verdict="WORKING", parsed=result.parsed, node_id=session.current_node_id,
+                                    claim={"message": f"Right: {meant}. Now show why. {ask}"})
+            elif again[0].verdict in step_llm.ACCEPTED:
+                session, checked_by_qwen = trial, True
+                _SESSIONS[session_id] = (session, graph)
+                result, guided_hint, guided_jev, plan = again
+                result.parsed.raw = req.student_input
+                for t in session.trail:
+                    if t.get("input") == meant:
+                        t["input"] = req.student_input
 
     node_map = {n.id: n for n in graph.nodes}
     concl_node = node_map.get(graph.conclusion_node)
@@ -231,6 +262,7 @@ def check_step(session_id: str, req: StepRequest):
         "is_correct": result.verdict in ("ACCEPT", "MULTI_STEP_ACCEPT", "CONCLUSION_RIGHT", "WORKING"),
         "node_id": result.node_id or active_id,
         "label": active_label,
+        "checked_by": "qwen" if checked_by_qwen else "rules",
     }
     session.history.append(turn_record)
 

@@ -9,6 +9,7 @@ from app.graph_loader import get_graph
 from app.schemas.graph import SolutionGraph
 from app.schemas.session import MethodClassifyRequest, MethodClassifyResponse
 from app.engine.method_classifier import classify_graph
+from app.engine import step_llm
 from app.engine.matcher import matches_accept
 from app.engine.sympy_validator import validate
 from app.engine.tutor_engine import parse_step, expected_for
@@ -199,6 +200,7 @@ def classify_method(req: MethodClassifyRequest):
         method = classify_graph(graph, work)
     except Exception:
         method = {"status": "unavailable"}
+    method = step_llm.qwen_method(method, work, graph)       # Jev found no method: Qwen picks one, or none
 
     variable = str(getattr(graph.graph_meta, "variable", None) or "x")
     results = []
