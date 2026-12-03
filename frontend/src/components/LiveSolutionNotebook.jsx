@@ -1051,7 +1051,7 @@ export default function LiveSolutionNotebook({
                     className={`rounded-2xl rounded-tr-xs p-2.5 text-xs shadow-2xs font-mono-math break-words ${
                       turn.is_correct || turn.verdict === 'PARTIAL_EXTRACTION'
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-rose-600 text-white line-through opacity-90'
+                        : 'bg-rose-600 text-white'
                     }`}
                   >
                     {turn.input}
