@@ -19,7 +19,10 @@ class Session:
         self.free_solving: bool = False              # guided plan done: the student solves alone
         self.free_values: List[Any] = []             # values the student has worked out correctly
         self.plan_skipped: bool = False              # went straight to calculating at the plan step
-        self.plan_progress: Optional[Dict[str, Any]] = None   # guided plan: ideas found/given so far, hint levels
+        self.plan_completed: bool = False            # plan accepted or bypassed for this session
+        self.plan_progress: Optional[Dict[str, Any]] = None   # plan: ideas/steps found/given so far, hint levels
+        self.plan_steps: List[str] = []              # accumulated student plan inputs shown in the notebook Plan section
+        self.planned_method_id: Optional[str] = None # silent fallback method inferred from the plan (not locked until math starts)
         # parts (graph_meta.parts): "(ii)" picks a part; parts in any order, each by any method
         self.parts_active: bool = False
         self.part: Optional[str] = None              # the part being solved
@@ -231,20 +234,41 @@ def apply_result(session: Session, result: Any, graph: SolutionGraph) -> Session
                     "methodId": step.get("method_id") or result.method_id,
                 })
             last_node_id = compound_trail[-1].get("node_id")
-            session.current_node_id = successor_of(last_node_id, graph)
+            if last_node_id == graph.conclusion_node:
+                session.completed = True
+                session.current_node_id = graph.conclusion_node
+            else:
+                session.current_node_id = successor_of(last_node_id, graph)
         else:
             session.trail.append({
                 "input": result.parsed.raw,
                 "nodeId": result.node_id,
                 "methodId": result.method_id,
             })
-            session.current_node_id = successor_of(result.node_id, graph)
+            if result.node_id == graph.conclusion_node:
+                session.completed = True
+                session.current_node_id = graph.conclusion_node
+            else:
+                session.current_node_id = successor_of(result.node_id, graph)
         if result.method_id:
             session.method_id = result.method_id
     elif verdict in ("PARTIAL_EXTRACTION", "EXTRACTION_REQUIRED", "METHOD_LOCKED", "STEP_JUMP"):
         session.fail_streak = 0
-    elif verdict in ("WRONG_CLAIM", "MISCONCEPTION"):
-        session.fail_streak += 1
+    elif verdict in ("WRONG_CLAIM", "WRONG_ANSWER", "MISCONCEPTION"):
+        compound_trail = getattr(result, "compound_trail", None)
+        if compound_trail:
+            for step in compound_trail:
+                session.trail.append({
+                    "input": step.get("input", result.parsed.raw),
+                    "nodeId": step.get("node_id"),
+                    "methodId": step.get("method_id") or result.method_id,
+                })
+            if result.method_id:
+                session.method_id = result.method_id
+            last_node_id = compound_trail[-1].get("node_id")
+            session.current_node_id = successor_of(last_node_id, graph)
+        if verdict in ("WRONG_CLAIM", "MISCONCEPTION") or compound_trail:
+            session.fail_streak += 1
     elif verdict == "CONCLUSION_RIGHT":
         session.completed = True
 

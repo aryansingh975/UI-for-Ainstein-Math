@@ -120,7 +120,7 @@ def test_warm_up_never_raises(monkeypatch):
 
 # ─── Qwen reads every plan (Q1, Q2, Q6), never past "I don't know"; its step hints are off by default ────────
 from app.engine.concept_choice import _without_unknowns
-from app.engine import guided
+from app.engine.step_checks import safe_hint
 
 
 @pytest.mark.parametrize("raw,kept", [
@@ -172,4 +172,4 @@ Q1_STEP = next(n for n in get_graph("g10-jemh101-ex-1-1-q1").nodes if n.id == "p
 ])
 def test_sympy_checks_a_qwen_hint_before_a_student_sees_it(hint, safe):
     graph = get_graph("g10-jemh101-ex-1-1-q1")
-    assert guided._safe_hint(hint, "140 = 2 × 5 × 7", "140 = 2 × 5 × 7", Q1_STEP, graph) is safe
+    assert safe_hint(hint, "140 = 2 × 5 × 7", "140 = 2 × 5 × 7", Q1_STEP, graph) is safe

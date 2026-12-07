@@ -507,8 +507,8 @@ def check_dag_step_jump(
                 last_step_matches = True
             else:
                 try:
-                    from app.engine.guided import _check
-                    chk = _check(raw_input, last_step, None, graph.graph_meta.problem_text)
+                    from app.engine.step_checks import check_node
+                    chk = check_node(raw_input, last_step, None, graph.graph_meta.problem_text)
                     if chk.get("accepted"):
                         last_step_matches = True
                 except Exception:
@@ -823,75 +823,287 @@ def check_incremental_extraction(
     return None
 
 
+def _split_compound_clauses(raw_input: str) -> List[Tuple[str, str]]:
+    """Split multi-step student working into `[(clause_text, trailing_separator), ...]` cleanly."""
+    parts = re.split(
+        r"(\s*,\s*and\s+then\s+|\s+and\s+then\s+|\s*,\s*then\s+|\s+then\s+"
+        r"|\s*,\s*so\s+that\s+|\s+so\s+that\s+|\s*,\s*so\s+|\s+so\s+"
+        r"|\s*,\s*therefore\s+|\s+therefore\s+|\s*,\s*hence\s+|\s+hence\s+"
+        r"|\s*;\s*|\s*\n\s*|\s+and\s+|(?<!\d),\s*(?![\d]{3}\b))",
+        raw_input,
+        flags=re.I,
+    )
+    out: List[Tuple[str, str]] = []
+    i = 0
+    while i < len(parts):
+        clause = (parts[i] or "").strip()
+        sep = parts[i + 1] if i + 1 < len(parts) else ""
+        if clause:
+            out.append((clause, sep))
+        i += 2
+    return out
+
+
+def _evaluate_clause_on_node(
+    clause_text: str,
+    node: Node,
+    session: Session,
+    graph: SolutionGraph,
+    ctx: Dict[str, Tuple[float, float]],
+) -> Tuple[bool, Optional[str], Optional[Any], Optional[str]]:
+    """Evaluate one clause against a single DAG node: returns `(matched, err_verdict, claim_obj, err_feedback)`."""
+    p_c = parse_step(clause_text, default_gcd_pair=ctx.get("second"))
+    false_claim = next((c for c in p_c.claims if not c.is_true), None)
+    if false_claim:
+        return False, "WRONG_CLAIM", false_claim, None
+
+    misc = detect_misconception(p_c, session, graph)
+    if misc:
+        return False, "MISCONCEPTION", None, misc["feedback"]
+
+    if node.type == "method":
+        mk = detect_method_keyword(p_c, graph)
+        ok = (
+            mk == node.id
+            or matches_accept_any(p_c.raw, node.accept)
+            or navigator_match_node(p_c.raw, node, threshold=0.70).get("accepted", False)
+        )
+        return bool(ok), None, None, None
+
+    if node.type == "conclusion":
+        if matches_accept_any(p_c.raw, node.accept):
+            return True, None, None, None
+        concl_eval = detect_conclusion(p_c, session, graph, ctx)
+        if concl_eval and concl_eval.get("detected"):
+            if concl_eval.get("correct"):
+                return True, None, None, None
+            return False, "WRONG_ANSWER", None, "Your conclusion does not match this problem. Recheck your steps."
+        return False, None, None, None
+
+    ok = (
+        match_node(p_c, node).get("accepted", False)
+        or matches_accept_any(p_c.raw, node.accept)
+        or navigator_match_node(p_c.raw, node, threshold=0.70).get("accepted", False)
+    )
+    return bool(ok), None, None, None
+
+
+def _partial_compound_error_result(
+    verdict: str,
+    raw_input: str,
+    failed_clause: str,
+    compound_trail: List[Dict[str, Any]],
+    target_method: Optional[str],
+    cur_node: Optional[Node],
+    ctx: Dict[str, Tuple[float, float]],
+    *,
+    claim: Optional[Any] = None,
+    feedback: Optional[str] = None,
+) -> StepResult:
+    last_id = compound_trail[-1]["node_id"]
+    step_labels = ", ".join(c["input"] for c in compound_trail)
+    prompt = (cur_node.prompt if cur_node else None) or "try that step again."
+    err_fb = feedback or f"Good up to ({step_labels})! Check '{failed_clause}' — {prompt}"
+    claim_obj = claim if isinstance(claim, dict) else (claim.to_dict() if hasattr(claim, "to_dict") else None)
+    if claim_obj is None:
+        claim_obj = {"failed_clause": failed_clause}
+    elif isinstance(claim_obj, dict):
+        claim_obj = {**claim_obj, "failed_clause": failed_clause}
+    return StepResult(
+        verdict=verdict,
+        parsed=parse_step(raw_input, default_gcd_pair=ctx.get("second")),
+        node_id=last_id,
+        method_id=target_method,
+        claim=claim_obj,
+        compound_trail=compound_trail,
+        feedback=err_fb,
+    )
+
+
 def check_compound_steps(
     raw_input: str, session: Session, graph: SolutionGraph, ctx: Dict[str, Tuple[float, float]]
 ) -> Optional[StepResult]:
-    """Problem 6: Check compound multi-step input joined by then, so, and, semicolons."""
-    parts = [
-        p.strip()
-        for p in re.split(r"\s*(?:,\s*then\s+|\s+then\s+|\s*,\s*so\s+|\s+so\s+|;\s*|\s*,\s*and\s+then\s+|\s*\n\s*)\s*", raw_input, flags=re.I)
-        if p.strip()
-    ]
-    if len(parts) < 2:
+    """Problem 6: Walk N sequential clauses separated by 'and', 'then', 'so', commas, semicolons, or newlines."""
+    if session.current_node_id in ("given_extraction", "goal_extraction"):
         return None
+    if not has_completed_required_extraction(session, graph):
+        return None
+
+    clauses = _split_compound_clauses(raw_input)
+    if len(clauses) < 2:
+        return None
+    if len(clauses) == 2 and clauses[0][1].strip().lower() in ("and", ","):
+        if any(
+            n.type == "step"
+            and (matches_accept_any(raw_input, n.accept) or navigator_match_node(raw_input, n, threshold=0.80).get("accepted"))
+            for n in graph.nodes
+        ):
+            return None
 
     node_map = {n.id: n for n in graph.nodes}
-    cur_id = session.current_node_id
-
-    p1 = parse_step(parts[0], default_gcd_pair=ctx.get("second"))
-    first_match = None
+    cursor = session.current_node_id
     target_method = session.method_id
+    prev_matched_node: Optional[Node] = None
+    compound_trail: List[Dict[str, Any]] = []
+    idx = 0
 
-    if cur_id and cur_id in node_map:
-        node1 = node_map[cur_id]
-        if match_node(p1, node1).get("accepted") or matches_accept_any(p1.raw, node1.accept):
-            first_match = node1
-            target_method = method_for_node(node1.id, graph) or target_method
-    elif not session.method_id:
-        for mn in graph.nodes:
-            if mn.type == "method":
+    while idx < len(clauses):
+        clause_text, sep = clauses[idx]
+        cur_node = node_map.get(cursor) if cursor else None
+
+        # Edge Case 3: Opening clause when no method is locked yet may declare a method OR match Step 1 of a method
+        if cur_node is None and not target_method:
+            matched_opening_method = False
+            for mn in graph.nodes:
+                if mn.type == "method":
+                    ok_m, _, _, _ = _evaluate_clause_on_node(clause_text, mn, session, graph, ctx)
+                    if ok_m:
+                        fs_id = first_step_of(mn.id, graph)
+                        target_method = (
+                            (method_for_node(fs_id, graph) if fs_id and fs_id != graph.conclusion_node else None)
+                            or method_of(mn.id)
+                            or mn.id
+                        )
+                        cursor = fs_id
+                        matched_opening_method = True
+                        break
+            if matched_opening_method:
+                idx += 1
+                continue
+
+            # Otherwise try matching Step 1 of any method (single clause or paired 'and' clause for Edge Case 1)
+            for mn in graph.nodes:
+                if mn.type != "method":
+                    continue
                 fs_id = first_step_of(mn.id, graph)
                 fs_node = node_map.get(fs_id)
-                if fs_node and (match_node(p1, fs_node).get("accepted") or matches_accept_any(p1.raw, fs_node.accept)):
-                    first_match = fs_node
+                if not fs_node:
+                    continue
+                if sep.strip().lower() == "and" and idx + 1 < len(clauses) and any(" and " in a.lower() for a in (fs_node.accept or [])):
+                    paired = f"{clause_text}{sep}{clauses[idx + 1][0]}"
+                    ok_pair, err_v, err_c, err_fb = _evaluate_clause_on_node(paired, fs_node, session, graph, ctx)
+                    if ok_pair:
+                        target_method = method_of(mn.id) or mn.id
+                        compound_trail.append({"node_id": fs_node.id, "input": paired, "method_id": target_method})
+                        prev_matched_node = fs_node
+                        cursor = successor_of(fs_node.id, graph)
+                        idx += 2
+                        break
+                ok_s, err_v, err_c, err_fb = _evaluate_clause_on_node(clause_text, fs_node, session, graph, ctx)
+                if ok_s:
                     target_method = method_of(mn.id) or mn.id
+                    compound_trail.append({"node_id": fs_node.id, "input": clause_text, "method_id": target_method})
+                    prev_matched_node = fs_node
+                    cursor = successor_of(fs_node.id, graph)
+                    idx += 1
                     break
+            else:
+                if compound_trail:
+                    return _partial_compound_error_result("WRONG_ANSWER", raw_input, clause_text, compound_trail, target_method, None, ctx)
+                return None
+            continue
 
-    if not first_match:
+        if cur_node is None:
+            # Past conclusion; fold trailing algebra for prev_matched_node if valid
+            if prev_matched_node and prev_matched_node.type == "step":
+                ok_prev, err_v, err_c, err_fb = _evaluate_clause_on_node(clause_text, prev_matched_node, session, graph, ctx)
+                if ok_prev:
+                    compound_trail[-1]["input"] = f"{compound_trail[-1]['input']}; {clause_text}"
+                    idx += 1
+                    continue
+            if compound_trail:
+                break
+            return None
+
+        # Edge Case 1: Check greedy paired ('and' / ',') candidate against cur_node when accept list uses 'and'
+        consumed_pair = False
+        if idx + 1 < len(clauses) and sep.strip().lower() in ("and", ",") and any(" and " in a.lower() for a in (cur_node.accept or [])):
+            paired = f"{clause_text}{sep}{clauses[idx + 1][0]}"
+            ok_pair, err_v, err_c, err_fb = _evaluate_clause_on_node(paired, cur_node, session, graph, ctx)
+            if err_v:
+                if compound_trail:
+                    return _partial_compound_error_result(err_v, raw_input, paired, compound_trail, target_method, cur_node, ctx, claim=err_c, feedback=err_fb)
+                return None
+            if ok_pair:
+                step_mid = target_method or method_for_node(cur_node.id, graph)
+                target_method = step_mid or target_method
+                compound_trail.append({"node_id": cur_node.id, "input": paired, "method_id": step_mid})
+                prev_matched_node = cur_node
+                cursor = successor_of(cur_node.id, graph)
+                idx += 2
+                consumed_pair = True
+        if consumed_pair:
+            continue
+
+        # Standard single-clause match on cur_node
+        ok_cur, err_v, err_c, err_fb = _evaluate_clause_on_node(clause_text, cur_node, session, graph, ctx)
+        if err_v:
+            if compound_trail:
+                return _partial_compound_error_result(err_v, raw_input, clause_text, compound_trail, target_method, cur_node, ctx, claim=err_c, feedback=err_fb)
+            return None
+        if ok_cur:
+            step_mid = target_method or method_for_node(cur_node.id, graph)
+            target_method = step_mid or target_method
+            compound_trail.append({"node_id": cur_node.id, "input": clause_text, "method_id": step_mid})
+            prev_matched_node = cur_node
+            cursor = successor_of(cur_node.id, graph)
+            idx += 1
+            continue
+
+        # Fallback Edge Case 1: Even if accept list used phrasing without literal 'and', check pair when single clause didn't match
+        if idx + 1 < len(clauses) and sep.strip().lower() in ("and", ","):
+            paired = f"{clause_text}{sep}{clauses[idx + 1][0]}"
+            ok_pair2, err_v2, err_c2, err_fb2 = _evaluate_clause_on_node(paired, cur_node, session, graph, ctx)
+            if ok_pair2:
+                step_mid = target_method or method_for_node(cur_node.id, graph)
+                target_method = step_mid or target_method
+                compound_trail.append({"node_id": cur_node.id, "input": paired, "method_id": step_mid})
+                prev_matched_node = cur_node
+                cursor = successor_of(cur_node.id, graph)
+                idx += 2
+                continue
+
+        # Edge Case 2: Subsequent algebra clause refining the step we just matched (`prev_matched_node`)
+        if prev_matched_node and prev_matched_node.type == "step":
+            ok_prev, err_v_prev, err_c_prev, err_fb_prev = _evaluate_clause_on_node(clause_text, prev_matched_node, session, graph, ctx)
+            if err_v_prev:
+                if compound_trail:
+                    return _partial_compound_error_result(err_v_prev, raw_input, clause_text, compound_trail, target_method, cur_node, ctx, claim=err_c_prev, feedback=err_fb_prev)
+                return None
+            if ok_prev:
+                compound_trail[-1]["input"] = f"{compound_trail[-1]['input']}; {clause_text}"
+                idx += 1
+                continue
+
+        # Stopping mid-way: bank already-matched prefix steps cleanly and surface the failing clause
+        if compound_trail:
+            return _partial_compound_error_result("WRONG_ANSWER", raw_input, clause_text, compound_trail, target_method, cur_node, ctx)
         return None
 
-    succ_id = successor_of(first_match.id, graph)
-    if not succ_id or succ_id not in node_map:
+    if not compound_trail:
         return None
 
-    node2 = node_map[succ_id]
-    p2 = parse_step(parts[1], default_gcd_pair=ctx.get("second"))
-    second_match = False
-    if match_node(p2, node2).get("accepted") or matches_accept_any(p2.raw, node2.accept):
-        second_match = True
-    elif node2.type == "conclusion":
-        if matches_accept_any(p2.raw, node2.accept):
-            second_match = True
-        else:
-            concl_eval = detect_conclusion(p2, session, graph, ctx)
-            if concl_eval and concl_eval["detected"] and concl_eval["correct"]:
-                second_match = True
-
-    if second_match:
-        compound_trail = [
-            {"node_id": first_match.id, "input": parts[0], "method_id": target_method},
-            {"node_id": node2.id, "input": parts[1], "method_id": target_method},
-        ]
+    parsed_full = parse_step(raw_input, default_gcd_pair=ctx.get("second"))
+    if len(compound_trail) == 1:
+        single = compound_trail[0]
+        if single["node_id"] == graph.conclusion_node:
+            return StepResult(verdict="CONCLUSION_RIGHT", parsed=parsed_full)
         return StepResult(
-            verdict="MULTI_STEP_ACCEPT",
-            parsed=parse_step(raw_input, default_gcd_pair=ctx.get("second")),
-            node_id=node2.id,
-            method_id=target_method,
-            compound_trail=compound_trail,
-            feedback=f"Excellent work! You solved both steps in one go ({parts[0]} and {parts[1]}).",
+            verdict="ACCEPT",
+            parsed=parsed_full,
+            node_id=single["node_id"],
+            method_id=single.get("method_id") or target_method,
         )
 
-    return None
+    step_summary = ", ".join(c["input"] for c in compound_trail)
+    return StepResult(
+        verdict="MULTI_STEP_ACCEPT",
+        parsed=parsed_full,
+        node_id=compound_trail[-1]["node_id"],
+        method_id=target_method,
+        compound_trail=compound_trail,
+        feedback=f"Excellent work! You solved all steps in one go ({step_summary}).",
+    )
 
 
 def _match_extraction_node(
@@ -952,7 +1164,12 @@ def process_step(raw_input: str, session: Session, graph: SolutionGraph) -> Step
     normalized_input = normalize_text(parsed.raw)
     node_map = {n.id: n for n in graph.nodes}
 
-    # 1. Any explicit false claim is ALWAYS corrected immediately (e.g. 1050 + 500 = 2000)
+    # 1. Multi-step calculation check FIRST so a valid prefix + late typo preserves the valid prefix
+    compound_res = check_compound_steps(raw_input, session, graph, ctx)
+    if compound_res:
+        return compound_res
+
+    # 2. Any explicit false claim is ALWAYS corrected immediately (e.g. 1050 + 500 = 2000)
     false_claim = next((c for c in parsed.claims if not c.is_true), None)
     if false_claim:
         return StepResult(
@@ -962,11 +1179,6 @@ def process_step(raw_input: str, session: Session, graph: SolutionGraph) -> Step
             method_id=session.method_id,
             claim=false_claim,
         )
-
-    # 2. Problem 6: Check compound multi-step input (Fast Learner)
-    compound_res = check_compound_steps(raw_input, session, graph, ctx)
-    if compound_res:
-        return compound_res
 
     # 3. Problem 7: Check conceptual misconceptions vs raw arithmetic error
     misc = detect_misconception(parsed, session, graph)

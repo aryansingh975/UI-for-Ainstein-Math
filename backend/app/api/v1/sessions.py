@@ -25,7 +25,8 @@ from app.engine.state_machine import (
     method_of,
 )
 from app.engine.tutor_engine import process_step
-from app.engine.guided import is_guided, guided_step, first_question
+from app.engine.step_checks import is_structured_flow, evaluate_node_step, first_question, asks_for_help
+from app.engine.plan_runner import run_explicit_plan, run_plan_questions, run_generic_plan
 from app.engine.claims import Claim, explain_claim
 from app.services import session_logger
 
@@ -36,9 +37,9 @@ _SESSIONS: Dict[str, Tuple[Session, SolutionGraph]] = {}
 
 
 def _new_session(graph: SolutionGraph) -> Session:
-    """A guided graph starts at its first question; a free-form graph as before."""
+    """Start at the first promptable node when the graph declares structured flow, else normal extraction."""
     session = new_session(graph)
-    if is_guided(graph):
+    if is_structured_flow(graph):
         session.current_node_id = first_question(graph)
     return session
 
@@ -96,9 +97,10 @@ def start_session(req: SessionStartRequest):
         grade=grade_val,
         is_beginning=(len(session.trail) == 0 and not session.method_id and not session.current_node_id),
         use_jev=getattr(meta, "use_jev", None) is True,
-        guided=is_guided(graph),
+        guided=is_structured_flow(graph),
         trail=[],
         history=[],
+        plan_steps=[],
     )
 
 
@@ -112,12 +114,62 @@ def check_step(session_id: str, req: StepRequest):
     if session.completed:
         raise HTTPException(status_code=400, detail="Problem is already completed. Reset to start again.")
 
-    guided, guided_jev, plan = is_guided(graph), None, None
-    if guided:
-        result, guided_hint, guided_jev, plan = guided_step(req.student_input, session, graph)
+    structured, guided_hint, guided_jev, plan = is_structured_flow(graph), None, None, None
+    prev_trail_len = len(session.trail)
+    if structured:
+        result, guided_hint, guided_jev, plan = evaluate_node_step(
+            req.student_input,
+            session,
+            graph,
+            plan_fn=run_explicit_plan,
+            plan_questions_fn=run_plan_questions,
+        )
     else:
-        result = process_step(req.student_input, session, graph)
-        apply_result(session, result, graph)
+        plan_res = run_generic_plan(
+            req.student_input,
+            session,
+            graph,
+            lambda: process_step(req.student_input, session, graph),
+        )
+        if plan_res is not None:
+            result, guided_hint, guided_jev, plan = plan_res
+        else:
+            result = process_step(req.student_input, session, graph)
+            apply_result(session, result, graph)
+            if session.method_id:
+                session.plan_completed = True
+            elif (
+                getattr(session, "plan_completed", False)
+                and not session.current_node_id
+                and (
+                    asks_for_help(req.student_input)
+                    or result.verdict in ("WRONG_CLAIM", "WRONG_ANSWER", "GARBAGE", "UNPARSED", "IRRELEVANT_TRUE")
+                )
+            ):
+                fallback_mid = getattr(session, "planned_method_id", None)
+                if not fallback_mid:
+                    first_m = next((n for n in graph.nodes if n.type == "method"), None)
+                    fallback_mid = (method_of(first_m.id) or first_m.id) if first_m else None
+                first_nid = first_step_of(fallback_mid, graph) if fallback_mid else None
+                if first_nid and first_nid != graph.conclusion_node:
+                    session.method_id = method_of(fallback_mid) or fallback_mid
+                    session.current_node_id = first_nid
+                    if asks_for_help(req.student_input):
+                        result.verdict = "DONT_KNOW"
+                        result.node_id = first_nid
+
+    is_partial_plan = (
+        result.verdict == "PLAN_FEEDBACK"
+        and isinstance(plan, dict)
+        and plan.get("category") in ("partial", "explain")
+    )
+    if (
+        (is_partial_plan or (result.verdict == "ACCEPT" and result.approach_only))
+        and not (isinstance(plan, dict) and plan.get("category") == "dont_know")
+    ):
+        clean_plan_line = req.student_input.strip()
+        if clean_plan_line and clean_plan_line not in session.plan_steps:
+            session.plan_steps.append(clean_plan_line)
 
     node_map = {n.id: n for n in graph.nodes}
     concl_node = node_map.get(graph.conclusion_node)
@@ -153,8 +205,18 @@ def check_step(session_id: str, req: StepRequest):
                            if getattr(session, "plan_skipped", False)
                            else getattr(cur, "solve_prompt", None) or "Now solve it on your own, one step per line.")
     elif not session.completed and not active_id and not session.method_id:
-        active_label = "Step 1"
-        next_prompt = "Great! Now that we know what is given and what to find, what is your first step to solve this problem?"
+        if plan and not plan.get("accepted"):
+            active_label = "Describe the Plan"
+            next_prompt = plan.get("next_question") or "Describe your plan: how will you solve this problem?"
+        elif getattr(session, "plan_completed", False):
+            active_label = "Step 1"
+            next_prompt = "Start writing your first calculation step."
+        else:
+            active_label = "Step 1"
+            next_prompt = (
+                "Great! Now that we know what is given and what to find, "
+                "what is your first step to solve this problem? You can explain your plan in words or start calculating."
+            )
 
     claim_data = None
     if isinstance(result.claim, Claim):
@@ -163,7 +225,7 @@ def check_step(session_id: str, req: StepRequest):
         claim_data = result.claim
 
     # Hint & Explanation
-    if guided:
+    if structured or plan is not None:
         hint = guided_hint
     else:
         hint = hint_for(session, graph, result.node_id or session.current_node_id)
@@ -224,6 +286,12 @@ def check_step(session_id: str, req: StepRequest):
             feedback_msg = "Try writing a calculation or mathematical relationship that helps answer this question."
 
     trail_data = [{"nodeId": t.get("nodeId", ""), "input": t.get("input", "")} for t in session.trail]
+    added_calc_count = sum(
+        1
+        for t in session.trail[prev_trail_len:]
+        if t.get("nodeId") not in ("given_extraction", "goal_extraction", "start")
+    )
+    failed_clause = claim_data.get("failed_clause") if isinstance(claim_data, dict) else None
 
     # Record every turn in conversation history (both correct and mistake attempts)
     turn_record = {
@@ -234,7 +302,10 @@ def check_step(session_id: str, req: StepRequest):
         "next_prompt": next_prompt,
         "hint": hint,
         "explanation": explanation,
-        "is_correct": result.verdict in ("ACCEPT", "MULTI_STEP_ACCEPT", "CONCLUSION_RIGHT", "WORKING"),
+        "approach_only": bool(result.approach_only),
+        "trail_count": added_calc_count,
+        "failed_clause": failed_clause,
+        "is_correct": result.verdict in ("ACCEPT", "MULTI_STEP_ACCEPT", "CONCLUSION_RIGHT", "WORKING") or is_partial_plan,
         "node_id": result.node_id or active_id,
         "label": active_label,
     }
@@ -270,6 +341,8 @@ def check_step(session_id: str, req: StepRequest):
         method_label=method_label,
         jev=guided_jev,
         choice=plan,
+        plan_steps=list(getattr(session, "plan_steps", []) or []),
+        plan_completed=bool(getattr(session, "plan_completed", False)),
     )
 
 
@@ -346,8 +419,9 @@ def reset_session(session_id: str):
         grade=grade_val,
         is_beginning=True,
         use_jev=getattr(meta, "use_jev", None) is True,
-        guided=is_guided(graph),
+        guided=is_structured_flow(graph),
         trail=[],
         history=[],
+        plan_steps=[],
     )
 

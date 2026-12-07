@@ -63,7 +63,12 @@ def _post_openrouter(payload: Dict[str, Any], timeout: float = 8.0) -> Dict[str,
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         raw = resp.read().decode("utf-8")
     data = json.loads(raw)
-    content = data["choices"][0]["message"]["content"]
+    content = (data["choices"][0]["message"]["content"] or "").strip()
+    if content.startswith("```"):
+        content = content.strip("`")
+        if content.startswith("json"):
+            content = content[4:]
+        content = content.strip()
     return json.loads(content)
 
 
@@ -228,3 +233,91 @@ def verify_candidates_with_qwen(
     except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError, Exception):
         return None
     return None
+
+
+def judge_generic_plan_with_qwen(
+    problem_text: str,
+    student_plan: str,
+    methods_payload: List[Dict[str, Any]],
+    *,
+    prior_plan_steps: Optional[List[str]] = None,
+    already_found_ids: Optional[List[str]] = None,
+    current_method_id: Optional[str] = None,
+) -> Optional[Dict[str, Any]]:
+    """Fallback semantic judge for prose plans via OpenRouter Qwen when deterministic matching fails."""
+    if not student_plan or not student_plan.strip() or not methods_payload or not _should_call_remote_llm():
+        return None
+
+    valid_methods = {m["method_id"] for m in methods_payload}
+    valid_steps = {s["id"] for m in methods_payload for s in m.get("steps", [])}
+    summary = "\n".join(
+        f"- {m['method_id']} ({m['label']}): " + " -> ".join(f"{s['id']}:{s['label']}" for s in m.get("steps", []))
+        for m in methods_payload
+    )
+    schema = {
+        "type": "object",
+        "properties": {
+            "category": {"type": "string", "enum": ["complete", "partial", "dont_know", "off_topic"]},
+            "method_id": {"type": ["string", "null"]},
+            "steps_mentioned": {"type": "array", "items": {"type": "string"}},
+            "missing_step_id": {"type": ["string", "null"]},
+            "feedback": {"type": "string"},
+        },
+        "required": ["category", "method_id", "steps_mentioned", "missing_step_id", "feedback"],
+        "additionalProperties": False,
+    }
+    user_payload = {
+        "problem_text": problem_text,
+        "valid_methods": summary,
+        "prior_plan_steps": prior_plan_steps or [],
+        "already_found_step_ids": already_found_ids or [],
+        "locked_or_active_method_id": current_method_id,
+        "latest_student_input": student_plan.strip(),
+    }
+    req_body = {
+        "model": os.getenv("AINSTEIN_QWEN_MODEL", DEFAULT_QWEN_MODEL),
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are checking a student's high-level solving plan for an NCERT school maths problem. "
+                    "Evaluate the full plan built so far (`prior_plan_steps` + `latest_student_input`) against `valid_methods`. "
+                    "Choose the closest valid method_id, and include ALL step IDs covered in the student's own words "
+                    "(combined with `already_found_step_ids`; never invent completely unstated steps, but DO recognize "
+                    "paraphrases such as 'see if they match/are the same' for comparison steps or 'reduce/lowest terms' for simplify steps). "
+                    "Set category='complete' if all core conceptual ideas are covered (you need NOT require separate turns for mechanical 'Compute X' steps once the student says to compute/compare them). "
+                    "Otherwise set category='partial' and write ONE short planning question ending with '?' asking what comes next (no numeric answers, no '=' formulas). "
+                    "If unrelated to solving this problem, set category='off_topic' and method_id=null. "
+                    "Reply ONLY with one valid JSON object (no markdown) having keys: category, method_id, steps_mentioned, missing_step_id, feedback."
+                ),
+            },
+            {"role": "user", "content": json.dumps(user_payload)},
+        ],
+        "reasoning": {"effort": "none"},
+        "temperature": 0.0,
+        "max_tokens": 260,
+    }
+    try:
+        raw = _post_openrouter(req_body)
+        if not isinstance(raw, dict):
+            return None
+        cat = raw.get("category")
+        mid = raw.get("method_id")
+        if cat not in ("complete", "partial", "dont_know", "off_topic"):
+            return None
+        if mid is not None and mid not in valid_methods:
+            mid = None
+        mentioned = [sid for sid in (raw.get("steps_mentioned") or []) if sid in valid_steps]
+        missing = raw.get("missing_step_id")
+        if missing not in valid_steps:
+            missing = None
+        fb = " ".join(str(raw.get("feedback") or "").split())[:220]
+        return {
+            "category": cat,
+            "method_id": mid,
+            "steps_mentioned": mentioned,
+            "missing_step_id": missing,
+            "feedback": fb,
+        }
+    except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError, Exception):
+        return None

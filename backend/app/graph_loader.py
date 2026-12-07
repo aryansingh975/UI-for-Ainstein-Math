@@ -1,8 +1,9 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Any, Dict, List, Optional
 
 from app.schemas.graph import SolutionGraph
 
@@ -11,6 +12,44 @@ _GRAPH_CACHE: Dict[str, SolutionGraph] = {}
 
 # Default solution graph root relative to this file
 _DEFAULT_ROOT = Path(__file__).resolve().parent.parent.parent / "solution_graph"
+
+_CP1252_CHAR_TO_BYTE: Dict[str, int] = {
+    chr_val: b
+    for b in range(0x80, 0xA0)
+    for chr_val in [bytes([b]).decode("cp1252", "ignore")]
+    if chr_val
+}
+_CONT_CHARS = r"[\x80-\xbf" + "".join(re.escape(c) for c in _CP1252_CHAR_TO_BYTE) + r"]"
+_MOJIBAKE_RE = re.compile(
+    rf"(?:[\xc2-\xdf]{_CONT_CHARS}|[\xe0-\xef]{_CONT_CHARS}{{2}}|[\xf0-\xf4]{_CONT_CHARS}{{3}})"
+)
+
+
+def _decode_mojibake_match(match: re.Match[str]) -> str:
+    chunk = match.group(0)
+    raw = bytearray()
+    for ch in chunk:
+        if ch in _CP1252_CHAR_TO_BYTE:
+            raw.append(_CP1252_CHAR_TO_BYTE[ch])
+        else:
+            raw.append(ord(ch))
+    try:
+        return bytes(raw).decode("utf-8")
+    except UnicodeDecodeError:
+        return chunk
+
+
+def fix_mojibake(obj: Any) -> Any:
+    """Repair double-encoded UTF-8 strings (latin-1 and cp1252 mojibake) recursively."""
+    if isinstance(obj, str):
+        if any(ord(c) in range(0xC2, 0xF5) for c in obj):
+            return _MOJIBAKE_RE.sub(_decode_mojibake_match, obj)
+        return obj
+    if isinstance(obj, list):
+        return [fix_mojibake(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: fix_mojibake(v) for k, v in obj.items()}
+    return obj
 
 
 def find_graph_files(root_dir: Optional[Path] = None) -> List[Path]:
@@ -32,7 +71,7 @@ def load_all_graphs(root_dir: Optional[Path] = None, force_reload: bool = False)
 
     for file_path in graph_files:
         with open(file_path, "r", encoding="utf-8") as f:
-            data = json.load(f)
+            data = fix_mojibake(json.load(f))
         graph = SolutionGraph.model_validate(data)
         uuid = graph.graph_meta.problem_uuid
         loaded[uuid] = graph

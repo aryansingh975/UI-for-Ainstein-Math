@@ -208,10 +208,29 @@ export default function LiveSolutionNotebook({
     return { value: problem?.title || 'Solve for the required quantity', isPending: false };
   }, [session, goalStep, isExtractionProblem, text, problem]);
 
-  // Calculation steps
+  // Calculation steps (strictly exclude given, goal, start, and plan/method turns)
   const calcSteps = trail.filter(
-    (t) => t.nodeId !== 'given_extraction' && t.nodeId !== 'goal_extraction' && t.nodeId !== 'start'
+    (t) =>
+      t.nodeId !== 'given_extraction' &&
+      t.nodeId !== 'goal_extraction' &&
+      t.nodeId !== 'start' &&
+      t.nodeId !== session?.method_id
   );
+
+  // Accumulated student plan steps shown in the dedicated Plan section
+  const planSteps = useMemo(() => {
+    if (Array.isArray(session?.plan_steps) && session.plan_steps.length > 0) {
+      return session.plan_steps;
+    }
+    return history
+      .filter(
+        (t) =>
+          t &&
+          t.input &&
+          ((t.verdict === 'PLAN_FEEDBACK' && t.is_correct) || t.approach_only)
+      )
+      .map((t) => t.input);
+  }, [session?.plan_steps, history]);
 
   // Toggle to temporarily hide crossed-out lines without erasing history
   const [hideCuts, setHideCuts] = useState(false);
@@ -249,19 +268,21 @@ export default function LiveSolutionNotebook({
           : 'calc';
 
       if (turn.is_correct) {
-        if (phase === 'calc' && v !== 'WORKING') {
-          if (v === 'MULTI_STEP_ACCEPT') {
-            // Compound input may span multiple trail entries
-            let matchedAny = false;
+        if (phase === 'calc' && v !== 'WORKING' && v !== 'PLAN_FEEDBACK' && !turn.approach_only) {
+          const explicitCount = Number.isInteger(turn.trail_count) ? turn.trail_count : null;
+          if (v === 'MULTI_STEP_ACCEPT' || (explicitCount !== null && explicitCount > 1)) {
+            // Compound input may span multiple trail entries — consume exact count or check ownership BEFORE pushing
+            let consumed = 0;
             while (trailIdx < calcSteps.length) {
+              if (explicitCount !== null && consumed >= explicitCount) break;
               const s = calcSteps[trailIdx];
+              if (explicitCount === null && consumed > 0 && !turn.input.includes(s.input)) break;
               stepNum += 1;
               cTimeline.push({ kind: 'step', stepNum, input: s.input, key: `step-${i}-${trailIdx}` });
               trailIdx += 1;
-              matchedAny = true;
-              if (!turn.input.includes(s.input)) break;
+              consumed += 1;
             }
-            if (!matchedAny) {
+            if (consumed === 0) {
               stepNum += 1;
               cTimeline.push({ kind: 'step', stepNum, input: turn.input, key: `step-${i}` });
             }
@@ -280,13 +301,24 @@ export default function LiveSolutionNotebook({
         continue;
       }
 
-      // Skip showing partial extraction as a cut when it helped advance extraction
-      if (v === 'PARTIAL_EXTRACTION') continue;
+      // Skip showing partial extraction or planning dialogue as a cut
+      if (v === 'PARTIAL_EXTRACTION' || v === 'PLAN_FEEDBACK') continue;
+
+      // If a multi-step input banked valid prefix steps before hitting a mistake on a later clause, draw those valid steps first
+      const bankedCount = phase === 'calc' && Number.isInteger(turn.trail_count) ? turn.trail_count : 0;
+      let banked = 0;
+      while (banked < bankedCount && trailIdx < calcSteps.length) {
+        const s = calcSteps[trailIdx];
+        stepNum += 1;
+        cTimeline.push({ kind: 'step', stepNum, input: s.input, key: `step-${i}-${trailIdx}` });
+        trailIdx += 1;
+        banked += 1;
+      }
 
       cutsCount += 1;
       const cutItem = {
         kind: 'cut',
-        text: turn.input,
+        text: turn.failed_clause || turn.input,
         annotation: getCutAnnotation(turn),
         isJump: v === 'STEP_JUMP' || v === 'EXTRACTION_REQUIRED',
         key: `cut-${i}`
@@ -724,6 +756,37 @@ export default function LiveSolutionNotebook({
             </div>
           )}
 
+          {/* SECTION 2.5: PLAN (Full student strategy across turns, separate from Step 1 calculation) */}
+          {planSteps.length > 0 && (
+            <div className="space-y-0.5 mb-2.5 animate-stage-appear">
+              <h3 className="font-pen text-xl sm:text-2xl font-extrabold text-indigo-950 flex items-center gap-2 flex-wrap">
+                <span>Plan :</span>
+                {session?.plan_completed || session?.method_id ? (
+                  <span className="text-[10px] font-sans font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.2 rounded-md border border-indigo-200/70">
+                    Plan Ready
+                  </span>
+                ) : (
+                  <span className="text-[10px] font-sans font-bold text-sky-700 bg-sky-50 px-1.5 py-0.2 rounded-md border border-sky-200/70">
+                    Building Strategy
+                  </span>
+                )}
+              </h3>
+
+              <div className="space-y-1 font-pen text-base sm:text-lg ink-student">
+                {planSteps.map((pStep, idx) => (
+                  <div key={idx} className="flex items-start gap-2.5 flex-wrap">
+                    <span className="font-mono-math text-[11px] text-sky-700 font-bold pt-1">
+                      {planSteps.length > 1 ? `${idx + 1}.` : '•'}
+                    </span>
+                    <span className="px-2.5 py-0.2 rounded-lg bg-sky-50/75 border border-sky-200/75 text-indigo-950 font-semibold font-mono-math text-xs sm:text-sm">
+                      {pStep}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* SECTION 3: CALCULATION */}
           {isCalcVisible && (
             <div className="space-y-1 animate-stage-appear">
@@ -1051,6 +1114,8 @@ export default function LiveSolutionNotebook({
                     className={`rounded-2xl rounded-tr-xs p-2.5 text-xs shadow-2xs font-mono-math break-words ${
                       turn.is_correct || turn.verdict === 'PARTIAL_EXTRACTION'
                         ? 'bg-indigo-600 text-white'
+                        : turn.verdict === 'PLAN_FEEDBACK'
+                        ? 'bg-sky-600 text-white'
                         : 'bg-rose-600 text-white'
                     }`}
                   >

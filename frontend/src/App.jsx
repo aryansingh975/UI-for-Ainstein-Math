@@ -32,6 +32,8 @@ function mergeStep(prev, stepData) {
     fail_streak: stepData.fail_streak,
     trail: stepData.trail || prev.trail,
     history: stepData.history || prev.history || [],
+    plan_steps: stepData.plan_steps ?? prev?.plan_steps ?? [],
+    plan_completed: Boolean(stepData.plan_completed || prev?.plan_completed),
     method_id: stepData.method_id || prev.method_id,
     method_label: stepData.method_label || prev.method_label,
     is_beginning: false
@@ -269,16 +271,18 @@ export default function App() {
         'MISCONCEPTION',
         'EXTRACTION_REQUIRED',
         'METHOD_LOCKED',
+        'PLAN_FEEDBACK',
         'CONCLUSION_WRONG',
         'GARBAGE',
         'UNPARSED'
       ]);
+      const isProsePlan = !session.method_id && !/[\d=+\-×÷*/^²³]/.test(raw);
 
       // UNIFIED SOCRATIC NAVIGATOR PIPELINE:
       // Every student input goes straight to /api/v1/sessions/{id}/step so the
       // Socratic Navigator (SymPy -> Exact -> Jaccard -> Qwen 3.5 -> Method Waterfall)
       // catches step jumps and resolves methods uniformly without upfront blocking.
-      if (session.guided || !isMultiLine) {
+      if (session.guided || !isMultiLine || isProsePlan) {
         const stepData = await submitTutorStep(session.session_id, raw);
         setInput('');
         setPendingLines([]);

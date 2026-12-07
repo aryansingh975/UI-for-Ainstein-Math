@@ -78,8 +78,46 @@ _SYNONYMS = [
 ]
 _DOMAIN_WORDS = ["volume", "cylinder", "cylinders", "mass", "multiply", "square", "squared", "radius", "height",
                  "subtract", "both", "formula", "total"]
+_GENERIC_DOMAIN_WORDS = sorted(set(_DOMAIN_WORDS) | {
+    "ratio", "ratios", "proportion", "proportional", "equivalent", "simplify", "simplest", "fraction", "fractions",
+    "cross", "product", "products", "divide", "divided", "factor", "factors", "factorize", "factorise", "prime",
+    "percent", "percentage", "profit", "loss", "discount", "interest", "principal", "rate", "depreciation",
+    "power", "powers", "exponent", "exponents", "cube", "root", "inverse", "direct", "equation", "equations",
+    "variable", "variables", "substitute", "elimination", "eliminate", "solve", "compare", "check", "verify",
+    "area", "perimeter", "surface", "tangent", "radius", "chord", "probability", "outcome", "outcomes", "complement",
+})
+_GENERIC_SYNONYMS = [
+    (r"[’‘`]", "'"),
+    (r"\b(?:highest common factor|greatest common divisor|gcd)\b", "hcf"),
+    (r"\b(?:lowest|least) common multiple\b", "lcm"),
+    (r"\bcross[\s-]+multiplicat(?:ion|e)\b|\bcross[\s-]+multiply(?:ing)?\b", "cross multiply"),
+    (r"\bsimplest form\b|\breduce(?:d|s|ing)?\b", "simplify"),
+    (r"\bprime factori[sz](?:ation|e|ing)\b", "prime factor"),
+    (r"\bsquare root\b", "sqrt"),
+    (r"\bcube root\b", "cbrt"),
+    (r"%", " percent "),
+    (r"\bpercent(?:age)?s?\b", "percent"),
+    (r"\s+", " "),
+]
 _DONT_KNOW = ["don't know", "dont know", "do not know", "no idea", "not sure", "idk", "no clue", "give up",
               "dunno", "don't understand", "dont understand", "guide me", "help me"]
+
+
+def normalise_generic(text: str, extra_vocab: Optional[List[str]] = None) -> str:
+    """Normalize student prose across any Grade 8/10 problem using graph vocabulary and math synonyms."""
+    vocab = sorted(set(_GENERIC_DOMAIN_WORDS) | set(extra_vocab or []))
+
+    def fix(m: re.Match) -> str:
+        word = m.group(0)
+        if word in vocab:
+            return word
+        best = process.extractOne(word, vocab, scorer=fuzz.ratio, score_cutoff=80)
+        return best[0] if best and abs(len(best[0]) - len(word)) <= 2 else word
+
+    t = re.sub(r"[a-z]{4,}", fix, text.lower())
+    for pattern, repl in _SYNONYMS[:-1] + _GENERIC_SYNONYMS:
+        t = re.sub(pattern, repl, t)
+    return t.strip()
 
 
 def _without_unknowns(raw: str) -> str:

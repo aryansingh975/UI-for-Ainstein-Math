@@ -21,7 +21,7 @@ import json
 import os
 import re
 import urllib.request
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 import sympy as sp
 from sympy.parsing.sympy_parser import parse_expr, standard_transformations, implicit_multiplication_application
@@ -176,3 +176,71 @@ def check_plan(plan: str, node: Node) -> Optional[Dict[str, Any]]:
         return None
     matches = same(expression, node.plan_formula) if expression else None
     return None if matches is None else {"expression": expression, "matches": matches}
+
+
+_GENERIC_PLAN_PROMPT = """You are checking a student's high-level plan for solving a school maths problem.
+Choose the closest valid method from `methods`, list ONLY step IDs the student actually stated in their own words (never invent unstated steps), and reply with ONE short Socratic sentence (<= 22 words) that never reveals numeric answers.
+Problem: {problem}
+Valid methods and steps:
+{methods}"""
+
+
+def judge_generic_plan(
+    problem_text: str,
+    student_plan: str,
+    methods_payload: List[Dict[str, Any]],
+) -> Optional[Dict[str, Any]]:
+    """Classify a prose plan against graph-derived methods/steps via local Qwen (`PLAN_LLM`), or None."""
+    if not enabled() or not student_plan.strip() or not methods_payload:
+        return None
+    valid_methods = {m["method_id"] for m in methods_payload}
+    valid_steps = {s["id"] for m in methods_payload for s in m.get("steps", [])}
+    summary = "\n".join(
+        f"- {m['method_id']} ({m['label']}): " + " -> ".join(f"{s['id']}:{s['label']}" for s in m.get("steps", []))
+        for m in methods_payload
+    )
+    schema = {
+        "type": "object",
+        "properties": {
+            "category": {"type": "string", "enum": ["complete", "partial", "dont_know", "off_topic"]},
+            "method_id": {"type": ["string", "null"]},
+            "steps_mentioned": {"type": "array", "items": {"type": "string"}},
+            "missing_step_id": {"type": ["string", "null"]},
+            "feedback": {"type": "string"},
+        },
+        "required": ["category", "method_id", "steps_mentioned", "missing_step_id", "feedback"],
+    }
+    body = {
+        "model": _model(),
+        "stream": False,
+        "think": False,
+        "keep_alive": KEEP_ALIVE,
+        "format": schema,
+        "options": {"temperature": 0},
+        "messages": [
+            {"role": "system", "content": _GENERIC_PLAN_PROMPT.format(problem=problem_text, methods=summary)},
+            {"role": "user", "content": student_plan},
+        ],
+    }
+    try:
+        raw = json.loads(_post("/api/chat", body)["message"]["content"])
+        cat = raw.get("category")
+        mid = raw.get("method_id")
+        if cat not in ("complete", "partial", "dont_know", "off_topic"):
+            return None
+        if mid is not None and mid not in valid_methods:
+            mid = None
+        mentioned = [sid for sid in (raw.get("steps_mentioned") or []) if sid in valid_steps]
+        missing = raw.get("missing_step_id")
+        if missing not in valid_steps:
+            missing = None
+        fb = " ".join(str(raw.get("feedback") or "").split())[:220]
+        return {
+            "category": cat,
+            "method_id": mid,
+            "steps_mentioned": mentioned,
+            "missing_step_id": missing,
+            "feedback": fb,
+        }
+    except Exception:
+        return None
