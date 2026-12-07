@@ -1,0 +1,489 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-abcabc-q4",
+    "problem_uuid": "g08-hegp206-abcabc-q4",
+    "problem_text": "Consider any 3-digit number, say abc. Make it a 6-digit number by repeating the digits, that is abcabc. Divide this number by 7, then by 11, and finally by 13. What do you get? Try this with other numbers. Figure out why it works. [Hint: Multiply 7, 11 and 13.]",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "identity_vars": [
+      "a",
+      "b",
+      "c",
+      "n"
+    ],
+    "digit_numbers": {
+      "abcabc": "100000*a + 10000*b + 1000*c + 100*a + 10*b + c",
+      "abc": "100*a + 10*b + c",
+      "n": "100*a + 10*b + c"
+    },
+    "sympy_note": "Algebra proof checked by plugins/identity.py: every '=' must be a true identity in a, b, c, n; digit strings (abcabc, abc, n) are numbers by place value, not products.",
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): Q1 given, Q2 goal, Q3 describe the plan (optional: correct working skips it). Then the student proves it alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "description": "abcabc = 1000 × abc + abc = 1001 × abc and 1001 = 7 × 11 × 13, so dividing by 7, 11 and 13 gives back abc. Path A calls abc = n (abcabc = 1000n + n); Path B expands by place value (100100a + 10010b + 1001c).",
+    "created": "2026-12-06",
+    "problem_context": {
+      "topic": "Algebra Play – Decoding Divisibility Tricks",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q4 (p. 145)"
+    },
+    "navigation_label": "abcabc ÷ 7 ÷ 11 ÷ 13",
+    "total_methods": 2,
+    "total_nodes": 13,
+    "total_edges": 13,
+    "solver_key": "P2 6.6-4"
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Consider any 3-digit number, say abc. Make it a 6-digit number by repeating the digits, that is abcabc. Divide this number by 7, then by 11, and finally by 13. What do you get? Try this with other numbers. Figure out why it works. [Hint: Multiply 7, 11 and 13.]",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "A 3-digit number abc is repeated to make abcabc, which is divided by 7, then 11, then 13.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "a 3-digit number abc repeated to make abcabc, divided by 7, 11 and 13",
+        "abcabc divided by 7, then 11, then 13"
+      ],
+      "hints": [
+        "What number does the question start with?",
+        "What 6-digit number is made from it, and what is it divided by?",
+        "abc is repeated to make abcabc, which is divided by 7, then by 11, then by 13"
+      ],
+      "optional": false,
+      "keywords": [
+        "abcabc"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "What we get after the three divisions, and why it works.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "what we get after dividing by 7, 11 and 13, and why it works",
+        "what we get and why",
+        "why it works"
+      ],
+      "hints": [
+        "Read the questions in the problem.",
+        "One asks 'What do you get?', one asks 'why'.",
+        "What we get, and why it works"
+      ],
+      "optional": false,
+      "keywords": [
+        "why|what"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find out why this works?",
+      "accept": [],
+      "hints": [
+        "How is abcabc made from abc? Where does the first abc sit?",
+        "Is there a factor that both parts share?",
+        "Dividing by 7, then 11, then 13 is like dividing by one number. Which?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing abcabc using abc",
+          "keywords": [
+            "1000",
+            "thousand",
+            "shift",
+            "place value",
+            "abc × 1000",
+            "expand",
+            "100000",
+            "repeat"
+          ],
+          "hints": [
+            "How is abcabc made from abc? Where does the first abc sit?",
+            "Example: 4545 = 45 × 100 + 45. What about abcabc?"
+          ],
+          "answer": "Write abcabc = 1000 × abc + abc."
+        },
+        {
+          "id": "C2",
+          "idea": "taking out a common factor (1001)",
+          "keywords": [
+            "1001",
+            "common",
+            "factor",
+            "take out",
+            "multiple"
+          ],
+          "hints": [
+            "Is there a factor that both parts share?",
+            "1000 × abc + abc = ? × abc"
+          ],
+          "answer": "Take out abc: abcabc = 1001 × abc."
+        },
+        {
+          "id": "C3",
+          "idea": "multiplying 7, 11 and 13",
+          "keywords": [
+            "7 × 11 × 13",
+            "7x11x13",
+            "7*11*13",
+            "multiply 7",
+            "product of 7",
+            "7, 11 and 13",
+            "7 11 13",
+            "multiply them"
+          ],
+          "hints": [
+            "Dividing by 7, then 11, then 13 is like dividing by one number. Which?",
+            "Use the hint: multiply 7, 11 and 13."
+          ],
+          "answer": "7 × 11 × 13 = 1001, so the three divisions divide by 1001."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "n",
+          "1000n",
+          "1000 ×",
+          "× 1000",
+          "thousand",
+          "call abc"
+        ],
+        "method2": [
+          "each digit",
+          "place value",
+          "100000",
+          "every digit",
+          "expand"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "7 + 11 + 13",
+            "add 7, 11",
+            "add 7 11",
+            "31"
+          ],
+          "response": "Dividing by 7, then 11, then 13: is that like dividing by their sum, or by something else?"
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "a × b × c",
+            "a*b*c",
+            "product of the digits",
+            "multiply the digits"
+          ],
+          "response": "Here abc is a 3-digit number, not a × b × c. How is abcabc built from it?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with abcabc. How will you find out why dividing by 7, 11 and 13 works?",
+      "retry_response": "Use that idea and try the plan again: how will you find out why this works?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 45 × 100 + 45?",
+          "understanding": "4545: repeating a number shifts it and adds it"
+        },
+        {
+          "id": "K2",
+          "question": "What is 1000x + x?",
+          "understanding": "1001x"
+        },
+        {
+          "id": "K3",
+          "question": "What is 7 × 11 × 13?",
+          "understanding": "1001"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write abcabc = 1000 × abc + abc = 1001 × abc, and use 1001 = 7 × 11 × 13.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "p_example",
+      "type": "step",
+      "label": "Try an Example",
+      "description": "e.g. 123123 ÷ 7 = 17589, ÷ 11 = 1599, ÷ 13 = 123: we get back 123.",
+      "prompt": "Try it: pick a 3-digit number, repeat it, and divide by 7, then 11, then 13.",
+      "accept": [
+        "123123 ÷ 7 = 17589",
+        "17589 ÷ 11 = 1599",
+        "1599 ÷ 13 = 123"
+      ],
+      "hints": [
+        "Choose any 3-digit number and write it twice.",
+        "Divide the 6-digit number by 7, then the answer by 11, then by 13.",
+        "123123 ÷ 7 = 17589, 17589 ÷ 11 = 1599, 1599 ÷ 13 = 123"
+      ],
+      "optional": true,
+      "identity_step": {
+        "contains_any": [
+          "÷7",
+          "/7",
+          "÷11",
+          "/11",
+          "÷13",
+          "/13",
+          "7×11×13",
+          "7*11*13"
+        ]
+      }
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Call abc = n",
+      "description": "abcabc = 1000n + n = 1001n.",
+      "prompt": "Let n = abc. Write abcabc using n.",
+      "accept": [
+        "let n = abc"
+      ],
+      "hints": [],
+      "jev_description": "Let n = abc. Then abcabc = 1000n + n = 1001n, and 1001 = 7 × 11 × 13, so dividing by 7, 11, 13 gives n."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Write abcabc Using abc",
+      "description": "abcabc = 1000 × abc + abc (= 1000n + n).",
+      "prompt": "How is abcabc made from abc? Write it with abc (or n).",
+      "accept": [
+        "abcabc = 1000 × abc + abc",
+        "abcabc = 1000n + n"
+      ],
+      "hints": [
+        "Where is the first abc in abcabc: in which places?",
+        "The first abc is shifted 3 places, i.e. multiplied by 1000.",
+        "abcabc = 1000 × abc + abc"
+      ],
+      "identity_step": {
+        "value": "1001*(100*a + 10*b + c)",
+        "contains": [
+          "1000"
+        ]
+      }
+    },
+    {
+      "id": "method2",
+      "type": "method",
+      "label": "Path B: Place Value of Each Digit",
+      "description": "abcabc = 100000a + 10000b + 1000c + 100a + 10b + c = 100100a + 10010b + 1001c.",
+      "prompt": "Write abcabc using the place value of each digit.",
+      "accept": [
+        "expand abcabc by place value"
+      ],
+      "hints": [],
+      "jev_description": "abcabc = 100000a + 10000b + 1000c + 100a + 10b + c = 100100a + 10010b + 1001c = 1001(100a + 10b + c)."
+    },
+    {
+      "id": "m2_s1",
+      "type": "step",
+      "label": "Expand abcabc",
+      "description": "abcabc = 100000a + 10000b + 1000c + 100a + 10b + c.",
+      "prompt": "Write abcabc with each digit times its place value.",
+      "accept": [
+        "abcabc = 100000a + 10000b + 1000c + 100a + 10b + c"
+      ],
+      "hints": [
+        "abcabc has 6 places. What is the first a worth?",
+        "The first a is a hundred-thousand, the first b ten-thousands…",
+        "100000a + 10000b + 1000c + 100a + 10b + c"
+      ],
+      "identity_step": {
+        "value": "1001*(100*a + 10*b + c)",
+        "contains": [
+          "100000"
+        ]
+      }
+    },
+    {
+      "id": "m2_s2",
+      "type": "step",
+      "label": "Collect Like Terms",
+      "description": "100100a + 10010b + 1001c.",
+      "prompt": "Collect the a terms, the b terms and the c terms.",
+      "accept": [
+        "100000a + 100a + 10000b + 10b + 1000c + c = 100100a + 10010b + 1001c"
+      ],
+      "hints": [
+        "Put the two a terms together.",
+        "100000a + 100a = ?",
+        "100100a + 10010b + 1001c"
+      ],
+      "identity_step": {
+        "value": "1001*(100*a + 10*b + c)",
+        "form": "collected"
+      }
+    },
+    {
+      "id": "p_factor",
+      "type": "step",
+      "label": "Take Out 1001",
+      "description": "abcabc = 1001 × abc = 1001(100a + 10b + c).",
+      "prompt": "Write abcabc as a product with abc.",
+      "accept": [
+        "abcabc = 1001 × abc",
+        "abcabc = 1001(100a + 10b + c)",
+        "1001n"
+      ],
+      "hints": [
+        "What do both parts (or all the terms) share?",
+        "Take abc (or 100a + 10b + c) outside a bracket.",
+        "abcabc = 1001 × abc"
+      ],
+      "identity_step": {
+        "value": "1001*(100*a + 10*b + c)",
+        "form": "factored",
+        "contains": [
+          "1001"
+        ]
+      }
+    },
+    {
+      "id": "p_1001",
+      "type": "step",
+      "label": "Multiply 7, 11 and 13",
+      "description": "7 × 11 × 13 = 1001.",
+      "prompt": "Use the hint: what is 7 × 11 × 13?",
+      "accept": [
+        "7 × 11 × 13 = 1001",
+        "1001 = 7 × 11 × 13"
+      ],
+      "hints": [
+        "Multiply 7 and 11 first.",
+        "77 × 13 = ?",
+        "7 × 11 × 13 = 1001"
+      ],
+      "identity_step": {
+        "contains": [
+          "1001"
+        ],
+        "contains_any": [
+          "7×11×13",
+          "7*11*13",
+          "77×13",
+          "77*13",
+          "7×143",
+          "11×91"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "We get back abc: abcabc = 1001 × abc and dividing by 7, 11 and 13 is dividing by 1001.",
+      "prompt": "So what do you get, and why?",
+      "accept": [
+        "we get back abc because abcabc = 1001 × abc and 7 × 11 × 13 = 1001",
+        "we get abc back",
+        "the answer is abc",
+        "we get the original 3-digit number abc"
+      ],
+      "hints": [
+        "Dividing by 7, then 11, then 13 divides by what single number?",
+        "abcabc = 1001 × abc.",
+        "We get back abc, because abcabc = 1001 × abc and 1001 = 7 × 11 × 13"
+      ],
+      "keywords": [
+        "abc"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "p_example",
+      "label": "Try an Example"
+    },
+    {
+      "from": "p_example",
+      "to": "method1",
+      "label": "Path A: Call abc = n"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Write abcabc Using abc"
+    },
+    {
+      "from": "m1_s1",
+      "to": "p_factor",
+      "label": "Take Out 1001"
+    },
+    {
+      "from": "p_example",
+      "to": "method2",
+      "label": "Path B: Place Value of Each Digit"
+    },
+    {
+      "from": "method2",
+      "to": "m2_s1",
+      "label": "Expand abcabc"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Collect Like Terms"
+    },
+    {
+      "from": "m2_s2",
+      "to": "p_factor",
+      "label": "Take Out 1001"
+    },
+    {
+      "from": "p_factor",
+      "to": "p_1001",
+      "label": "Multiply 7, 11 and 13"
+    },
+    {
+      "from": "p_1001",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

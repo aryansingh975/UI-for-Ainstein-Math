@@ -1,0 +1,450 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-cows-q8",
+    "problem_uuid": "g08-hegp206-cows-q8",
+    "problem_text": "Two friends, Gauri and Naina, are cowherds. One day, they pass each other on the road with their cows. Gauri says to Naina, \"You have twice as many cows as I do\". Naina says, \"That's true, but if I gave you three of my cows, we would each have the same number of cows\". How many cows do Gauri and Naina have?",
+    "solver_key": "P2 6.6-8",
+    "equation": "2*x - 3 = x + 3",
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Gauri x, Naina 2x: 2x − 3 = x + 3, x = 6; Gauri 6, Naina 12. Or Naina x, Gauri x/2: x − 3 = x/2 + 3, x = 12.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q8 (p. 146)"
+    },
+    "navigation_label": "Gauri and Naina's Cows",
+    "total_methods": 2,
+    "sympy_note": "x means Gauri's cows in Method 1 but Naina's in Method 2, so each method has its own sympy_equation.",
+    "total_nodes": 14,
+    "total_edges": 14
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Two friends, Gauri and Naina, are cowherds. One day, they pass each other on the road with their cows. Gauri says to Naina, \"You have twice as many cows as I do\". Naina says, \"That's true, but if I gave you three of my cows, we would each have the same number of cows\". How many cows do Gauri and Naina have?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Naina has twice as many cows as Gauri; if Naina gives 3 cows to Gauri, they have the same number.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "Naina has twice as many cows, and giving 3 makes them equal",
+        "twice as many, and after giving 3 they are equal"
+      ],
+      "hints": [
+        "What does Gauri say?",
+        "What does Naina say?",
+        "Naina has twice as many; after giving 3, they are equal"
+      ],
+      "optional": false,
+      "keywords": [
+        "twice|two"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The number of cows each has.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "how many cows each has",
+        "the cows of Gauri and Naina"
+      ],
+      "hints": [
+        "Read the question.",
+        "Whose cows?",
+        "How many cows Gauri and Naina each have"
+      ],
+      "optional": false,
+      "keywords": [
+        "cow"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the number of cows?",
+      "accept": [],
+      "hints": [
+        "What don't you know? How can you name it?",
+        "What happens when Naina gives 3 cows?",
+        "How can you use 'the same number'?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "naming the unknown",
+          "keywords": [
+            "let",
+            "x",
+            "g",
+            "letter",
+            "variable",
+            "unknown",
+            "suppose"
+          ],
+          "hints": [
+            "What don't you know? How can you name it?",
+            "Let Gauri have x cows."
+          ],
+          "answer": "Let Gauri have x cows; Naina has 2x."
+        },
+        {
+          "id": "C2",
+          "idea": "writing the numbers after giving 3 cows",
+          "keywords": [
+            "give",
+            "gave",
+            "- 3",
+            "+ 3",
+            "-3",
+            "+3",
+            "minus 3",
+            "plus 3",
+            "after"
+          ],
+          "hints": [
+            "What happens when Naina gives 3 cows?",
+            "Naina has 3 fewer, Gauri 3 more."
+          ],
+          "answer": "Naina: 2x − 3, Gauri: x + 3."
+        },
+        {
+          "id": "C3",
+          "idea": "making them equal and solving",
+          "keywords": [
+            "equal",
+            "same",
+            "equation",
+            "solve"
+          ],
+          "hints": [
+            "How can you use 'the same number'?",
+            "Set the two expressions equal."
+          ],
+          "answer": "2x − 3 = x + 3; solve."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "gauri has x",
+          "gauri's cows be x",
+          "gauri = x",
+          "gauri x",
+          "naina has 2x",
+          "2x"
+        ],
+        "method2": [
+          "naina has x",
+          "naina's cows be x",
+          "naina = x",
+          "x/2"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "C2",
+          "keywords": [
+            "2x + 3",
+            "x - 3 = 2x",
+            "gauri gives",
+            "gauri gave"
+          ],
+          "response": "Who gives the cows to whom? Naina gives 3 to Gauri."
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "2x - 3 = x",
+            "2x - 3 = x,",
+            "equal to x"
+          ],
+          "response": "After Naina gives 3, Gauri has 3 more too. What does Gauri have then?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the number of cows?",
+      "retry_response": "Use that idea and try the plan again: how will you find the number of cows?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If Gauri has x cows, how many does Naina have?",
+          "understanding": "2x"
+        },
+        {
+          "id": "K2",
+          "question": "If you give away 3 of 2x, how many are left?",
+          "understanding": "2x − 3"
+        },
+        {
+          "id": "K3",
+          "question": "Solve 2x − 3 = x + 3.",
+          "understanding": "x = 6"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let Gauri have x cows, so Naina has 2x; after giving 3, Naina has 2x − 3 and Gauri x + 3; make them equal and solve.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Gauri's Cows = x",
+      "description": "Naina 2x; 2x − 3 = x + 3; x = 6.",
+      "prompt": "Let Gauri have x cows.",
+      "accept": [
+        "Let Gauri have x cows."
+      ],
+      "hints": [],
+      "jev_description": "Gauri x, Naina 2x; 2x − 3 = x + 3; x = 6; Naina 12.",
+      "sympy_equation": "2*x - 3 = x + 3"
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Naina's Cows",
+      "description": "Naina has 2x.",
+      "prompt": "Let Gauri have x cows. How many does Naina have?",
+      "accept": [
+        "naina has 2x",
+        "2x"
+      ],
+      "hints": [
+        "Naina has twice as many.",
+        "2 × x.",
+        "2x"
+      ],
+      "optional": true
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Form the Equation",
+      "description": "2x − 3 = x + 3",
+      "prompt": "After Naina gives 3 cows to Gauri, they have the same number. Write an equation.",
+      "accept": [
+        "2x - 3 = x + 3"
+      ],
+      "hints": [
+        "Naina has 3 fewer, Gauri 3 more.",
+        "Set them equal.",
+        "2x − 3 = x + 3"
+      ]
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Solve",
+      "description": "x = 6",
+      "prompt": "Solve the equation. What is x?",
+      "accept": [
+        "2x - x = 3 + 3, x = 6",
+        "x = 6"
+      ],
+      "hints": [
+        "Bring the x terms together.",
+        "And the numbers.",
+        "x = 6"
+      ]
+    },
+    {
+      "id": "method2",
+      "type": "method",
+      "label": "Path B: Naina's Cows = x",
+      "description": "Gauri x/2; x − 3 = x/2 + 3; x = 12.",
+      "prompt": "Let Naina have x cows.",
+      "accept": [
+        "Let Naina have x cows."
+      ],
+      "hints": [],
+      "jev_description": "Naina x, Gauri x/2; x − 3 = x/2 + 3; x = 12; Gauri 6.",
+      "sympy_equation": "x - 3 = x/2 + 3"
+    },
+    {
+      "id": "m2_s1",
+      "type": "step",
+      "label": "Gauri's Cows",
+      "description": "Gauri has x/2.",
+      "prompt": "Let Naina have x cows. How many does Gauri have?",
+      "accept": [
+        "gauri has x/2",
+        "x/2"
+      ],
+      "hints": [
+        "Naina has twice as many as Gauri.",
+        "So Gauri has half.",
+        "x/2"
+      ],
+      "optional": true
+    },
+    {
+      "id": "m2_s2",
+      "type": "step",
+      "label": "Form the Equation",
+      "description": "x − 3 = x/2 + 3",
+      "prompt": "After Naina gives 3 cows to Gauri, they have the same number. Write an equation.",
+      "accept": [
+        "x - 3 = x/2 + 3"
+      ],
+      "hints": [
+        "Naina has 3 fewer, Gauri 3 more.",
+        "Set them equal.",
+        "x − 3 = x/2 + 3"
+      ]
+    },
+    {
+      "id": "m2_s3",
+      "type": "step",
+      "label": "Solve",
+      "description": "x = 12",
+      "prompt": "Solve the equation. What is x?",
+      "accept": [
+        "x/2 = 6, x = 12",
+        "x = 12"
+      ],
+      "hints": [
+        "Bring the x terms together.",
+        "x − x/2 = ?",
+        "x = 12"
+      ]
+    },
+    {
+      "id": "p_both",
+      "type": "step",
+      "label": "Both Numbers",
+      "description": "Gauri 6, Naina 12.",
+      "prompt": "So how many cows does each have?",
+      "accept": [
+        "Gauri has 6 and Naina has 12"
+      ],
+      "hints": [
+        "Remember what x stands for.",
+        "One has twice the other.",
+        "Gauri 6, Naina 12"
+      ],
+      "keywords": [
+        "6",
+        "12"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "Gauri has 6 cows and Naina has 12 cows (12 − 3 = 9 = 6 + 3).",
+      "prompt": "How many cows do Gauri and Naina have?",
+      "accept": [
+        "Gauri has 6 cows and Naina has 12",
+        "Gauri 6, Naina 12"
+      ],
+      "hints": [
+        "Use the numbers you found.",
+        "Say whose is whose.",
+        "Gauri 6, Naina 12"
+      ],
+      "answer_values": [
+        "6",
+        "12"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Gauri's Cows = x"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Naina's Cows"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Form the Equation"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Solve"
+    },
+    {
+      "from": "m1_s3",
+      "to": "p_both",
+      "label": "Both Numbers"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Path B: Naina's Cows = x"
+    },
+    {
+      "from": "method2",
+      "to": "m2_s1",
+      "label": "Gauri's Cows"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Form the Equation"
+    },
+    {
+      "from": "m2_s2",
+      "to": "m2_s3",
+      "label": "Solve"
+    },
+    {
+      "from": "m2_s3",
+      "to": "p_both",
+      "label": "Both Numbers"
+    },
+    {
+      "from": "p_both",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

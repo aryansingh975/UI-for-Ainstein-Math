@@ -1,0 +1,377 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-date-trick",
+    "problem_uuid": "g08-hegp206-date-trick",
+    "problem_text": "Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day. Tell me your answer. (For 26/01: 1 × 5 = 5, 5 + 6 = 11, 11 × 4 = 44, 44 + 9 = 53, 53 × 5 = 265, 265 + 26 = 291.) Find the dates if the final answers are the following: (i) 1269 (ii) 394 (iii) 296.",
+    "solver_key": "P2 6.2-5",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Answer = 100M + D + 165; subtract 165: 1104 → 4 November, 229 → 29 February (leap year), 131 → 31 January.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.2 Thinking about 'Think of a Number' Tricks, date trick (p. 136)"
+    },
+    "navigation_label": "Date Trick: Find the Dates",
+    "total_methods": 1,
+    "identity_vars": [
+      "M",
+      "D"
+    ],
+    "identity_truth": false,
+    "sympy_note": "Numbers are checked by SymPy; the expression 100M + D + 165 by plugins/identity.py.",
+    "total_nodes": 10,
+    "total_edges": 9
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Think of a date. Multiply the month by 5. Add 6. Multiply by 4. Add 9. Multiply by 5. Add the day. Tell me your answer. (For 26/01: 1 × 5 = 5, 5 + 6 = 11, 11 × 4 = 44, 44 + 9 = 53, 53 × 5 = 265, 265 + 26 = 291.) Find the dates if the final answers are the following: (i) 1269 (ii) 394 (iii) 296.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "The date trick's steps, and three final answers: 1269, 394 and 296.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "the trick's steps and the answers 1269, 394 and 296",
+        "final answers 1269, 394, 296"
+      ],
+      "hints": [
+        "What steps does the trick use?",
+        "Which three final answers are given?",
+        "The trick, and the answers 1269, 394 and 296"
+      ],
+      "optional": false,
+      "keywords": [
+        "1269|394|296"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The date that gives each answer.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the dates for each answer",
+        "the three dates",
+        "which dates give these answers"
+      ],
+      "hints": [
+        "Read the question.",
+        "For each answer, find…",
+        "The date for each answer"
+      ],
+      "optional": false,
+      "keywords": [
+        "date"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the dates?",
+      "accept": [],
+      "hints": [
+        "How could you write the steps for any month and day?",
+        "What number does the trick always add on?",
+        "After subtracting, what do the last two digits stand for?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing the trick with letters",
+          "keywords": [
+            "letter",
+            "m",
+            "d",
+            "month",
+            "100m",
+            "algebra",
+            "expression",
+            "let"
+          ],
+          "hints": [
+            "How could you write the steps for any month and day?",
+            "Let the month be M and the day be D."
+          ],
+          "answer": "Let the month be M and the day be D."
+        },
+        {
+          "id": "C2",
+          "idea": "finding what to subtract (165)",
+          "keywords": [
+            "165",
+            "subtract",
+            "take away",
+            "minus"
+          ],
+          "hints": [
+            "What number does the trick always add on?",
+            "Simplify the steps: 100M + D + ?"
+          ],
+          "answer": "The answer is 100M + D + 165, so subtract 165."
+        },
+        {
+          "id": "C3",
+          "idea": "reading the month and day from the digits",
+          "keywords": [
+            "last two digits",
+            "digits",
+            "read",
+            "month and day",
+            "day is"
+          ],
+          "hints": [
+            "After subtracting, what do the last two digits stand for?",
+            "100M + D: which part is the day?"
+          ],
+          "answer": "The last two digits are the day; the rest is the month."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "100m",
+          "letter",
+          "165"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "divide by 5",
+            "divide by 100",
+            "reverse each step",
+            "undo each step"
+          ],
+          "response": "Undoing each step works but is slow. Can you write the whole trick as one expression first?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the dates?",
+      "retry_response": "Use that idea and try the plan again: how will you find the dates?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If the month is M, what is it after 'multiply by 5'?",
+          "understanding": "5M"
+        },
+        {
+          "id": "K2",
+          "question": "Simplify 5(4(5M + 6) + 9).",
+          "understanding": "100M + 165"
+        },
+        {
+          "id": "K3",
+          "question": "In 100M + D with D at most 31, what are the last two digits?",
+          "understanding": "D"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write the trick as 100M + D + 165, subtract 165 from the answer, and read the month and day from the digits.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Write the Trick with Letters",
+      "description": "100M + D + 165; subtract 165; read M and D.",
+      "prompt": "Let the month be M and the day be D.",
+      "accept": [
+        "Let the month be M and the day be D."
+      ],
+      "hints": [],
+      "jev_description": "Date trick: month M, day D; 5M, 5M + 6, 20M + 24, 20M + 33, 100M + 165, + D. Subtract 165 and read the digits."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "The Trick as Algebra",
+      "description": "100M + D + 165",
+      "prompt": "Let the month be M and the day be D. Write the final answer in terms of M and D.",
+      "accept": [
+        "100M + 165 + D"
+      ],
+      "hints": [
+        "Write the expression after each step.",
+        "5M, then 5M + 6, then 20M + 24 …",
+        "100M + 165 + D"
+      ],
+      "optional": true,
+      "identity_step": {
+        "value": "100*M + D + 165"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Date for 1269",
+      "description": "1269 − 165 = 1104 → 4 November.",
+      "prompt": "Which date gives 1269?",
+      "accept": [
+        "1269 - 165 = 1104, so 4 November"
+      ],
+      "hints": [
+        "Subtract the number the trick always adds.",
+        "1269 − 165 = ?",
+        "1104: 4 November"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains_any": [
+          "1104",
+          "4November",
+          "4/11",
+          "04/11",
+          "4thNovember"
+        ]
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Date for 394",
+      "description": "394 − 165 = 229 → 29 February (only in a leap year).",
+      "prompt": "Which date gives 394?",
+      "accept": [
+        "394 - 165 = 229, so 29 February"
+      ],
+      "hints": [
+        "Subtract 165 again.",
+        "394 − 165 = ?",
+        "229: 29 February"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains_any": [
+          "229",
+          "29February",
+          "29/02",
+          "29/2",
+          "29thFebruary"
+        ]
+      }
+    },
+    {
+      "id": "m1_s4",
+      "type": "step",
+      "label": "Date for 296",
+      "description": "296 − 165 = 131 → 31 January.",
+      "prompt": "Which date gives 296?",
+      "accept": [
+        "296 - 165 = 131, so 31 January"
+      ],
+      "hints": [
+        "Subtract 165 again.",
+        "296 − 165 = ?",
+        "131: 31 January"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains_any": [
+          "131",
+          "31January",
+          "31/01",
+          "31/1",
+          "31stJanuary"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "(i) 4 November (ii) 29 February, only possible in a leap year (iii) 31 January.",
+      "prompt": "So which dates were chosen?",
+      "accept": [
+        "(i) 4 November (ii) 29 February (iii) 31 January",
+        "4 November, 29 February and 31 January"
+      ],
+      "hints": [
+        "Use the dates you found.",
+        "Write them in order.",
+        "(i) 4 November (ii) 29 February (iii) 31 January"
+      ],
+      "keywords": [
+        "November",
+        "February",
+        "January"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Write the Trick with Letters"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "The Trick as Algebra"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Date for 1269"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Date for 394"
+    },
+    {
+      "from": "m1_s3",
+      "to": "m1_s4",
+      "label": "Date for 296"
+    },
+    {
+      "from": "m1_s4",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

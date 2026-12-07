@@ -7,7 +7,7 @@
     "variable": "x",
     "use_jev": true,
     "sympy_can_finish": false,
-    "sympy_note": "x means the daughter's age in Method 1 but the mother's age in Method 2, so each method has its own sympy_equation. sympy_can_finish is false because finding x is not always the final answer (Method 2 gives the mother's age, 30); the conclusion node decides when the problem is solved.",
+    "sympy_note": "x means the daughter's age in Method 1 but the mother's age in Method 2, so each method node has its own sympy_equation; the navigator checks lines with the equation of the method the student is on (before that, a line is wrong only if it is wrong for every method). The conclusion node decides when the problem is solved.",
     "navigation_label": "Mother-Daughter Age Problem",
     "problem_context": {
       "topic": "Linear Equations – Word Problems",
@@ -16,12 +16,16 @@
       "grade": 8
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
-    "description": "A classic age word problem solved by linear equations (daughter = x or mother = x) or constant age difference ratios.",
-    "created": "2026-10-12",
+    "version": "2.0.0",
+    "description": "Mother-daughter age problem: mother = 5 × daughter now; after 6 years mother = 3 × daughter. Answer: daughter 6, mother 30. Path A: daughter = x, 5x + 6 = 3(x + 6). Path B: mother = x, x + 6 = 3(x/5 + 6). Path C: constant age difference (5 : 1 → 6 : 2).",
+    "created": "2026-12-04",
     "total_methods": 3,
-    "total_nodes": 19,
-    "total_edges": 20
+    "total_nodes": 20,
+    "total_edges": 21,
+    "guided": true,
+    "llm_tutor": true,
+    "guided_note": "Guided mode (same pattern as Class 10 Ex 12.2 Q6): Q1 given, Q2 goal, Q3 describe the plan. A correct plan needs no hints; a wrong plan or I-don't-know gets K1, K2, K3, then the plan is shown. Then the student solves alone: daughter = x (A), mother = x (B) or the ratio method (C); SymPy checks each line and only mistakes get feedback.",
+    "solver_key": "P2 6.6-7"
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -31,47 +35,43 @@
       "type": "start",
       "label": "Problem Statement",
       "description": "Mother is 5 times her daughter's present age. After 6 years, the mother will be 3 times her daughter's age. Find the present age of daughter.",
-      "prompt": "Read the problem carefully. What information is given to us?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Look for number relationships between the mother's age and daughter's age.",
-        "There are two time points: the present and after 6 years.",
-        "Identify all given facts before choosing a strategy."
+        "Answer the question shown above the box."
       ]
     },
     {
       "id": "given_extraction",
       "type": "extraction",
       "optional": false,
-      "label": "Extract Given Information",
+      "label": "What Is Given",
       "description": "Identify the known facts from the problem.",
-      "prompt": "What are the given facts in this problem?",
+      "prompt": "What is given in the question?",
       "accept": [
         "mother is 5 times daughter's age",
         "after 6 years mother is 3 times daughter's age",
         "mother = 5 × daughter",
-        "5x and 3(x+6)",
         "mother is 5 times daughters present age and after 6 years mother is 3 times daughters age",
         "mother's age = 5 × daughter's age now; after 6 years mother = 3 × daughter"
       ],
       "hints": [
-        "Focus on age ratios mentioned in the problem.",
-        "Two facts: (1) current ratio, (2) future ratio after 6 years.",
-        "Given: Mother's age = 5 × daughter's age now. After 6 years: Mother's age + 6 = 3 × (daughter's age + 6)."
+        "The question tells you two things about their ages: one now, one later.",
+        "Now: how many times the daughter's age is the mother's? After 6 years: how many times?",
+        "Now the mother is 5 times as old as the daughter; after 6 years she will be 3 times as old."
       ]
     },
     {
       "id": "goal_extraction",
       "type": "extraction",
       "optional": false,
-      "label": "Identify the Goal",
+      "label": "What We Need to Find",
       "description": "What does the problem ask us to find?",
       "prompt": "What do we need to find?",
       "accept": [
         "daughter's present age",
         "present age of daughter",
         "age of daughter",
-        "find x",
         "daughter's age now",
         "how old is the daughter"
       ],
@@ -82,319 +82,446 @@
       ]
     },
     {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the daughter's present age?",
+      "accept": [],
+      "hints": [
+        "What do you not know yet? How could you name it?",
+        "How do both ages change after 6 years?",
+        "How can 'three times' after 6 years help you find the age?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "naming the unknown age",
+          "keywords": [
+            "let",
+            "suppose",
+            "assume",
+            "variable",
+            "unknown",
+            "age be",
+            "age as",
+            "x",
+            "ratio",
+            "unit"
+          ],
+          "hints": [
+            "We don't know the daughter's age yet. How can we name it?",
+            "Example: let the daughter's present age be x years. Then what is the mother's age?"
+          ],
+          "answer": "Let the daughter's present age be x years; then the mother's is 5x."
+        },
+        {
+          "id": "C2",
+          "idea": "writing both ages after 6 years",
+          "keywords": [
+            "after 6",
+            "after six",
+            "6 years",
+            "six years",
+            "add 6",
+            "+ 6",
+            "+6",
+            "future",
+            "later",
+            "in 6"
+          ],
+          "hints": [
+            "What happens to both ages after 6 years?",
+            "If someone is a years old now, how old will they be in 6 years?"
+          ],
+          "answer": "After 6 years both are 6 years older: x + 6 and 5x + 6."
+        },
+        {
+          "id": "C3",
+          "idea": "using 'three times' to form an equation and solve it",
+          "keywords": [
+            "equation",
+            "3 times",
+            "three times",
+            "thrice",
+            "solve",
+            "compare",
+            "equal",
+            "difference"
+          ],
+          "hints": [
+            "After 6 years the mother is 3 times as old as the daughter. How can you use that?",
+            "Write 'mother's age then = 3 × daughter's age then' as an equation and solve it."
+          ],
+          "answer": "After 6 years the mother is 3 times the daughter: form an equation and solve it."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "daughter's age be x",
+          "daughter's age as x",
+          "daughter = x",
+          "daughter be x",
+          "daughter is x",
+          "daughter as x",
+          "daughter x",
+          "mother is 5x",
+          "mother = 5x",
+          "5x"
+        ],
+        "method2": [
+          "mother's age be x",
+          "mother's age as x",
+          "mother = x",
+          "mother be x",
+          "mother is x",
+          "mother as x",
+          "x/5"
+        ],
+        "method3": [
+          "ratio",
+          "units",
+          "unit",
+          "age difference",
+          "difference stays",
+          "constant difference"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "C2",
+          "keywords": [
+            "subtract 6",
+            "minus 6",
+            "take away 6",
+            "6 years ago",
+            "- 6",
+            "-6"
+          ],
+          "response": "'After 6 years' means both of them are 6 years older. Should you add 6 or take it away?"
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "add 5 and 3",
+            "5 + 3",
+            "5 + 6",
+            "3 + 6",
+            "5 × 6",
+            "5 * 6"
+          ],
+          "response": "Those numbers can't simply be added or multiplied. What do you not know yet, and how can you name it?"
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "mother is 3x",
+            "mother's age is 3x",
+            "mother age is 3x",
+            "mother = 3x",
+            "mother age = 3x",
+            "mother's age = 3x",
+            "mother is 3 times",
+            "mother is three times her daughter's present"
+          ],
+          "response": "Read the first sentence again: how many times the daughter's age is the mother's age now? 'Three times' is after 6 years."
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "daughter is 3x",
+            "daughter age is 3x",
+            "daughter's age is 3x",
+            "daughter age = 3x",
+            "daughter = 3x",
+            "daughter is 5x",
+            "daughter age is 5x",
+            "daughter's age is 5x",
+            "daughter = 5x"
+          ],
+          "response": "You gave the daughter's age two different values. If the daughter is x, what is the mother's age?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with the mother and daughter. How will you find the daughter's age?",
+      "retry_response": "Use that idea and try the plan again: how will you find the daughter's present age?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What do you not know yet? How could you name it?",
+          "understanding": "The daughter's age: call it x"
+        },
+        {
+          "id": "K2",
+          "question": "If someone is a years old now, how old will they be in 6 years?",
+          "understanding": "a + 6"
+        },
+        {
+          "id": "K3",
+          "question": "If A is 3 times B, how do you write that as an equation?",
+          "understanding": "A = 3B"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let the daughter's present age be x, so the mother is 5x; write both ages after 6 years; use 'three times' to form an equation, and solve it.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
       "id": "method1",
       "type": "method",
-      "label": "Method 1: Linear Equation (Daughter = x)",
+      "label": "Path A: Daughter's Age = x",
       "description": "Let daughter's age = x. Mother's age = 5x. Form a linear equation with whole numbers.",
       "jev_description": "Daughter = x. Steps: let daughter's age = x so mother = 5x; after 6 years the ages are x + 6 and 5x + 6; equation 5x + 6 = 3(x + 6); 5x + 6 = 3x + 18; 2x = 12; x = 6 (daughter). Identified by x standing for the DAUGHTER's age and the mother written as 5x.",
       "sympy_equation": "5*x + 6 = 3*(x + 6)",
-      "prompt": "Choose a method: let daughter's age = x, let mother's age = x, or use ratio difference.",
+      "prompt": "Let the daughter's present age be x.",
       "accept": [
-        "daughter = x",
-        "let daughter be x",
-        "let daughter's age = x",
-        "method 1",
-        "linear equation",
-        "algebraic method",
-        "equation method",
-        "form an equation"
+        "let daughter's age be x",
+        "let the daughter's present age be x",
+        "daughter = x"
       ],
-      "hints": [
-        "You can choose Method 1 by letting the daughter's age be x.",
-        "Type 'daughter = x' or 'linear equation' to use this method.",
-        "Method 1 sets daughter = x and mother = 5x."
-      ]
+      "hints": []
     },
     {
       "id": "m1_step1",
       "type": "step",
-      "label": "Express Mother's Age as 5x",
-      "description": "Since daughter = x and mother is 5 times as old, mother's present age = 5x.",
-      "prompt": "Let daughter's present age = x. How do we express the mother's present age?",
+      "label": "Mother's Present Age",
+      "description": "Daughter = x, so mother = 5x.",
+      "prompt": "Let the daughter's present age be x years. What is the mother's present age?",
       "accept": [
-        "5x",
         "mother = 5x",
         "mother's age = 5x",
-        "5 * x",
-        "5 × x",
-        "mother is 5x years old",
-        "x + 6 and 5*x + 6",
-        "x +6,5*x+6",
-        "x + 6 and 5x + 6"
+        "5x",
+        "mother is 5x years old"
       ],
       "hints": [
-        "Mother is 5 times her daughter's age.",
-        "Multiply daughter's age x by 5.",
-        "Mother's present age = 5x."
-      ]
+        "The mother is 5 times as old as the daughter.",
+        "Multiply the daughter's age by 5.",
+        "Mother's present age = 5x"
+      ],
+      "optional": true
     },
     {
       "id": "m1_step2",
       "type": "step",
-      "label": "Express Ages After 6 Years",
-      "description": "In 6 years, daughter is x + 6 and mother is 5x + 6.",
-      "prompt": "After 6 years, what will their ages be in terms of x?",
+      "label": "Ages After 6 Years",
+      "description": "Daughter: x + 6; mother: 5x + 6.",
+      "prompt": "What will their ages be after 6 years?",
       "accept": [
         "x + 6 and 5x + 6",
-        "x+6 and 5x+6",
-        "x +6 and 5*x+6",
         "daughter: x + 6, mother: 5x + 6",
-        "5x + 6 and x + 6",
-        "daughter is x+6 and mother is 5x+6",
-        "x + 6, 5x + 6",
-        "x +6,5*x+6",
-        "5x + 6 = 3(x + 6)",
-        "5x + 6 = 3x + 18",
-        "5*x + 6 = 3*(x + 6)"
+        "daughter is x + 6 and mother is 5x + 6"
       ],
       "hints": [
-        "Add 6 to both present ages.",
-        "Daughter becomes x + 6 and mother becomes 5x + 6.",
-        "Their future ages are x + 6 and 5x + 6."
-      ]
+        "Both of them get 6 years older.",
+        "Add 6 to each present age.",
+        "Daughter: x + 6; mother: 5x + 6"
+      ],
+      "optional": true
     },
     {
       "id": "m1_step3",
       "type": "step",
-      "label": "Form and Solve Equation",
-      "description": "After 6 years, mother = 3 × daughter: 5x + 6 = 3(x + 6) → 2x = 12 → x = 6.",
-      "prompt": "After 6 years, mother is 3 times daughter: 5x + 6 = 3(x + 6). Solve for x.",
+      "label": "Form the Equation",
+      "description": "After 6 years the mother is 3 times the daughter: 5x + 6 = 3(x + 6).",
+      "prompt": "After 6 years, the mother will be 3 times as old as the daughter. Write this as an equation.",
       "accept": [
         "5x + 6 = 3(x + 6)",
-        "5x + 6 = 3x + 18",
-        "x = 6",
-        "6",
-        "2x = 12, so x = 6",
-        "5x + 6 = 3x + 18, so x = 6",
-        "x=6",
-        "2x = 12"
+        "5x + 6 = 3 × (x + 6)"
       ],
       "hints": [
-        "Expand: 5x + 6 = 3x + 18.",
-        "Collect terms: 5x - 3x = 18 - 6 → 2x = 12.",
-        "Divide by 2: x = 6."
-      ]
+        "Mother's age then = 3 × daughter's age then.",
+        "Use 5x + 6 for the mother and x + 6 for the daughter.",
+        "5x + 6 = 3(x + 6)"
+      ],
+      "keywords": []
     },
     {
       "id": "m1_step4",
       "type": "step",
-      "label": "State Daughter's Present Age",
-      "description": "Since x = 6, daughter's present age is 6 years (mother is 5 × 6 = 30).",
-      "prompt": "Since x represents daughter's present age, how old is the daughter now?",
+      "label": "Solve the Equation",
+      "description": "5x + 6 = 3x + 18 → 2x = 12 → x = 6.",
+      "prompt": "Solve the equation. What is x?",
       "accept": [
-        "6",
-        "6 years",
-        "daughter is 6",
-        "daughter = 6",
-        "daughter's age is 6 years",
-        "6 years old"
+        "5x + 6 = 3x + 18, 2x = 12, x = 6",
+        "2x = 12, so x = 6",
+        "x = 6"
       ],
       "hints": [
-        "We set daughter's age = x, and found x = 6.",
-        "The daughter is 6 years old.",
-        "Daughter's present age = 6 years."
+        "Open the bracket first.",
+        "Bring the x terms to one side and the numbers to the other.",
+        "5x + 6 = 3x + 18 → 2x = 12 → x = 6"
       ]
     },
     {
       "id": "method2",
       "type": "method",
-      "label": "Method 2: Linear Equation (Mother = x)",
+      "label": "Path B: Mother's Age = x",
       "description": "Let mother's age = x. Daughter's age = x/5. Form and solve a fractional equation.",
       "jev_description": "Mother = x. Steps: let mother's age = x so daughter = x/5; after 6 years the ages are x + 6 and x/5 + 6; equation x + 6 = 3(x/5 + 6); 5x + 30 = 3x + 90; 2x = 60; x = 30 (mother); daughter = 30/5 = 6. Identified by x standing for the MOTHER's age and the daughter written as x/5 (fractions).",
       "sympy_equation": "x + 6 = 3*(x/5 + 6)",
-      "prompt": "Choose Method 2 by letting mother's age = x and daughter = x/5.",
+      "prompt": "Let the mother's present age be x.",
       "accept": [
-        "method 2",
-        "mother = x",
-        "let mother be x",
-        "let mother's age = x",
-        "x/5",
-        "fraction method",
-        "mother is x"
+        "let mother's age be x",
+        "let the mother's present age be x",
+        "mother = x"
       ],
-      "hints": [
-        "You can assign the variable x to the mother.",
-        "Type 'mother = x' or 'method 2'.",
-        "If mother is x, daughter is x/5."
-      ]
+      "hints": []
     },
     {
       "id": "m2_step1",
       "type": "step",
-      "label": "Express Daughter's Age as x/5",
-      "description": "Mother = x. Since mother is 5 times daughter, daughter = x/5.",
-      "prompt": "Let mother's present age = x. How do we express daughter's present age?",
+      "label": "Daughter's Present Age",
+      "description": "Mother = x, so daughter = x/5.",
+      "prompt": "Let the mother's present age be x years. What is the daughter's present age?",
       "accept": [
-        "x/5",
-        "x / 5",
         "daughter = x/5",
+        "x/5",
         "daughter is x/5",
-        "1/5 x",
-        "0.2x"
+        "daughter's age = x/5"
       ],
       "hints": [
-        "Daughter is one-fifth of mother's age.",
-        "Divide mother's age x by 5.",
-        "Daughter's present age = x/5."
-      ]
+        "The mother is 5 times as old as the daughter.",
+        "So the daughter is the mother's age divided by 5.",
+        "Daughter's present age = x/5"
+      ],
+      "optional": true
     },
     {
       "id": "m2_step2",
       "type": "step",
-      "label": "Express Ages After 6 Years",
-      "description": "After 6 years: mother is x + 6, daughter is x/5 + 6.",
-      "prompt": "After 6 years, what will their ages be in terms of x?",
+      "label": "Ages After 6 Years",
+      "description": "Mother: x + 6; daughter: x/5 + 6.",
+      "prompt": "What will their ages be after 6 years?",
       "accept": [
         "x + 6 and x/5 + 6",
-        "x+6 and x/5+6",
-        "mother: x + 6, daughter: x/5 + 6",
-        "x/5 + 6 and x + 6",
-        "x + 6 and (x/5) + 6",
-        "x + 6 = 3(x/5 + 6)",
-        "x + 6 = 3x/5 + 18"
+        "mother: x + 6, daughter: x/5 + 6"
       ],
       "hints": [
-        "Add 6 to both present ages.",
-        "Mother becomes x + 6, daughter becomes x/5 + 6.",
-        "Future ages: x + 6 and x/5 + 6."
-      ]
+        "Both of them get 6 years older.",
+        "Add 6 to each present age.",
+        "Mother: x + 6; daughter: x/5 + 6"
+      ],
+      "optional": true
     },
     {
       "id": "m2_step3",
       "type": "step",
-      "label": "Form and Solve Equation",
-      "description": "x + 6 = 3(x/5 + 6) → 5x + 30 = 3x + 90 → 2x = 60 → x = 30.",
-      "prompt": "Mother is 3 times daughter: x + 6 = 3(x/5 + 6). Clear the fraction and solve for x.",
+      "label": "Form the Equation",
+      "description": "x + 6 = 3(x/5 + 6).",
+      "prompt": "After 6 years, the mother will be 3 times as old as the daughter. Write this as an equation.",
       "accept": [
         "x + 6 = 3(x/5 + 6)",
-        "x + 6 = 3x/5 + 18",
-        "x = 30",
-        "30",
-        "x=30",
-        "2x = 60",
-        "mother is 30",
-        "5x + 30 = 3x + 90"
+        "x + 6 = 3 × (x/5 + 6)"
       ],
       "hints": [
-        "x + 6 = 3x/5 + 18.",
-        "Multiply everything by 5: 5x + 30 = 3x + 90.",
-        "2x = 60 → x = 30."
+        "Mother's age then = 3 × daughter's age then.",
+        "Use x + 6 for the mother and x/5 + 6 for the daughter.",
+        "x + 6 = 3(x/5 + 6)"
       ]
     },
     {
       "id": "m2_step4",
       "type": "step",
-      "label": "Calculate Daughter's Age (x/5)",
-      "description": "Mother x = 30 years. Daughter = 30 / 5 = 6 years.",
-      "prompt": "Mother is 30 years old. What is the daughter's present age (x/5)?",
+      "label": "Solve the Equation",
+      "description": "x + 6 = 3x/5 + 18 → 5x + 30 = 3x + 90 → 2x = 60 → x = 30 (mother).",
+      "prompt": "Solve the equation. What is x?",
       "accept": [
-        "6",
-        "6 years",
-        "30 / 5 = 6",
-        "30/5 = 6",
-        "daughter is 6",
-        "daughter = 6"
+        "5x + 30 = 3x + 90, 2x = 60, x = 30",
+        "2x = 60, so x = 30",
+        "x = 30"
       ],
       "hints": [
-        "Daughter's age is x/5.",
-        "Substitute x = 30: 30 ÷ 5 = 6.",
-        "Daughter is 6 years old."
+        "Open the bracket, then multiply every term by 5 to clear the fraction.",
+        "Bring the x terms to one side and the numbers to the other.",
+        "5x + 30 = 3x + 90 → 2x = 60 → x = 30"
+      ]
+    },
+    {
+      "id": "m2_step5",
+      "type": "step",
+      "label": "Daughter's Age",
+      "description": "x = 30 is the mother's age; daughter = 30/5 = 6.",
+      "prompt": "x is the mother's age. What is the daughter's present age?",
+      "accept": [
+        "daughter = 30/5 = 6",
+        "30/5 = 6",
+        "30 ÷ 5 = 6"
+      ],
+      "hints": [
+        "Remember what x stands for here.",
+        "The daughter's age is x/5.",
+        "30 ÷ 5 = 6"
       ]
     },
     {
       "id": "method3",
       "type": "method",
-      "label": "Method 3: Constant Age Difference (Ratio Method)",
+      "label": "Path C: Constant Age Difference (Ratios)",
       "description": "The difference in ages between two people never changes. Compare ratio differences.",
       "jev_description": "Constant age difference (ratio method), no variable x and no equation. Steps: present ratio mother : daughter = 5 : 1, difference 5 - 1 = 4 units; future ratio 3 : 1 has difference 2, scale by 2 to 6 : 2 so the difference is 4 units; daughter goes from 1 unit to 2 units in 6 years, so 1 unit = 6 years; daughter = 1 x 6 = 6. Identified by working with ratios and units.",
-      "prompt": "Choose Method 3: Constant Age Difference Ratio Method.",
+      "prompt": "Use the ratios: now 5 : 1, after 6 years 3 : 1.",
       "accept": [
-        "method 3",
         "ratio method",
-        "ratio",
-        "difference method",
-        "age difference",
-        "constant difference"
+        "use the age difference",
+        "the age difference stays the same"
       ],
-      "hints": [
-        "Age difference between two people is constant throughout life.",
-        "Type 'ratio method' or 'method 3'.",
-        "Present ratio is 5 : 1 and future ratio is 3 : 1."
-      ]
+      "hints": []
     },
     {
       "id": "m3_step1",
       "type": "step",
-      "label": "Find Present Ratio Difference",
-      "description": "Mother : Daughter = 5 : 1. Ratio difference = 5 - 1 = 4 units.",
-      "prompt": "Present ratio is 5 : 1 (mother : daughter). What is the difference in ratio units?",
+      "label": "Present Difference in Units",
+      "description": "Mother : daughter = 5 : 1, difference 5 − 1 = 4 units.",
+      "prompt": "Now the ratio mother : daughter is 5 : 1. What is the age difference in units?",
       "accept": [
-        "4",
-        "4 units",
         "5 - 1 = 4",
-        "difference is 4",
-        "difference = 4"
+        "4 units",
+        "difference is 4 units",
+        "5 − 1 = 4 units"
       ],
       "hints": [
-        "Subtract daughter's unit (1) from mother's units (5).",
-        "5 - 1 = 4.",
-        "The present age difference is 4 units."
+        "The difference between two people's ages never changes.",
+        "Subtract the daughter's units from the mother's.",
+        "5 − 1 = 4 units"
       ]
     },
     {
       "id": "m3_step2",
       "type": "step",
-      "label": "Equalize Future Ratio Difference",
-      "description": "Future ratio 3 : 1 has diff = 2. Multiply by 2 to make diff = 4: (3×2) : (1×2) = 6 : 2.",
-      "prompt": "In 6 years, ratio is 3 : 1 (diff = 2). Scale by 2 so difference is 4 units. What is the new ratio?",
+      "label": "Match the Future Ratio",
+      "description": "Future ratio 3 : 1 has difference 2; ×2 gives 6 : 2 (difference 4 units).",
+      "prompt": "After 6 years the ratio is 3 : 1. Rewrite it so the difference is also 4 units.",
       "accept": [
-        "6:2",
         "6 : 2",
-        "6 to 2",
-        "ratio is 6:2"
+        "6:2",
+        "3 : 1 = 6 : 2",
+        "ratio is 6 : 2"
       ],
       "hints": [
-        "Multiply both numbers in 3 : 1 by 2.",
-        "3 × 2 = 6, 1 × 2 = 2.",
-        "The scaled ratio is 6 : 2 (difference 6 - 2 = 4 units)."
+        "The difference in 3 : 1 is 2 units. You need 4.",
+        "Multiply both parts of 3 : 1 by the same number.",
+        "3 : 1 = 6 : 2"
       ]
     },
     {
       "id": "m3_step3",
       "type": "step",
-      "label": "Find Years per Unit",
-      "description": "Daughter's units went from 1 to 2 (increase of 1 unit) over 6 years. 1 unit = 6 years.",
-      "prompt": "Daughter went from 1 unit to 2 units (increase of 1 unit) in 6 years. How many years is 1 unit?",
+      "label": "Value of One Unit",
+      "description": "Daughter: 1 unit → 2 units in 6 years, so 1 unit = 6 years.",
+      "prompt": "The daughter goes from 1 unit to 2 units in 6 years. How many years is 1 unit?",
       "accept": [
-        "6",
-        "6 years",
         "1 unit = 6 years",
-        "1 unit is 6 years",
-        "1 unit = 6"
+        "1 unit = 6",
+        "1 unit is 6 years"
       ],
       "hints": [
-        "2 units - 1 unit = 1 unit.",
-        "The time passed is 6 years.",
-        "So 1 unit = 6 years."
-      ]
-    },
-    {
-      "id": "m3_step4",
-      "type": "step",
-      "label": "Calculate Present Age",
-      "description": "Since daughter has 1 unit, daughter = 1 × 6 = 6 years (mother = 5 × 6 = 30).",
-      "prompt": "Since 1 unit = 6 years and daughter's present age is 1 unit, how old is the daughter?",
-      "accept": [
-        "6",
-        "6 years",
-        "daughter is 6",
-        "daughter = 6",
-        "6 years old"
-      ],
-      "hints": [
-        "Daughter's present units = 1.",
-        "1 × 6 = 6 years.",
-        "Daughter is 6 years old."
+        "How many units did the daughter gain?",
+        "That gain took 6 years.",
+        "1 unit = 6 years"
       ]
     },
     {
@@ -402,7 +529,7 @@
       "type": "conclusion",
       "label": "Final Answer",
       "description": "Daughter's present age is 6 years (Mother is 30 years).",
-      "prompt": "What is the final answer for the daughter's present age?",
+      "prompt": "How old is the daughter now?",
       "accept": [
         "6",
         "6 years",
@@ -414,9 +541,9 @@
         "daughter is 6 and mother is 30"
       ],
       "hints": [
-        "All methods lead to the same result.",
-        "The daughter is 6 years old.",
-        "Final answer: Daughter's present age is 6 years."
+        "Use the value you found.",
+        "Check what your x (or unit) stands for.",
+        "The daughter is 6 years old."
       ]
     }
   ],
@@ -424,87 +551,107 @@
     {
       "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "What Is Given"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "What We Need to Find"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "method1",
-      "label": "Choose Method 1: Daughter = x"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "method2",
-      "label": "Choose Method 2: Mother = x"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "method3",
-      "label": "Choose Method 3: Ratio Difference"
+      "label": "Path A: Daughter's Age = x"
     },
     {
       "from": "method1",
-      "to": "m1_step1"
+      "to": "m1_step1",
+      "label": "Mother's Present Age"
     },
     {
       "from": "m1_step1",
-      "to": "m1_step2"
+      "to": "m1_step2",
+      "label": "Ages After 6 Years"
     },
     {
       "from": "m1_step2",
-      "to": "m1_step3"
+      "to": "m1_step3",
+      "label": "Form the Equation"
     },
     {
       "from": "m1_step3",
-      "to": "m1_step4"
+      "to": "m1_step4",
+      "label": "Solve the Equation"
     },
     {
       "from": "m1_step4",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Path B: Mother's Age = x"
     },
     {
       "from": "method2",
-      "to": "m2_step1"
+      "to": "m2_step1",
+      "label": "Daughter's Present Age"
     },
     {
       "from": "m2_step1",
-      "to": "m2_step2"
+      "to": "m2_step2",
+      "label": "Ages After 6 Years"
     },
     {
       "from": "m2_step2",
-      "to": "m2_step3"
+      "to": "m2_step3",
+      "label": "Form the Equation"
     },
     {
       "from": "m2_step3",
-      "to": "m2_step4"
+      "to": "m2_step4",
+      "label": "Solve the Equation"
     },
     {
       "from": "m2_step4",
-      "to": "conclusion"
+      "to": "m2_step5",
+      "label": "Daughter's Age"
+    },
+    {
+      "from": "m2_step5",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method3",
+      "label": "Path C: Constant Age Difference (Ratios)"
     },
     {
       "from": "method3",
-      "to": "m3_step1"
+      "to": "m3_step1",
+      "label": "Present Difference in Units"
     },
     {
       "from": "m3_step1",
-      "to": "m3_step2"
+      "to": "m3_step2",
+      "label": "Match the Future Ratio"
     },
     {
       "from": "m3_step2",
-      "to": "m3_step3"
+      "to": "m3_step3",
+      "label": "Value of One Unit"
     },
     {
       "from": "m3_step3",
-      "to": "m3_step4"
-    },
-    {
-      "from": "m3_step4",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

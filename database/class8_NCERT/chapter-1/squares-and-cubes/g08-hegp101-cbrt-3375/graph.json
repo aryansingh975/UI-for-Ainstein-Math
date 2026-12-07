@@ -4,14 +4,18 @@
     "problem_uuid": "g08-hegp101-cbrt-3375",
     "problem_text": "Find the cube root of 3375 using prime factorisation.",
     "navigation_label": "∛3375 by Prime Factorisation",
-    "problem_context": {},
+    "problem_context": {
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 1 A Square and a Cube, 1.2 (p. 15)"
+    },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Two-method solution graph for finding ∛3375: Method 1 uses prime factorisation and grouping into triples; Method 2 uses estimation/verification.",
     "created": "2026-10-12",
     "total_methods": 2,
-    "total_nodes": 11,
-    "total_edges": 13
+    "total_nodes": 12,
+    "total_edges": 12,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -21,12 +25,10 @@
       "type": "start",
       "label": "Problem Statement",
       "description": "Find the cube root of 3375 using prime factorisation.",
-      "prompt": "Find the cube root of 3375 using prime factorisation. How would you begin?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Think about breaking 3375 into its prime factors.",
-        "Start dividing 3375 by the smallest prime that divides it evenly.",
-        "3375 ends in 5, so it is divisible by 5 — but also check 3: 3+3+7+5=18, divisible by 3."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -68,6 +70,124 @@
         "We need a number that, when cubed, gives 3375.",
         "We need to find ∛3375."
       ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find ∛3375?",
+      "accept": [],
+      "hints": [
+        "How can you break 3375 into primes?",
+        "How do you get a cube root from the factors?",
+        "What is the number made from one factor of each group?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "prime factorising 3375",
+          "keywords": [
+            "prime",
+            "factor",
+            "factorise",
+            "factorization",
+            "factorisation",
+            "divide by primes",
+            "estimate",
+            "between"
+          ],
+          "hints": [
+            "How can you break 3375 into primes?",
+            "It ends in 5: divide by 5, then by 3."
+          ],
+          "answer": "3375 = 3 × 3 × 3 × 5 × 5 × 5."
+        },
+        {
+          "id": "C2",
+          "idea": "grouping the factors in threes",
+          "keywords": [
+            "three",
+            "triple",
+            "triples",
+            "group",
+            "cube",
+            "groups of 3"
+          ],
+          "hints": [
+            "How do you get a cube root from the factors?",
+            "Group equal factors in threes; take one from each group."
+          ],
+          "answer": "(3 × 5)³."
+        },
+        {
+          "id": "C3",
+          "idea": "multiplying one from each group",
+          "keywords": [
+            "multiply",
+            "one from each",
+            "3 × 5",
+            "15"
+          ],
+          "hints": [
+            "What is the number made from one factor of each group?",
+            "Multiply them."
+          ],
+          "answer": "3 × 5 = 15."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "prime",
+          "factor",
+          "group"
+        ],
+        "method2": [
+          "estimate",
+          "between",
+          "try",
+          "guess"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "3375 ÷ 3",
+            "1125",
+            "divide by 3",
+            "a third of"
+          ],
+          "response": "A cube root isn't a third of the number. Which number times itself times itself gives 3375?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find ∛3375?",
+      "retry_response": "Use that idea and try the plan again: how will you find ∛3375?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is ∛27 using 27 = 3 × 3 × 3?",
+          "understanding": "3"
+        },
+        {
+          "id": "K2",
+          "question": "Write 3375 as a product of primes.",
+          "understanding": "3³ × 5³"
+        },
+        {
+          "id": "K3",
+          "question": "What is 3 × 5?",
+          "understanding": "15"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write 3375 as a product of primes, group equal factors in threes, and multiply one factor from each group.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "method1",
@@ -136,7 +256,7 @@
       "type": "step",
       "label": "Step 3: Take the Cube Root",
       "description": "Extract the cube root from the perfect cube expression.",
-      "prompt": "Given that 3375 = 15³, what is ∛3375?",
+      "prompt": "So what is ∛3375?",
       "accept": [
         "15",
         "∛3375 = 15",
@@ -174,7 +294,7 @@
       "type": "step",
       "label": "Step 1: Test 15³ = 3375",
       "description": "Verify that 15³ equals 3375.",
-      "prompt": "Calculate 15³. Does it equal 3375?",
+      "prompt": "Which number cubed gives 3375? Check it.",
       "accept": [
         "15³ = 3375",
         "15 × 15 × 15 = 3375",
@@ -193,7 +313,7 @@
       "type": "step",
       "label": "Step 2: Confirm ∛3375 = 15",
       "description": "State the final answer from the estimation method.",
-      "prompt": "Since 15³ = 3375, what is ∛3375?",
+      "prompt": "So what is ∛3375?",
       "accept": [
         "15",
         "∛3375 = 15",
@@ -229,55 +349,63 @@
   "edges": [
     {
       "from": "start",
-      "to": "given_extraction"
+      "to": "given_extraction",
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
-      "to": "goal_extraction"
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
-      "to": "method1"
+      "to": "method_choice",
+      "label": "Describe the Plan"
     },
     {
-      "from": "goal_extraction",
-      "to": "method2"
-    },
-    {
-      "from": "start",
-      "to": "method1"
-    },
-    {
-      "from": "start",
-      "to": "method2"
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Method 1: Prime Factorisation"
     },
     {
       "from": "method1",
-      "to": "m1_step1"
+      "to": "m1_step1",
+      "label": "Step 1: Divide by Primes"
     },
     {
       "from": "m1_step1",
-      "to": "m1_step2"
+      "to": "m1_step2",
+      "label": "Step 2: Group Factors into Triples"
     },
     {
       "from": "m1_step2",
-      "to": "m1_step3"
+      "to": "m1_step3",
+      "label": "Step 3: Take the Cube Root"
     },
     {
       "from": "m1_step3",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Method 2: Estimation & Verification"
     },
     {
       "from": "method2",
-      "to": "m2_step1"
+      "to": "m2_step1",
+      "label": "Step 1: Test 15³ = 3375"
     },
     {
       "from": "m2_step1",
-      "to": "m2_step2"
+      "to": "m2_step2",
+      "label": "Step 2: Confirm ∛3375 = 15"
     },
     {
       "from": "m2_step2",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

@@ -11,8 +11,10 @@ from typing import Any, Optional
 
 try:
     from .graph_loader import get_all_solution_paths
+    from .plan_matcher import PlanState, is_plan_node
 except ImportError:
     from graph_loader import get_all_solution_paths  # type: ignore[no-redef]
+    from plan_matcher import PlanState, is_plan_node  # type: ignore[no-redef]
 
 
 class NavigatorSession:
@@ -28,7 +30,9 @@ class NavigatorSession:
         self.history: list[dict[str, Any]] = []
         self.locked_method_id: Optional[str] = None
         self.have: dict[str, list[str]] = {}
+        self.done_early: set[str] = set()   # independent steps done before their turn ('depends_on')
         self.letters: dict[str, str] = {}
+        self.plan: PlanState = PlanState()
         self._init_root()
 
     def _init_root(self) -> None:
@@ -165,6 +169,8 @@ class NavigatorSession:
 
         for nid in path[start_idx:]:
             node = node_map.get(nid)
+            if node and is_plan_node(node) and not self.plan.done:
+                return node  # "Describe your plan" must be answered before the method's steps
             if node and node.get("type") not in ("start", "method", "choice", "concept"):
                 return node
         return None
@@ -178,4 +184,6 @@ class NavigatorSession:
         self.active_solution_paths = list(self.all_solution_paths)
         self.have = {}
         self.letters = {}
+        self.plan = PlanState()
+        self.done_early = set()
         self._init_root()

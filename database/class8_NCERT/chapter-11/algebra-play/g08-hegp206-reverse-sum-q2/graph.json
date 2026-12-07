@@ -1,0 +1,309 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-reverse-sum-q2",
+    "problem_uuid": "g08-hegp206-reverse-sum-q2",
+    "problem_text": "Take a 2-digit number, reverse its digits and add the two numbers. For example: 31 + 13 = 44; 28 + 82 = 110; 12 + 21 = 33. Observe that all these numbers are divisible by 11. Is this always true? Can we justify this claim using algebra?",
+    "solver_key": "P2 6.6-2",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "ab + ba = (10a + b) + (10b + a) = 11a + 11b = 11(a + b): always divisible by 11.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q2 (p. 145)"
+    },
+    "navigation_label": "Number Plus Its Reverse: Divisible by 11",
+    "total_methods": 1,
+    "identity_vars": [
+      "a",
+      "b"
+    ],
+    "digit_numbers": {
+      "ab": "10*a + b",
+      "ba": "10*b + a"
+    },
+    "total_nodes": 8,
+    "total_edges": 7
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Take a 2-digit number, reverse its digits and add the two numbers. For example: 31 + 13 = 44; 28 + 82 = 110; 12 + 21 = 33. Observe that all these numbers are divisible by 11. Is this always true? Can we justify this claim using algebra?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "A 2-digit number ab and its reverse ba are added.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "a 2-digit number and its reverse are added",
+        "ab + ba"
+      ],
+      "hints": [
+        "What is done with the number?",
+        "Reverse it and…",
+        "A 2-digit number is added to its reverse"
+      ],
+      "optional": false,
+      "keywords": [
+        "reverse|ab"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "Show the sum is always divisible by 11.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "show the sum is always divisible by 11",
+        "is it always divisible by 11"
+      ],
+      "hints": [
+        "Read the question.",
+        "What must we justify?",
+        "That the sum is always divisible by 11"
+      ],
+      "optional": false,
+      "keywords": [
+        "11"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you show the sum is always divisible by 11?",
+      "accept": [],
+      "hints": [
+        "How do you write ab with its digits?",
+        "What do you do with the two numbers?",
+        "Is there a number both terms share?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing the numbers with place value",
+          "keywords": [
+            "place value",
+            "10a + b",
+            "10b + a",
+            "letters",
+            "ab",
+            "let"
+          ],
+          "hints": [
+            "How do you write ab with its digits?",
+            "ab = 10a + b."
+          ],
+          "answer": "ab = 10a + b and ba = 10b + a."
+        },
+        {
+          "id": "C2",
+          "idea": "adding and collecting like terms",
+          "keywords": [
+            "add",
+            "sum",
+            "collect",
+            "simplify",
+            "like terms"
+          ],
+          "hints": [
+            "What do you do with the two numbers?",
+            "Add them and collect like terms."
+          ],
+          "answer": "Add: 11a + 11b."
+        },
+        {
+          "id": "C3",
+          "idea": "taking out 11",
+          "keywords": [
+            "11",
+            "factor",
+            "common",
+            "take out",
+            "multiple"
+          ],
+          "hints": [
+            "Is there a number both terms share?",
+            "Take it outside a bracket."
+          ],
+          "answer": "11a + 11b = 11(a + b)."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "place value",
+          "letters",
+          "10a"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "try examples",
+            "try some numbers",
+            "check more examples",
+            "try 45"
+          ],
+          "response": "More examples still don't show it for every number. How can algebra show it?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you show the sum is always divisible by 11?",
+      "retry_response": "Use that idea and try the plan again: how will you show the sum is always divisible by 11?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Write the 2-digit number ab using a and b.",
+          "understanding": "10a + b"
+        },
+        {
+          "id": "K2",
+          "question": "Simplify 10a + b + 10b + a.",
+          "understanding": "11a + 11b"
+        },
+        {
+          "id": "K3",
+          "question": "Why is 11(a + b) divisible by 11?",
+          "understanding": "11 is a factor"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write ab = 10a + b and ba = 10b + a, add them, and take out 11.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Use Place Value",
+      "description": "(10a + b) + (10b + a) = 11(a + b).",
+      "prompt": "Write the numbers with place value.",
+      "accept": [
+        "Write the numbers with place value."
+      ],
+      "hints": [],
+      "jev_description": "ab + ba = 11a + 11b = 11(a + b)."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Add the Two Numbers",
+      "description": "(10a + b) + (10b + a) = 11a + 11b",
+      "prompt": "Write ab + ba with place value and simplify.",
+      "accept": [
+        "(10a + b) + (10b + a) = 11a + 11b"
+      ],
+      "hints": [
+        "ab = 10a + b, ba = 10b + a.",
+        "Collect the a terms and the b terms.",
+        "11a + 11b"
+      ],
+      "identity_step": {
+        "value": "11*a + 11*b",
+        "form": "collected"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Take Out 11",
+      "description": "11a + 11b = 11(a + b)",
+      "prompt": "Write the sum as a product.",
+      "accept": [
+        "11a + 11b = 11(a + b)"
+      ],
+      "hints": [
+        "What do both terms share?",
+        "Take it outside a bracket.",
+        "11(a + b)"
+      ],
+      "identity_step": {
+        "value": "11*(a + b)",
+        "form": "factored"
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "Yes: ab + ba = 11(a + b), so it is always divisible by 11 (and the quotient is a + b).",
+      "prompt": "So is it always divisible by 11? Why?",
+      "accept": [
+        "yes, it is always divisible by 11",
+        "yes because the sum is 11(a + b)",
+        "always divisible by 11"
+      ],
+      "hints": [
+        "Look at your last line.",
+        "11 is a factor.",
+        "Yes: the sum is 11(a + b)"
+      ],
+      "keywords": [
+        "11"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Use Place Value"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Add the Two Numbers"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Take Out 11"
+    },
+    {
+      "from": "m1_s2",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

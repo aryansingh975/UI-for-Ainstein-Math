@@ -14,7 +14,7 @@ import re
 from typing import Any, Dict, List, Optional, Tuple
 
 from . import sympy_generic
-from .plugins import linear_pair, polynomials
+from .plugins import identity, linear_pair, polynomials
 
 
 # ============================================================================
@@ -101,10 +101,21 @@ def _run_chapter_plugins(
     node_dict: Dict[str, Any],
     existing_have: Optional[List[str]] = None,
     letters: Optional[Dict[str, str]] = None,
+    dag: Optional[Dict[str, Any]] = None,
 ) -> Optional[Dict[str, Any]]:
     """Dispatch chapter-specific verification scripts under `sympy/plugins/`."""
     node_obj = sympy_generic._node_obj_from_dict(node_dict)
     have_list = list(existing_have or [])
+
+    # Algebra proofs with letters ('abc + bca + cab = 111(a + b + c)')
+    if node_dict.get("identity_step") and dag is not None:
+        r = identity.step(raw_input, node_dict["identity_step"], have_list, dag)
+        if r is None:
+            return {"accepted": False, "working": False}
+        if r.get("accepted"):
+            return {"accepted": True, "working": False, "match_type": "SYMPY_PLUGIN_MATCH"}
+        return {"accepted": False, "working": True, "match_type": "SYMPY_WORKING",
+                "have": r.get("have", have_list), "message": r.get("message") or ""}
 
     # Linear equations in two variables (NCERT Class 10 Ch. 3)
     pair = linear_pair.node_check(node_obj)
@@ -118,6 +129,8 @@ def _run_chapter_plugins(
                     "wrong_claim": True,
                     "claim": {"kind": "value", "isTrue": False, "text": raw_input, "message": r.get("message") or ""},
                 }
+            if r.get("skipped"):
+                return {"accepted": False, "working": False, "skipped_work": True, "message": r.get("message") or ""}
             if r.get("done"):
                 return {
                     "accepted": True,
@@ -221,9 +234,10 @@ def match_node(
         node_dict,
         existing_have=existing_have,
         letters=letters,
+        dag=dag,
     )
     if plugin_res is not None:
-        if plugin_res.get("accepted") or plugin_res.get("working") or plugin_res.get("wrong_claim"):
+        if plugin_res.get("accepted") or plugin_res.get("working") or plugin_res.get("wrong_claim") or plugin_res.get("skipped_work"):
             return plugin_res
 
     return sympy_generic.match_generic_node(
@@ -244,9 +258,17 @@ def match_candidates(
     have_map: Optional[Dict[str, List[str]]] = None,
     letters: Optional[Dict[str, str]] = None,
     next_node_id: Optional[str] = None,
+    wrong_ids: Optional[set] = None,
 ) -> Tuple[Optional[Dict[str, Any]], float, str, Optional[Dict[str, Any]]]:
-    """Return unified match result `(matched_node, score, match_type, extra)` across candidates."""
+    """Return unified match result `(matched_node, score, match_type, extra)` across candidates.
+
+    `wrong_ids`: other nodes whose "wrong" or "partly done" verdict counts (e.g. the steps after a pending plan).
+    """
+    wrong_ids = set(wrong_ids or ()) | ({next_node_id} if next_node_id else set())
     have_lookup = have_map or {}
+    wrong: Optional[Dict[str, Any]] = None
+    skipped: Optional[Dict[str, Any]] = None
+    skipped_msg = ""
 
     for node in candidates:
         nid = str(node.get("id") or "")
@@ -259,14 +281,28 @@ def match_candidates(
             letters=letters,
         )
         if res.get("accepted"):
+            if skipped is not None:
+                # The current step's working was skipped; a later step answered by the same line waits
+                return None, 0.0, "SKIPPED_WORKING", {"node": skipped, "message": skipped_msg}
             extra = {"letters": res["letters"]} if res.get("letters") else None
             return node, 1.0, str(res.get("match_type") or "SYMPY_MATCH"), extra
-        if res.get("working") and (nid == next_node_id or next_node_id is None):
+        if res.get("working") and (nid == next_node_id or next_node_id is None or nid in wrong_ids):
             # Active `next_node` partial progress takes priority over later nodes
             return node, 1.0, "SYMPY_WORKING", {
                 "have": res.get("have", []),
                 "letters": res.get("letters", {}),
                 "message": res.get("message", "Partial step recorded — continue."),
             }
+        if res.get("skipped_work") and nid in wrong_ids and skipped is None:
+            # Right values with no working shown ('x = 50, y = 20' straight after the equations)
+            skipped = node
+            skipped_msg = res.get("message") or ""
+        if res.get("wrong_claim") and res.get("claim") and nid in wrong_ids and wrong is None:
+            # The step the student is on says this line is wrong ('-y = -30 does not follow from ...')
+            wrong = res["claim"]
 
+    if wrong is not None:
+        return None, 0.0, "SYMPY_WRONG_CLAIM", {"claim": wrong}
+    if skipped is not None:
+        return None, 0.0, "SKIPPED_WORKING", {"node": skipped, "message": skipped_msg}
     return None, 0.0, "NO_MATCH", None

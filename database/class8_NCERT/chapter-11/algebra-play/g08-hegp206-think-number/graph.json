@@ -1,0 +1,361 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-think-number",
+    "problem_uuid": "g08-hegp206-think-number",
+    "problem_text": "Think of a number. Double it. Add four. Divide by two. Subtract the original number you thought of. I predict you get 2. Am I right? Try it out with different starting numbers. Do you always end up with the same value, 2? Why?",
+    "solver_key": "P2 6.2-1",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "x → 2x → 2x + 4 → x + 2 → x + 2 − x = 2: always 2.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.2 Thinking about 'Think of a Number' Tricks (p. 135)"
+    },
+    "navigation_label": "Think of a Number: Always 2",
+    "total_methods": 1,
+    "identity_vars": [
+      "x"
+    ],
+    "sympy_note": "Each line is an expression in x (or an identity): checked by plugins/identity.py.",
+    "total_nodes": 10,
+    "total_edges": 9
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Think of a number. Double it. Add four. Divide by two. Subtract the original number you thought of. I predict you get 2. Am I right? Try it out with different starting numbers. Do you always end up with the same value, 2? Why?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Five steps: think of a number, double it, add 4, divide by 2, subtract the number.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "think of a number, double it, add four, divide by two, subtract the number",
+        "the five steps of the trick"
+      ],
+      "hints": [
+        "What do you do first, and then?",
+        "There are five steps.",
+        "Think of a number, double it, add 4, divide by 2, subtract the number"
+      ],
+      "optional": false,
+      "keywords": [
+        "double|twice"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "Why the answer is always 2.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "why the answer is always 2",
+        "show it is always 2",
+        "why we always get 2"
+      ],
+      "hints": [
+        "Read the last question.",
+        "The question asks 'Why?'",
+        "Why the result is always 2"
+      ],
+      "optional": false,
+      "keywords": [
+        "2|two"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you show the answer is always 2?",
+      "accept": [],
+      "hints": [
+        "How can you stand for 'any number' at once?",
+        "What happens to x at each step?",
+        "What happens to x at the last step?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using a letter for the number",
+          "keywords": [
+            "let",
+            "x",
+            "letter",
+            "variable",
+            "unknown",
+            "any number",
+            "n"
+          ],
+          "hints": [
+            "How can you stand for 'any number' at once?",
+            "Example: let the number be x."
+          ],
+          "answer": "Let the number be x."
+        },
+        {
+          "id": "C2",
+          "idea": "doing each step to the letter",
+          "keywords": [
+            "double",
+            "2x",
+            "each step",
+            "follow",
+            "apply",
+            "add 4",
+            "divide"
+          ],
+          "hints": [
+            "What happens to x at each step?",
+            "Write the expression after each step: double x is …?"
+          ],
+          "answer": "Do each step to x."
+        },
+        {
+          "id": "C3",
+          "idea": "seeing that x cancels",
+          "keywords": [
+            "cancel",
+            "subtract",
+            "left with",
+            "x - x",
+            "x − x",
+            "disappear",
+            "goes away"
+          ],
+          "hints": [
+            "What happens to x at the last step?",
+            "If you take x away from x + 2, what is left?"
+          ],
+          "answer": "Subtracting x leaves only the number 2."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "x",
+          "letter"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "try examples",
+            "try some numbers",
+            "check with numbers",
+            "test it",
+            "try 5",
+            "try 7"
+          ],
+          "response": "Trying numbers shows it works for those numbers. How can you show it works for every number?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you show the answer is always 2?",
+      "retry_response": "Use that idea and try the plan again: how will you show the answer is always 2?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If a number is x, what is double the number?",
+          "understanding": "2x"
+        },
+        {
+          "id": "K2",
+          "question": "What is (2x + 4) ÷ 2?",
+          "understanding": "x + 2"
+        },
+        {
+          "id": "K3",
+          "question": "What is (x + 2) − x?",
+          "understanding": "2"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let the number be x, write what each step does to x, and see what is left at the end.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Use a Letter for the Number",
+      "description": "x, 2x, 2x + 4, x + 2, 2.",
+      "prompt": "Let the number be x.",
+      "accept": [
+        "Let the number be x."
+      ],
+      "hints": [],
+      "jev_description": "Letter-number: x, double 2x, add 4: 2x + 4, divide by 2: x + 2, subtract x: 2."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Double It",
+      "description": "2x",
+      "prompt": "Let the number be x. What do you get when you double it?",
+      "accept": [
+        "2x"
+      ],
+      "hints": [
+        "Double means multiply by 2.",
+        "2 × x = ?",
+        "2x"
+      ],
+      "identity_step": {
+        "value": "2*x"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Add Four",
+      "description": "2x + 4",
+      "prompt": "Now add four. What expression do you get?",
+      "accept": [
+        "2x + 4"
+      ],
+      "hints": [
+        "Add 4 to your last expression.",
+        "2x and 4 more.",
+        "2x + 4"
+      ],
+      "identity_step": {
+        "value": "2*x + 4"
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Divide by Two",
+      "description": "(2x + 4) ÷ 2 = x + 2",
+      "prompt": "Now divide by two. What do you get?",
+      "accept": [
+        "(2x + 4)/2 = x + 2",
+        "x + 2"
+      ],
+      "hints": [
+        "Divide each part by 2.",
+        "2x ÷ 2 and 4 ÷ 2.",
+        "x + 2"
+      ],
+      "identity_step": {
+        "value": "x + 2"
+      }
+    },
+    {
+      "id": "m1_s4",
+      "type": "step",
+      "label": "Subtract the Number",
+      "description": "x + 2 − x = 2",
+      "prompt": "Now subtract the number you started with. What is left?",
+      "accept": [
+        "x + 2 - x = 2"
+      ],
+      "hints": [
+        "Take x away from your expression.",
+        "What is x − x?",
+        "x + 2 − x = 2"
+      ],
+      "identity_step": {
+        "value": "2",
+        "contains": [
+          "x"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "The answer is always 2: x + 2 − x = 2, so the starting number cancels out.",
+      "prompt": "So, do you always get 2? Why?",
+      "accept": [
+        "yes, it is always 2 because x cancels",
+        "always 2",
+        "the answer is always 2 whatever the number"
+      ],
+      "hints": [
+        "Look at your last line.",
+        "Is there any x left in it?",
+        "Yes, always 2: the x cancels out"
+      ],
+      "keywords": [
+        "2|two"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Use a Letter for the Number"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Double It"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Add Four"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Divide by Two"
+    },
+    {
+      "from": "m1_s3",
+      "to": "m1_s4",
+      "label": "Subtract the Number"
+    },
+    {
+      "from": "m1_s4",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

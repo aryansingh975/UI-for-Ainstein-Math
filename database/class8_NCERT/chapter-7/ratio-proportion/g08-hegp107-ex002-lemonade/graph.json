@@ -2,7 +2,7 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp107-ex002-lemonade",
     "problem_uuid": "g08-hegp107-ex002",
-    "problem_text": "Kesang used 6 glasses of water and 10 spoons of sugar. She needs 18 more glasses of lemonade at the same sweetness. How many spoons of sugar are needed?",
+    "problem_text": "Kesang wanted to make lemonade for a celebration. She made 6 glasses of lemonade in a vessel and added 10 spoons of sugar to the drink. Her father expected more people to join the celebration. So he asked her to make 18 more glasses of lemonade. To make the lemonade with the same sweetness, how many spoons of sugar should she add?",
     "navigation_label": "Kesang's lemonade",
     "problem_context": {
       "first": [
@@ -12,31 +12,31 @@
       "second": [
         18,
         30
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 Example 2 (p. 163)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Standalone solution DAG for textbook Example 2. It interprets 18 more glasses as 18 additional glasses: 24 glasses and 40 spoons total, requiring 30 additional spoons.",
     "created": "2026-10-05",
-    "total_methods": 4,
-    "total_nodes": 24,
-    "total_edges": 26
+    "total_methods": 5,
+    "total_nodes": 28,
+    "total_edges": 31,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "how many spoons of sugar are needed"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Kesang wanted to make lemonade for a celebration. She made 6 glasses of lemonade in a vessel and added 10 spoons of sugar to the drink. Her father expected more people to join the celebration. So he asked her to make 18 more glasses of lemonade. To make the lemonade with the same sweetness, how many spoons of sugar should she add?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,37 +54,198 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Kesang made 6 glasses of lemonade with 10 spoons of sugar. She needs 18 more glasses at the same sweetness.",
-      "prompt": "How much sugar should Kesang use for 18 more glasses of lemonade at the same sweetness?",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "how many spoons of sugar are needed"
+      ],
       "hints": [
-        "First account for the word more: 18 additional glasses are being made.",
-        "The original 6 glasses plus 18 more makes 24 glasses altogether.",
-        "The extra 18 glasses need 30 spoons; the 24 glasses need 40 spoons in total."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Answer",
-      "description": "Kesang adds 30 spoons for the additional 18 glasses, making 40 spoons for 24 glasses altogether.",
-      "prompt": "State both amounts: how many spoons are added for the 18 more glasses, and how many spoons are used altogether?",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the sugar needed?",
+      "accept": [],
+      "hints": [
+        "What must stay the same for the same sweetness?",
+        "How many times bigger is the new batch?",
+        "So how much sugar goes into the 18 new glasses?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "keeping glasses : sugar in the same ratio",
+          "keywords": [
+            "ratio",
+            "same sweetness",
+            "proportion",
+            "proportional",
+            "same rate",
+            "6 : 10",
+            "3 : 5",
+            "same ratio"
+          ],
+          "hints": [
+            "What must stay the same for the same sweetness?",
+            "Glasses to spoons of sugar must stay in the same ratio."
+          ],
+          "answer": "Keep the ratio 6 : 10 the same."
+        },
+        {
+          "id": "C2",
+          "idea": "scaling up (or finding sugar per glass)",
+          "keywords": [
+            "per glass",
+            "unit",
+            "scale",
+            "factor",
+            "times",
+            "multiply",
+            "3 times",
+            "18 ÷ 6",
+            "18/6"
+          ],
+          "hints": [
+            "How many times bigger is the new batch?",
+            "Compare 18 glasses with 6 glasses (or find the sugar for one glass)."
+          ],
+          "answer": "18 ÷ 6 = 3, so use 3 times the sugar."
+        },
+        {
+          "id": "C3",
+          "idea": "finding the sugar to add",
+          "keywords": [
+            "add",
+            "more",
+            "extra",
+            "30",
+            "additional",
+            "spoons"
+          ],
+          "hints": [
+            "So how much sugar goes into the 18 new glasses?",
+            "Use the same factor on 10 spoons."
+          ],
+          "answer": "3 × 10 = 30 spoons."
+        }
+      ],
+      "path_signals": {
+        "m5_direct": [
+          "18 ÷ 6",
+          "18/6",
+          "3 times",
+          "three times"
+        ],
+        "m1_unit_rate": [
+          "per glass",
+          "unit"
+        ],
+        "m2_scaling": [
+          "24 glasses",
+          "factor of 4",
+          "4 times"
+        ],
+        "m3_equivalent_ratio": [
+          "simplest",
+          "3 : 5",
+          "3:5",
+          "equivalent"
+        ],
+        "m4_cross_multiply": [
+          "cross",
+          "proportion"
+        ]
+      },
+      "default_path": "m5_direct",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "18 + 10",
+            "add 18",
+            "28 spoons",
+            "same number of spoons"
+          ],
+          "response": "Adding the same number keeps neither the ratio nor the sweetness. How many times more lemonade is she making?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the sugar needed?",
+      "retry_response": "Use that idea and try the plan again: how will you find the sugar needed?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If 2 glasses need 3 spoons, how many spoons for 6 glasses?",
+          "understanding": "9"
+        },
+        {
+          "id": "K2",
+          "question": "How many times is 18 bigger than 6?",
+          "understanding": "3 times"
+        },
+        {
+          "id": "K3",
+          "question": "What is 3 × 10?",
+          "understanding": "30"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: the ratio 6 : 10 must stay the same; 18 glasses is 3 times 6, so she needs 3 times 10 spoons.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "m5_direct",
+      "type": "method",
+      "label": "Path E: Scale the 6 Glasses (book method)",
+      "description": "18 ÷ 6 = 3; 3 × 10 = 30 spoons.",
+      "prompt": "Compare 18 glasses with 6 glasses.",
       "accept": [
-        "30 additional spoons and 40 total",
-        "30 spoons more, 40 spoons total",
-        "30 more spoons; 40 in total",
-        "30 spoons should be added; 40 total",
-        "30 additional, 40 altogether",
-        "40 total spoons, so add 30",
-        "add 30 spoons"
+        "Compare 18 glasses with 6 glasses."
+      ],
+      "hints": [],
+      "jev_description": "Book: 6 : 10 :: 18 : ?; 18 is 3 × 6, so 3 × 10 = 30 spoons."
+    },
+    {
+      "id": "m5_s1",
+      "type": "step",
+      "label": "How Many Times Bigger",
+      "description": "18 ÷ 6 = 3",
+      "prompt": "How many times is 18 glasses compared with 6 glasses?",
+      "accept": [
+        "18 ÷ 6 = 3",
+        "18/6 = 3"
       ],
       "hints": [
-        "The full 24-glass batch uses 40 spoons.",
-        "Kesang already used 10 spoons for the first 6 glasses.",
-        "40 - 10 = 30 additional spoons."
+        "Compare the new glasses with the old.",
+        "18 ÷ 6 = ?",
+        "18 ÷ 6 = 3"
+      ]
+    },
+    {
+      "id": "m5_s2",
+      "type": "step",
+      "label": "Sugar for 18 Glasses",
+      "description": "3 × 10 = 30",
+      "prompt": "So how many spoons of sugar for the 18 glasses?",
+      "accept": [
+        "3 × 10 = 30",
+        "30 spoons"
+      ],
+      "hints": [
+        "Use the same factor on the sugar.",
+        "3 × 10 = ?",
+        "3 × 10 = 30"
       ]
     },
     {
@@ -147,7 +308,7 @@
       "type": "step",
       "label": "Find sugar for 24 glasses",
       "description": "24 x 5/3 = 40 spoons total.",
-      "prompt": "At 5/3 spoons per glass, how much sugar is needed for 24 glasses altogether?",
+      "prompt": "How much sugar is needed for 24 glasses altogether?",
       "accept": [
         "40",
         "40 spoons",
@@ -165,7 +326,7 @@
       "type": "step",
       "label": "Find additional sugar",
       "description": "Subtract the 10 spoons already used: 40 - 10 = 30 additional spoons.",
-      "prompt": "If 40 spoons are needed altogether and 10 were already used, how many more spoons are needed?",
+      "prompt": "How many more spoons is that than the 10 already used?",
       "accept": [
         "30",
         "30 spoons",
@@ -239,7 +400,7 @@
       "type": "step",
       "label": "Scale the sugar",
       "description": "10 x 4 = 40 spoons are needed for 24 glasses altogether.",
-      "prompt": "Use the same factor of 4 for the sugar. How many spoons are needed altogether?",
+      "prompt": "Use the same factor for the sugar. How many spoons altogether?",
       "accept": [
         "40",
         "40 spoons",
@@ -330,7 +491,7 @@
       "type": "step",
       "label": "Build the equivalent ratio",
       "description": "3 scales to 24 by a factor of 8, so 5 scales to 40 spoons total.",
-      "prompt": "If 3 parts correspond to 24 glasses, how many spoons correspond to 5 parts?",
+      "prompt": "Use the simplified ratio for 24 glasses. How many spoons?",
       "accept": [
         "40",
         "40 spoons",
@@ -453,9 +614,69 @@
         "40 - 10 = 30.",
         "Add 30 more spoons."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "She should add 30 spoons of sugar for the 18 more glasses (40 spoons in all).",
+      "prompt": "How many spoons of sugar should she add?",
+      "accept": [
+        "she should add 30 spoons of sugar",
+        "30 spoons",
+        "30 additional spoons and 40 total"
+      ],
+      "hints": [
+        "The full 24-glass batch uses 40 spoons.",
+        "Kesang already used 10 spoons for the first 6 glasses.",
+        "40 - 10 = 30 additional spoons."
+      ],
+      "answer_values": [
+        "30"
+      ]
     }
   ],
   "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "Identify Given Information"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "m5_direct",
+      "label": "Path E: Scale the 6 Glasses (book method)"
+    },
+    {
+      "from": "m5_direct",
+      "to": "m5_s1",
+      "label": "How Many Times Bigger"
+    },
+    {
+      "from": "m5_s1",
+      "to": "m5_s2",
+      "label": "Sugar for 18 Glasses"
+    },
+    {
+      "from": "m5_s2",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "m1_unit_rate",
+      "label": "Method 1: Unit Rate"
+    },
     {
       "from": "m1_unit_rate",
       "to": "m1_s1",
@@ -464,22 +685,27 @@
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Find unit rate"
+      "label": "Find sugar per glass"
     },
     {
       "from": "m1_s2",
       "to": "m1_s3",
-      "label": "Scale rate to total glasses"
+      "label": "Find sugar for 24 glasses"
     },
     {
       "from": "m1_s3",
       "to": "m1_s4",
-      "label": "Subtract original sugar"
+      "label": "Find additional sugar"
     },
     {
       "from": "m1_s4",
       "to": "conclusion",
-      "label": "State both amounts"
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "m2_scaling",
+      "label": "Method 2: Proportional Scaling"
     },
     {
       "from": "m2_scaling",
@@ -489,22 +715,27 @@
     {
       "from": "m2_s1",
       "to": "m2_s2",
-      "label": "Find scale factor"
+      "label": "Find the scale factor"
     },
     {
       "from": "m2_s2",
       "to": "m2_s3",
-      "label": "Scale sugar by the same factor"
+      "label": "Scale the sugar"
     },
     {
       "from": "m2_s3",
       "to": "m2_s4",
-      "label": "Subtract original sugar"
+      "label": "Find additional sugar"
     },
     {
       "from": "m2_s4",
       "to": "conclusion",
-      "label": "State both amounts"
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "m3_equivalent_ratio",
+      "label": "Method 3: Equivalent Ratios"
     },
     {
       "from": "m3_equivalent_ratio",
@@ -514,22 +745,27 @@
     {
       "from": "m3_s1",
       "to": "m3_s2",
-      "label": "Simplify original ratio"
+      "label": "Simplify the original ratio"
     },
     {
       "from": "m3_s2",
       "to": "m3_s3",
-      "label": "Build equivalent ratio"
+      "label": "Build the equivalent ratio"
     },
     {
       "from": "m3_s3",
       "to": "m3_s4",
-      "label": "Subtract original sugar"
+      "label": "Find additional sugar"
     },
     {
       "from": "m3_s4",
       "to": "conclusion",
-      "label": "State both amounts"
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "m4_cross_multiply",
+      "label": "Method 4: Cross Multiplication"
     },
     {
       "from": "m4_cross_multiply",
@@ -539,7 +775,7 @@
     {
       "from": "m4_s1",
       "to": "m4_s2",
-      "label": "Set up proportion"
+      "label": "Set up the proportion"
     },
     {
       "from": "m4_s2",
@@ -549,42 +785,12 @@
     {
       "from": "m4_s3",
       "to": "m4_s4",
-      "label": "Subtract original sugar"
+      "label": "Find additional sugar"
     },
     {
       "from": "m4_s4",
       "to": "conclusion",
-      "label": "State both amounts"
-    },
-    {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_unit_rate",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_scaling",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m3_equivalent_ratio",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m4_cross_multiply",
-      "label": "Choose a solution method"
+      "label": "Final Answer"
     }
   ]
 }

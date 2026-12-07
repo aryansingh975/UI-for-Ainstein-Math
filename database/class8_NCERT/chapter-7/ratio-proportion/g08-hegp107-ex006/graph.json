@@ -2,7 +2,7 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp107-ex006",
     "problem_uuid": "g08-hegp107-ex006",
-    "problem_text": "When Neelima was 3 years old, her mother was 30 years old. What was the ratio of Neelima's age to her mother's age? When Neelima is 12, what is the ratio of their ages? Would it remain the same?",
+    "problem_text": "When Neelima was 3 years old, her mother's age was 10 times her age. What is the ratio of Neelima's age to her mother's age? What would be the ratio of their ages when Neelima is 12 years old? Would it remain the same?",
     "navigation_label": "Neelima's age ratios",
     "problem_context": {
       "first": [
@@ -12,31 +12,31 @@
       "second": [
         12,
         39
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 Example 6 (p. 165)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for the age-ratio problem. It shows that 3:30 simplifies to 1:10, but 12:39 simplifies to 4:13, so the ratio does not remain the same when a common number is added to both quantities.",
     "created": "2026-10-07",
     "total_methods": 3,
-    "total_nodes": 14,
-    "total_edges": 15
+    "total_nodes": 15,
+    "total_edges": 16,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "the two age ratios and whether they remain the same"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "When Neelima was 3 years old, her mother's age was 10 times her age. What is the ratio of Neelima's age to her mother's age? What would be the ratio of their ages when Neelima is 12 years old? Would it remain the same?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,37 +54,149 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Neelima and her mother are compared at ages 3 and 30 and then later at 12 and 39.",
-      "prompt": "Find the ratio at age 3 and again at age 12. Does the ratio stay the same?",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the two age ratios and whether they remain the same"
+      ],
       "hints": [
-        "Write the ratio of Neelima's age to her mother's age at each stage.",
-        "Simplify the ratios.",
-        "Check whether adding the same number to both ages keeps the ratio unchanged."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "No, the ratio does not remain the same. 3:30 simplifies to 1:10, while 12:39 simplifies to 4:13.",
-      "prompt": "State whether the ratio remains the same.",
-      "accept": [
-        "no",
-        "no, it does not remain the same",
-        "it changes",
-        "not the same",
-        "1:10 and 4:13 are different",
-        "the ratio changes"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you check whether the ratio stays the same?",
+      "accept": [],
       "hints": [
-        "3:30 simplifies to 1:10.",
-        "12:39 simplifies to 4:13.",
-        "Since 1:10 and 4:13 are not equal, the ratio changes."
-      ]
+        "How old is the mother at each time?",
+        "How can you compare 3 : 30 and 12 : 39?",
+        "Then what do you check?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding both ages at each time",
+          "keywords": [
+            "30",
+            "39",
+            "9 years",
+            "mother's age",
+            "ages",
+            "10 times",
+            "later"
+          ],
+          "hints": [
+            "How old is the mother at each time?",
+            "Mother is 10 × 3 = 30; nine years later both are 9 years older."
+          ],
+          "answer": "3 and 30, then 12 and 39."
+        },
+        {
+          "id": "C2",
+          "idea": "simplifying each ratio",
+          "keywords": [
+            "simplif",
+            "simplest",
+            "hcf",
+            "divide",
+            "reduce",
+            "lowest terms",
+            "scale",
+            "multiply",
+            "factor",
+            "cross",
+            "decimal",
+            "fraction",
+            "prime"
+          ],
+          "hints": [
+            "How can you compare 3 : 30 and 12 : 39?",
+            "Write each in its simplest form."
+          ],
+          "answer": "1 : 10 and 4 : 13."
+        },
+        {
+          "id": "C3",
+          "idea": "comparing them",
+          "keywords": [
+            "compare",
+            "same",
+            "equal",
+            "match",
+            "check",
+            "cross",
+            "both"
+          ],
+          "hints": [
+            "Then what do you check?",
+            "Are the simplest forms the same?"
+          ],
+          "answer": "1 : 10 ≠ 4 : 13, so it does not stay the same."
+        }
+      ],
+      "path_signals": {
+        "m1_simplify": [
+          "simplif",
+          "simplest"
+        ],
+        "m2_addition": [
+          "add 9",
+          "9 years",
+          "same number"
+        ],
+        "m3_compare": [
+          "value",
+          "fraction",
+          "divide"
+        ]
+      },
+      "default_path": "m1_simplify",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "120",
+            "mother is 120",
+            "10 times 12",
+            "still 10 times",
+            "stays the same"
+          ],
+          "response": "In 9 years, both get 9 years older. Is the mother still 10 times Neelima's age?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you check whether the ratio stays the same?",
+      "retry_response": "Use that idea and try the plan again: how will you check whether the ratio stays the same?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If Neelima is 3 and her mother is 10 times older, how old is her mother?",
+          "understanding": "30"
+        },
+        {
+          "id": "K2",
+          "question": "How old is the mother when Neelima is 12?",
+          "understanding": "39"
+        },
+        {
+          "id": "K3",
+          "question": "Is 1 : 10 the same as 4 : 13?",
+          "understanding": "No"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: find both ages each time (3 and 30, then 12 and 39), simplify each ratio, and compare.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_simplify",
@@ -256,83 +368,105 @@
         "12 ÷ 3 = 4 and 39 ÷ 3 = 13.",
         "The value is 4/13."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "3 : 30 = 1 : 10 and 12 : 39 = 4 : 13, so the ratio does not stay the same.",
+      "prompt": "Would the ratio remain the same?",
+      "accept": [
+        "no, 1 : 10 and 4 : 13 are different",
+        "no it changes",
+        "no"
+      ],
+      "hints": [
+        "3:30 simplifies to 1:10.",
+        "12:39 simplifies to 4:13.",
+        "Since 1:10 and 4:13 are not equal, the ratio changes."
+      ]
     }
   ],
   "edges": [
     {
-      "from": "m1_simplify",
-      "to": "m1_s1",
-      "label": "Simplify first ratio"
-    },
-    {
-      "from": "m1_s1",
-      "to": "m1_s2",
-      "label": "Simplify second ratio"
-    },
-    {
-      "from": "m1_s2",
-      "to": "m1_s3",
-      "label": "Compare simplified ratios"
-    },
-    {
-      "from": "m1_s3",
-      "to": "conclusion",
-      "label": "Different ratios"
-    },
-    {
-      "from": "m2_addition",
-      "to": "m2_s1",
-      "label": "Compute later ages"
-    },
-    {
-      "from": "m2_s1",
-      "to": "m2_s2",
-      "label": "Reason about the change"
-    },
-    {
-      "from": "m2_s2",
-      "to": "conclusion",
-      "label": "The ratio changes"
-    },
-    {
-      "from": "m3_compare",
-      "to": "m3_s1",
-      "label": "Evaluate first ratio"
-    },
-    {
-      "from": "m3_s1",
-      "to": "m3_s2",
-      "label": "Evaluate second ratio"
-    },
-    {
-      "from": "m3_s2",
-      "to": "conclusion",
-      "label": "Different values"
-    },
-    {
       "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_simplify",
-      "label": "Choose a solution method"
+      "label": "Method 1: Simplify the age ratios"
     },
     {
-      "from": "goal_extraction",
+      "from": "m1_simplify",
+      "to": "m1_s1",
+      "label": "Simplify 3:30"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Simplify 12:39"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Compare the ratios"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
       "to": "m2_addition",
-      "label": "Choose a solution method"
+      "label": "Method 2: Check the effect of adding a constant"
     },
     {
-      "from": "goal_extraction",
+      "from": "m2_addition",
+      "to": "m2_s1",
+      "label": "Add 9 years to both ages"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Recognize the ratio changed"
+    },
+    {
+      "from": "m2_s2",
+      "to": "conclusion",
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
       "to": "m3_compare",
-      "label": "Choose a solution method"
+      "label": "Method 3: Compare the values directly"
+    },
+    {
+      "from": "m3_compare",
+      "to": "m3_s1",
+      "label": "First ratio value"
+    },
+    {
+      "from": "m3_s1",
+      "to": "m3_s2",
+      "label": "Second ratio value"
+    },
+    {
+      "from": "m3_s2",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

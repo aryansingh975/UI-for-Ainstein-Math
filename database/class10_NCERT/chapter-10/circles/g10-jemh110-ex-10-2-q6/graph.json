@@ -14,14 +14,16 @@
     "created": "2026-11-01",
     "total_methods": 4,
     "total_nodes": 20,
-    "total_edges": 26,
+    "total_edges": 23,
     "problem_context": {
       "chapter": "10",
       "topic": "Circles",
       "grade": "10",
-      "source": "NCERT Class 10 Mathematics, Chapter 10 Circles, Exercise 10.2, Q6 (p. 152)"
+      "source": "NCERT Class 10 Mathematics, Chapter 10 Circles, Exercise 10.2 Q6"
     },
-    "navigation_label": "Tangent 4 cm from a Point 5 cm Away: Find the Radius"
+    "navigation_label": "Tangent 4 cm from a Point 5 cm Away: Find the Radius",
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -31,12 +33,10 @@
       "type": "start",
       "label": "Problem Statement",
       "description": "The length of a tangent from a point A at distance 5 cm from the centre of the circle is 4 cm. Find the radius of the circle.",
-      "prompt": "Read the problem. The tangent from A touches the circle at P. Find the radius OP of the circle.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Draw the circle with centre O, the point A and the tangent AP.",
-        "The radius drawn to the point of contact is perpendicular to the tangent (Theorem 10.1).",
-        "So triangle OPA has a right angle at P: use Pythagoras, trigonometry or coordinates."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -78,28 +78,132 @@
       "optional": true
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Answer",
-      "description": "radius = 3 cm",
-      "prompt": "State your final answer: what is the radius of the circle?",
-      "accept": [
-        "radius = 3 cm",
-        "radius is 3 cm",
-        "the radius is 3 cm",
-        "the radius of the circle is 3 cm",
-        "r = 3 cm",
-        "OP = 3 cm",
-        "OT = 3 cm",
-        "3 cm",
-        "radius = 3",
-        "3"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the radius?",
+      "accept": [],
       "hints": [
-        "Check: 3² + 4² = 9 + 16 = 25 = 5².",
-        "A radius is a length, so take the positive value.",
-        "The radius is 3 cm."
-      ]
+        "What angle does the radius make with the tangent at the point of contact?",
+        "Which rule links the three sides of a right triangle?",
+        "How do you get r from r² + 16 = 25?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "the radius is perpendicular to the tangent",
+          "keywords": [
+            "perpendicular",
+            "90",
+            "right angle",
+            "right-angled",
+            "radius ⊥",
+            "tangent"
+          ],
+          "hints": [
+            "What angle does the radius make with the tangent at the point of contact?",
+            "The radius to the point of contact is perpendicular to the tangent."
+          ],
+          "answer": "OP ⊥ AP, so triangle OPA is right-angled."
+        },
+        {
+          "id": "C2",
+          "idea": "using Pythagoras (or the 3-4-5 triangle)",
+          "keywords": [
+            "pythagoras",
+            "r² + 4²",
+            "r^2 + 4^2",
+            "5² - 4²",
+            "3-4-5",
+            "triple",
+            "hypotenuse",
+            "trig",
+            "cos"
+          ],
+          "hints": [
+            "Which rule links the three sides of a right triangle?",
+            "OA is the hypotenuse: r² + 4² = 5²."
+          ],
+          "answer": "r² + 4² = 5²."
+        },
+        {
+          "id": "C3",
+          "idea": "finding r",
+          "keywords": [
+            "r =",
+            "solve",
+            "square root",
+            "r = 3",
+            "find r"
+          ],
+          "hints": [
+            "How do you get r from r² + 16 = 25?",
+            "Take 16 from 25, then the square root."
+          ],
+          "answer": "r² = 9, so r = 3 cm."
+        }
+      ],
+      "path_signals": {
+        "m1_pythagoras": [
+          "pythagoras",
+          "r² + 4²",
+          "5² - 4²"
+        ],
+        "m2_triple": [
+          "3-4-5",
+          "triple"
+        ],
+        "m3_trig": [
+          "trig",
+          "cos",
+          "sin"
+        ],
+        "m4_coordinate": [
+          "coordinate",
+          "origin",
+          "distance formula"
+        ]
+      },
+      "default_path": "m1_pythagoras",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "5 - 4",
+            "subtract 4 from 5",
+            "r = 1",
+            "5 + 4"
+          ],
+          "response": "The sides of a right triangle aren't simply subtracted. Which rule links the three sides?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the radius?",
+      "retry_response": "Use that idea and try the plan again: how will you find the radius?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What angle is between a tangent and the radius at the point of contact?",
+          "understanding": "90°"
+        },
+        {
+          "id": "K2",
+          "question": "In a right triangle with legs a, b and hypotenuse c?",
+          "understanding": "a² + b² = c²"
+        },
+        {
+          "id": "K3",
+          "question": "What is √(25 − 16)?",
+          "understanding": "3"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: the radius is perpendicular to the tangent, so triangle OPA is right-angled; use r² + 4² = 5² and solve for r.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_pythagoras",
@@ -222,30 +326,6 @@
         "Check that 3² + 4² = 5²."
       ],
       "jev_description": "3-4-5 triangle. Steps: (1) radius ⊥ tangent so r^2 + 4^2 = 5^2, (2) recognise the 3-4-5 triple and check it: 3^2 + 4^2 = 5^2 (9 + 16 = 25), so r = 3. Step 1 is the same as the Pythagoras method; checking 3^2 + 4^2 = 5^2 or naming the 3-4-5 triple is what identifies this method."
-    },
-    {
-      "id": "m2_s1",
-      "type": "step",
-      "label": "Right angle at the point of contact",
-      "description": "The radius OP is perpendicular to the tangent AP (Theorem 10.1), so triangle OPA is right-angled at P: OP² + AP² = OA², i.e. r² + 4² = 5².",
-      "prompt": "The radius OP is perpendicular to the tangent AP. Write Pythagoras' theorem for triangle OPA using r for the radius.",
-      "accept": [
-        "r^2 + 4^2 = 5^2",
-        "r² + 4² = 5²",
-        "r^2+4^2=5^2",
-        "x^2 + 4^2 = 5^2",
-        "r^2 + 16 = 25",
-        "OP^2 + AP^2 = OA^2",
-        "OP² + AP² = OA²",
-        "OP^2 + 4^2 = 5^2",
-        "OT^2 + AT^2 = OA^2",
-        "OT^2 + 4^2 = 5^2"
-      ],
-      "hints": [
-        "The radius at the point of contact is perpendicular to the tangent (Theorem 10.1).",
-        "So angle OPA = 90° and OA = 5 cm is the hypotenuse.",
-        "r² + 4² = 5²"
-      ]
     },
     {
       "id": "m2_s2",
@@ -477,138 +557,147 @@
         "Which number squared gives 9?",
         "r = 3"
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "radius = 3 cm",
+      "prompt": "State your final answer: what is the radius of the circle?",
+      "accept": [
+        "radius = 3 cm",
+        "radius is 3 cm",
+        "the radius is 3 cm",
+        "the radius of the circle is 3 cm",
+        "r = 3 cm",
+        "OP = 3 cm",
+        "OT = 3 cm",
+        "3 cm",
+        "radius = 3",
+        "3"
+      ],
+      "hints": [
+        "Check: 3² + 4² = 9 + 16 = 25 = 5².",
+        "A radius is a length, so take the positive value.",
+        "The radius is 3 cm."
+      ]
     }
   ],
   "edges": [
     {
       "from": "start",
+      "to": "given_extraction",
+      "label": "Identify the Given Information"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_pythagoras",
       "label": "Method 1: Pythagoras' Theorem"
     },
     {
       "from": "m1_pythagoras",
       "to": "m1_s1",
-      "label": "Pythagoras"
+      "label": "Right angle at the point of contact"
     },
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Rearrange"
+      "label": "Make r² the subject"
     },
     {
       "from": "m1_s2",
       "to": "m1_s3",
-      "label": "Solve"
+      "label": "Solve for r"
     },
     {
       "from": "m1_s3",
       "to": "conclusion",
-      "label": "radius = 3 cm"
+      "label": "Final Answer"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m2_triple",
-      "label": "Method 2: 3-4-5 Triangle"
+      "label": "Method 2: 3-4-5 Triangle (Pythagorean Triple)"
     },
     {
       "from": "m2_triple",
-      "to": "m2_s1",
-      "label": "Pythagoras"
+      "to": "m1_s1",
+      "label": "Right angle at the point of contact"
     },
     {
-      "from": "m2_s1",
+      "from": "m1_s1",
       "to": "m2_s2",
-      "label": "Triple"
+      "label": "Recognise the 3-4-5 triple"
     },
     {
       "from": "m2_s2",
       "to": "conclusion",
-      "label": "radius = 3 cm"
+      "label": "Final Answer"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m3_trig",
       "label": "Method 3: Trigonometry"
     },
     {
       "from": "m3_trig",
       "to": "m3_s1",
-      "label": "cos θ"
+      "label": "Write cos θ"
     },
     {
       "from": "m3_s1",
       "to": "m3_s2",
-      "label": "sin θ"
+      "label": "Find sin θ"
     },
     {
       "from": "m3_s2",
       "to": "m3_s3",
-      "label": "r = 5 sin θ"
+      "label": "Use sin θ = r/5"
     },
     {
       "from": "m3_s3",
       "to": "conclusion",
-      "label": "radius = 3 cm"
+      "label": "Final Answer"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m4_coordinate",
       "label": "Method 4: Coordinate Geometry"
     },
     {
       "from": "m4_coordinate",
       "to": "m4_s1",
-      "label": "Axes"
+      "label": "Place the points on axes"
     },
     {
       "from": "m4_s1",
       "to": "m4_s2",
-      "label": "Distance formula"
+      "label": "Use the distance formula"
     },
     {
       "from": "m4_s2",
       "to": "m4_s3",
-      "label": "Square"
+      "label": "Square both sides"
     },
     {
       "from": "m4_s3",
       "to": "m4_s4",
-      "label": "Solve"
+      "label": "Solve for r"
     },
     {
       "from": "m4_s4",
       "to": "conclusion",
-      "label": "radius = 3 cm"
-    },
-    {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_pythagoras",
-      "label": "Method 1: Pythagoras' Theorem"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_triple",
-      "label": "Method 2: 3-4-5 Triangle"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m3_trig",
-      "label": "Method 3: Trigonometry"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m4_coordinate",
-      "label": "Method 4: Coordinate Geometry"
+      "label": "Final Answer"
     }
   ]
 }

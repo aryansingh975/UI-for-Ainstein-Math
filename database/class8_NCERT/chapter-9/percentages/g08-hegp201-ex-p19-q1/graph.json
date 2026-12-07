@@ -2,22 +2,25 @@
   "graph_meta": {
     "graph_id": "sg-3a1b2c4d-5e6f-7890-abcd-ef1234567890",
     "problem_uuid": "g08-hegp201-ex-p19-q1",
-    "problem_text": "A shopkeeper buys a geometry box for ₹75 and sells it for ₹110. Find the profit and profit percentage.",
+    "problem_text": "If a shopkeeper buys a geometry box for ₹75 and sells it for ₹110, what is his profit margin with respect to the cost?",
     "navigation_label": "Geometry Box Profit%",
     "problem_context": {
       "chapter": 9,
       "topic": "Percentages / Fractions in Disguise",
       "difficulty": "Easy",
       "subject": "Mathematics",
-      "grade": 8
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 1 Fractions in Disguise, Figure it Out Q1 (p. 19)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution graph for finding profit and profit percentage when CP and SP are given.",
     "created": "2026-10-12",
     "total_methods": 1,
     "total_nodes": 8,
-    "total_edges": 7
+    "total_edges": 7,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -26,13 +29,11 @@
       "id": "start",
       "type": "start",
       "label": "Problem Statement",
-      "description": "A shopkeeper buys a geometry box for ₹75 and sells it for ₹110. Find the profit and profit percentage.",
-      "prompt": "A shopkeeper buys a geometry box for ₹75 and sells it for ₹110. Find the profit and profit percentage. How will you begin solving this?",
+      "description": "If a shopkeeper buys a geometry box for ₹75 and sells it for ₹110, what is his profit margin with respect to the cost?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Think about what the shopkeeper paid versus what he received.",
-        "Identify the Cost Price (CP) and Selling Price (SP) from the problem.",
-        "CP is what was paid to buy (₹75) and SP is what was received on selling (₹110)."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -78,6 +79,99 @@
       ]
     },
     {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the profit margin?",
+      "accept": [],
+      "hints": [
+        "How much more did he sell it for than he paid?",
+        "Compared with what should the profit be a percentage?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding the profit",
+          "keywords": [
+            "profit",
+            "sp - cp",
+            "110 - 75",
+            "selling price minus",
+            "35"
+          ],
+          "hints": [
+            "How much more did he sell it for than he paid?",
+            "Profit = selling price − cost price."
+          ],
+          "answer": "110 − 75 = 35."
+        },
+        {
+          "id": "C2",
+          "idea": "writing the profit as a percentage of the cost",
+          "keywords": [
+            "percent",
+            "%",
+            "÷ 75",
+            "/ 75",
+            "of the cost",
+            "× 100",
+            "cost price"
+          ],
+          "hints": [
+            "Compared with what should the profit be a percentage?",
+            "The margin is with respect to the cost: profit ÷ cost × 100."
+          ],
+          "answer": "35 ÷ 75 × 100 ≈ 46.67%."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "profit",
+          "percent"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "÷ 110",
+            "/ 110",
+            "of the selling price",
+            "35/110"
+          ],
+          "response": "The question asks for the margin with respect to the cost. What should you divide by?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the profit margin?",
+      "retry_response": "Use that idea and try the plan again: how will you find the profit margin?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Bought for ₹50, sold for ₹60. Profit?",
+          "understanding": "₹10"
+        },
+        {
+          "id": "K2",
+          "question": "₹10 profit on a cost of ₹50: what percentage?",
+          "understanding": "20%"
+        },
+        {
+          "id": "K3",
+          "question": "What is 35 ÷ 75 × 100, roughly?",
+          "understanding": "46.67"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: profit = 110 − 75; then profit ÷ 75 × 100 for the percentage.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
       "id": "method1",
       "type": "method",
       "label": "Method 1: Profit % Formula",
@@ -101,7 +195,7 @@
       "type": "step",
       "label": "Calculate Profit",
       "description": "Subtract CP from SP to find the profit amount.",
-      "prompt": "Calculate the profit: Profit = SP − CP = 110 − 75 = ?",
+      "prompt": "What is the profit?",
       "accept": [
         "₹35",
         "35",
@@ -122,7 +216,7 @@
       "type": "step",
       "label": "Calculate Profit Percentage",
       "description": "Apply the formula: Profit% = (Profit ÷ CP) × 100.",
-      "prompt": "Now calculate the Profit Percentage using: Profit% = (Profit ÷ CP) × 100. What is the answer?",
+      "prompt": "What is the profit as a percentage of the cost?",
       "accept": [
         "46.67%",
         "46.67 percent",
@@ -137,26 +231,6 @@
         "Use the formula: Profit% = (Profit ÷ CP) × 100.",
         "Substitute: (35 ÷ 75) × 100 = ?",
         "35 ÷ 75 × 100 = 46.67% (rounded to 2 decimal places)."
-      ]
-    },
-    {
-      "id": "step3_verify",
-      "type": "step",
-      "label": "Verify and Summarise",
-      "description": "State both results: Profit = ₹35 and Profit% ≈ 46.67%.",
-      "prompt": "State the complete answer. What are the profit and profit percentage?",
-      "accept": [
-        "Profit = ₹35, Profit% = 46.67%",
-        "Profit is ₹35 and Profit% is 46.67%",
-        "₹35 profit and 46.67% profit percentage",
-        "Profit ₹35, Profit% 46.67",
-        "Profit = 35, Profit% ≈ 46.67",
-        "35 rupees profit, 46.67 percent"
-      ],
-      "hints": [
-        "Bring both calculated values together.",
-        "You found Profit = ₹35 in the previous step, now combine with Profit%.",
-        "Profit = ₹35 and Profit% = (35/75) × 100 ≈ 46.67%."
       ]
     },
     {
@@ -183,31 +257,38 @@
   "edges": [
     {
       "from": "start",
-      "to": "given_extraction"
+      "to": "given_extraction",
+      "label": "Extract Given Information"
     },
     {
       "from": "given_extraction",
-      "to": "goal_extraction"
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
-      "to": "method1"
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Method 1: Profit % Formula"
     },
     {
       "from": "method1",
-      "to": "step1_profit"
+      "to": "step1_profit",
+      "label": "Calculate Profit"
     },
     {
       "from": "step1_profit",
-      "to": "step2_profit_percent"
+      "to": "step2_profit_percent",
+      "label": "Calculate Profit Percentage"
     },
     {
       "from": "step2_profit_percent",
-      "to": "step3_verify"
-    },
-    {
-      "from": "step3_verify",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

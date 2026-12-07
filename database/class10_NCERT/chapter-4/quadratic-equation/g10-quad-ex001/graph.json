@@ -8,22 +8,36 @@
       "grade": 10,
       "chapter": "Chapter 4 – Quadratic Equations",
       "topic": "Quadratic Equations",
-      "equation": "x^2 - 5x + 6 = 0"
+      "equation": "x^2 - 5x + 6 = 0",
+      "source": "NCERT Class 10 Mathematics, Chapter 4 Quadratic Equations, practice"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for x² − 5x + 6 = 0 — captures all valid solution methods (factoring by splitting the middle term, quadratic formula, completing the square, graphical, sum and product of roots, trial and factor theorem). The tutor accepts any path through this graph as a valid solution.",
     "created": "2026-10-08",
     "total_methods": 6,
-    "total_nodes": 32,
-    "total_edges": 46,
+    "total_nodes": 29,
+    "total_edges": 33,
     "equation": "x**2 - 5*x + 6 = 0",
     "variable": "x",
-    "use_jev": true
+    "use_jev": true,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Solve the quadratic equation x² − 5x + 6 = 0.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
     {
       "id": "given_extraction",
       "type": "extraction",
@@ -58,40 +72,123 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Solve the quadratic equation x² − 5x + 6 = 0.",
-      "prompt": "Read the problem. Solve x² − 5x + 6 = 0 and find all values of x.",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you solve x² − 5x + 6 = 0?",
       "accept": [],
       "hints": [
-        "A quadratic equation has the form ax² + bx + c = 0.",
-        "Here a = 1, b = −5 and c = 6.",
-        "You can use any valid method: factoring, the quadratic formula, completing the square, graphing, etc."
-      ]
-    },
-    {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "x = 2 or x = 3. The solution set is {2, 3}.",
-      "prompt": "State your final answer: what are the solutions of x² − 5x + 6 = 0?",
-      "accept": [
-        "x = 2 or x = 3",
-        "x=2, x=3",
-        "x = 3 or x = 2",
-        "2 and 3",
-        "3 and 2",
-        "{2, 3}",
-        "{2,3}",
-        "roots are 2 and 3",
-        "x = 2, 3"
+        "Which way of solving a quadratic will you use?",
+        "What do you do once you have the factors (or the formula)?"
       ],
-      "hints": [
-        "The equation has two real roots.",
-        "Check: 2² − 5(2) + 6 = 0 and 3² − 5(3) + 6 = 0.",
-        "x = 2 or x = 3."
-      ]
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "choosing a method (factorise, formula, complete the square, …)",
+          "keywords": [
+            "factor",
+            "split",
+            "middle term",
+            "formula",
+            "discriminant",
+            "complete the square",
+            "graph",
+            "sum and product",
+            "trial",
+            "try"
+          ],
+          "hints": [
+            "Which way of solving a quadratic will you use?",
+            "You can factorise (split the middle term), use the quadratic formula, or complete the square."
+          ],
+          "answer": "Factorise by splitting the middle term."
+        },
+        {
+          "id": "C2",
+          "idea": "finding the values of x",
+          "keywords": [
+            "roots",
+            "solve",
+            "x =",
+            "values of x",
+            "zero",
+            "each factor",
+            "solutions"
+          ],
+          "hints": [
+            "What do you do once you have the factors (or the formula)?",
+            "Set each factor equal to 0 (or work out both signs)."
+          ],
+          "answer": "x − 2 = 0 or x − 3 = 0."
+        }
+      ],
+      "path_signals": {
+        "m1_factor": [
+          "factor",
+          "split",
+          "middle term"
+        ],
+        "m2_formula": [
+          "formula",
+          "discriminant"
+        ],
+        "m3_square": [
+          "complete the square"
+        ],
+        "m4_graph": [
+          "graph",
+          "plot",
+          "parabola"
+        ],
+        "m5_vieta": [
+          "sum and product",
+          "sum of the roots"
+        ],
+        "m6_trial": [
+          "trial",
+          "try",
+          "substitute"
+        ]
+      },
+      "default_path": "m1_factor",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "x = 5 - 6",
+            "x² = 5x - 6 so x",
+            "divide by x"
+          ],
+          "response": "Dividing by x can lose a root. How else can you find both values of x?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you solve x² − 5x + 6 = 0?",
+      "retry_response": "Use that idea and try the plan again: how will you solve x² − 5x + 6 = 0?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Which two numbers multiply to 6 and add to 5?",
+          "understanding": "2 and 3"
+        },
+        {
+          "id": "K2",
+          "question": "If (x − 2)(x − 3) = 0, what can x be?",
+          "understanding": "2 or 3"
+        },
+        {
+          "id": "K3",
+          "question": "What is the discriminant of x² − 5x + 6?",
+          "understanding": "1"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: factorise x² − 5x + 6 by splitting the middle term, then set each factor equal to 0.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_factor",
@@ -140,7 +237,7 @@
       "type": "step",
       "label": "Split the middle term",
       "description": "x² − 5x + 6 = x² − 2x − 3x + 6.",
-      "prompt": "Rewrite −5x using −2 and −3. What do you get?",
+      "prompt": "Split the middle term using those two numbers. What do you get?",
       "accept": [
         "x^2 - 2x - 3x + 6",
         "x² − 2x − 3x + 6",
@@ -178,7 +275,7 @@
       "type": "step",
       "label": "Apply the zero-product rule",
       "description": "If (x − 2)(x − 3) = 0, then x − 2 = 0 or x − 3 = 0, so x = 2 or x = 3.",
-      "prompt": "If (x − 2)(x − 3) = 0, what are the values of x?",
+      "prompt": "What are the values of x?",
       "accept": [
         "x = 2 or x = 3",
         "x=2, x=3",
@@ -289,24 +386,6 @@
         "5 + 1 = 6",
         "6 ÷ 2 = 3",
         "x = 3"
-      ]
-    },
-    {
-      "id": "m2_s5",
-      "type": "step",
-      "label": "Take the − sign",
-      "description": "x = (5 − 1) / 2 = 4 / 2 = 2.",
-      "prompt": "Using the − sign, what is x?",
-      "accept": [
-        "2",
-        "x = 2",
-        "4/2 = 2",
-        "(5-1)/2 = 2"
-      ],
-      "hints": [
-        "5 − 1 = 4",
-        "4 ÷ 2 = 2",
-        "x = 2"
       ]
     },
     {
@@ -448,44 +527,6 @@
       ]
     },
     {
-      "id": "m4_s2",
-      "type": "step",
-      "label": "Find the vertex",
-      "description": "Vertex at x = −b/2a = 5/2 = 2.5, y = −0.25, so the vertex is (2.5, −0.25).",
-      "prompt": "What is the vertex of the parabola?",
-      "accept": [
-        "(2.5, -0.25)",
-        "(5/2, -1/4)",
-        "(2.5, −0.25)",
-        "x = 2.5",
-        "vertex (2.5,-0.25)"
-      ],
-      "hints": [
-        "The axis of symmetry is x = −b / 2a = 5/2.",
-        "y at x = 2.5: 6.25 − 12.5 + 6 = −0.25.",
-        "Vertex: (2.5, −0.25)."
-      ]
-    },
-    {
-      "id": "m4_s3",
-      "type": "step",
-      "label": "Plot and read the x-intercepts",
-      "description": "The parabola crosses the x-axis at (2, 0) and (3, 0), so x = 2 or x = 3.",
-      "prompt": "Where does the parabola cross the x-axis?",
-      "accept": [
-        "x = 2 and x = 3",
-        "(2,0) and (3,0)",
-        "(2, 0), (3, 0)",
-        "2 and 3",
-        "at 2 and 3"
-      ],
-      "hints": [
-        "The x-intercepts are points where y = 0.",
-        "From the table, y = 0 at x = 2 and x = 3.",
-        "The parabola crosses at (2, 0) and (3, 0)."
-      ]
-    },
-    {
       "id": "m5_vieta",
       "type": "method",
       "label": "Method 5: Sum and Product of Roots",
@@ -527,44 +568,6 @@
       ]
     },
     {
-      "id": "m5_s2",
-      "type": "step",
-      "label": "Product of roots",
-      "description": "αβ = c/a = 6/1 = 6.",
-      "prompt": "What is the product of the roots?",
-      "accept": [
-        "6",
-        "αβ = 6",
-        "product = 6",
-        "c/a = 6",
-        "alpha*beta = 6"
-      ],
-      "hints": [
-        "Product of roots = c/a.",
-        "c = 6 and a = 1.",
-        "6/1 = 6."
-      ]
-    },
-    {
-      "id": "m5_s3",
-      "type": "step",
-      "label": "Find the two numbers",
-      "description": "The numbers with sum 5 and product 6 are 2 and 3.",
-      "prompt": "Which two numbers have a sum of 5 and a product of 6?",
-      "accept": [
-        "2 and 3",
-        "3 and 2",
-        "2, 3",
-        "α = 2, β = 3",
-        "x = 2 or x = 3"
-      ],
-      "hints": [
-        "Try factor pairs of 6: (1, 6) sums to 7, (2, 3) sums to 5.",
-        "2 + 3 = 5 and 2 × 3 = 6.",
-        "The roots are 2 and 3."
-      ]
-    },
-    {
       "id": "m6_trial",
       "type": "method",
       "label": "Method 6: Trial and Factor Theorem",
@@ -592,7 +595,7 @@
       "type": "step",
       "label": "Test x = 1",
       "description": "f(1) = 1 − 5 + 6 = 2 ≠ 0, so x = 1 is not a root.",
-      "prompt": "Substitute x = 1. Is it a root?",
+      "prompt": "Try a value of x, for example 1. Is it a root?",
       "accept": [
         "2",
         "f(1) = 2",
@@ -607,11 +610,49 @@
       ]
     },
     {
+      "id": "m4_s3",
+      "type": "step",
+      "label": "Plot and read the x-intercepts",
+      "description": "The parabola crosses the x-axis at (2, 0) and (3, 0), so x = 2 or x = 3.",
+      "prompt": "Where does the parabola cross the x-axis?",
+      "accept": [
+        "x = 2 and x = 3",
+        "(2,0) and (3,0)",
+        "(2, 0), (3, 0)",
+        "2 and 3",
+        "at 2 and 3"
+      ],
+      "hints": [
+        "The x-intercepts are points where y = 0.",
+        "From the table, y = 0 at x = 2 and x = 3.",
+        "The parabola crosses at (2, 0) and (3, 0)."
+      ]
+    },
+    {
+      "id": "m5_s3",
+      "type": "step",
+      "label": "Find the two numbers",
+      "description": "The numbers with sum 5 and product 6 are 2 and 3.",
+      "prompt": "Which two numbers have a sum of 5 and a product of 6?",
+      "accept": [
+        "2 and 3",
+        "3 and 2",
+        "2, 3",
+        "α = 2, β = 3",
+        "x = 2 or x = 3"
+      ],
+      "hints": [
+        "Try factor pairs of 6: (1, 6) sums to 7, (2, 3) sums to 5.",
+        "2 + 3 = 5 and 2 × 3 = 6.",
+        "The roots are 2 and 3."
+      ]
+    },
+    {
       "id": "m6_s2",
       "type": "step",
       "label": "Test x = 2",
       "description": "f(2) = 4 − 10 + 6 = 0, so x = 2 is a root and (x − 2) is a factor.",
-      "prompt": "Substitute x = 2. Is it a root?",
+      "prompt": "Try another value. Is it a root?",
       "accept": [
         "0",
         "f(2) = 0",
@@ -626,160 +667,154 @@
       ]
     },
     {
-      "id": "m6_s3",
-      "type": "step",
-      "label": "Find the other root",
-      "description": "Product of roots is 6, so the other root is 6 ÷ 2 = 3. Check: f(3) = 9 − 15 + 6 = 0.",
-      "prompt": "You found x = 2. How do you find the other root?",
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "x = 2 or x = 3. The solution set is {2, 3}.",
+      "prompt": "State your final answer: what are the solutions of x² − 5x + 6 = 0?",
       "accept": [
-        "3",
-        "x = 3",
-        "6/2 = 3",
-        "f(3) = 0",
-        "(x-2)(x-3)"
+        "x = 2 or x = 3",
+        "x=2, x=3",
+        "x = 3 or x = 2",
+        "2 and 3",
+        "3 and 2",
+        "{2, 3}",
+        "{2,3}",
+        "roots are 2 and 3",
+        "x = 2, 3"
       ],
       "hints": [
-        "The product of the roots is c/a = 6.",
-        "6 ÷ 2 = 3.",
-        "Check: f(3) = 9 − 15 + 6 = 0."
+        "The equation has two real roots.",
+        "Check: 2² − 5(2) + 6 = 0 and 3² − 5(3) + 6 = 0.",
+        "x = 2 or x = 3."
       ]
     }
   ],
   "edges": [
     {
       "from": "start",
+      "to": "given_extraction",
+      "label": "Identify the Equation"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_factor",
-      "label": "Method 1: Factoring"
+      "label": "Method 1: Factoring (Splitting the Middle Term)"
     },
     {
       "from": "m1_factor",
       "to": "m1_s1",
-      "label": "Find numbers"
+      "label": "Find two numbers: product 6, sum −5"
     },
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Split middle term"
+      "label": "Split the middle term"
     },
     {
       "from": "m1_s2",
       "to": "m1_s3",
-      "label": "Group and factor"
+      "label": "Factor by grouping"
     },
     {
       "from": "m1_s3",
       "to": "m1_s4",
-      "label": "Zero-product rule"
+      "label": "Apply the zero-product rule"
     },
     {
       "from": "m1_s4",
       "to": "conclusion",
-      "label": "x = 2 or x = 3"
+      "label": "Final Conclusion"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m2_formula",
       "label": "Method 2: Quadratic Formula"
     },
     {
       "from": "m2_formula",
       "to": "m2_s1",
-      "label": "Identify coefficients"
+      "label": "Identify a, b and c"
     },
     {
       "from": "m2_s1",
       "to": "m2_s2",
-      "label": "Discriminant"
+      "label": "Compute the discriminant"
     },
     {
       "from": "m2_s2",
       "to": "m2_s3",
-      "label": "Substitute"
+      "label": "Substitute into the formula"
     },
     {
       "from": "m2_s3",
       "to": "m2_s4",
-      "label": "+ root"
-    },
-    {
-      "from": "m2_s3",
-      "to": "m2_s5",
-      "label": "− root"
+      "label": "Take the + sign"
     },
     {
       "from": "m2_s4",
       "to": "conclusion",
-      "label": "x = 3"
+      "label": "Final Conclusion"
     },
     {
-      "from": "m2_s5",
-      "to": "conclusion",
-      "label": "x = 2"
-    },
-    {
-      "from": "start",
+      "from": "method_choice",
       "to": "m3_square",
       "label": "Method 3: Completing the Square"
     },
     {
       "from": "m3_square",
       "to": "m3_s1",
-      "label": "Move constant"
+      "label": "Move the constant term"
     },
     {
       "from": "m3_s1",
       "to": "m3_s2",
-      "label": "Add (b/2)²"
+      "label": "Add (b/2)² to both sides"
     },
     {
       "from": "m3_s2",
       "to": "m3_s3",
-      "label": "Perfect square"
+      "label": "Write as a perfect square"
     },
     {
       "from": "m3_s3",
       "to": "m3_s4",
-      "label": "Square root"
+      "label": "Take square roots"
     },
     {
       "from": "m3_s4",
       "to": "conclusion",
-      "label": "x = 2 or x = 3"
+      "label": "Final Conclusion"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m4_graph",
       "label": "Method 4: Graphical"
     },
     {
       "from": "m4_graph",
       "to": "m4_s1",
-      "label": "Table of values"
-    },
-    {
-      "from": "m4_graph",
-      "to": "m4_s2",
-      "label": "Find vertex"
+      "label": "Make a table of values"
     },
     {
       "from": "m4_s1",
       "to": "m4_s3",
-      "label": "Plot"
+      "label": "Plot and read the x-intercepts"
     },
     {
-      "from": "m4_s2",
-      "to": "m4_s3",
-      "label": "Plot"
-    },
-    {
-      "from": "m4_s3",
-      "to": "conclusion",
-      "label": "x = 2 or x = 3"
-    },
-    {
-      "from": "start",
+      "from": "method_choice",
       "to": "m5_vieta",
-      "label": "Method 5: Sum & Product of Roots"
+      "label": "Method 5: Sum and Product of Roots"
     },
     {
       "from": "m5_vieta",
@@ -787,29 +822,14 @@
       "label": "Sum of roots"
     },
     {
-      "from": "m5_vieta",
-      "to": "m5_s2",
-      "label": "Product of roots"
-    },
-    {
       "from": "m5_s1",
       "to": "m5_s3",
-      "label": "Find numbers"
+      "label": "Find the two numbers"
     },
     {
-      "from": "m5_s2",
-      "to": "m5_s3",
-      "label": "Find numbers"
-    },
-    {
-      "from": "m5_s3",
-      "to": "conclusion",
-      "label": "x = 2 or x = 3"
-    },
-    {
-      "from": "start",
+      "from": "method_choice",
       "to": "m6_trial",
-      "label": "Method 6: Trial & Factor Theorem"
+      "label": "Method 6: Trial and Factor Theorem"
     },
     {
       "from": "m6_trial",
@@ -822,59 +842,19 @@
       "label": "Test x = 2"
     },
     {
-      "from": "m6_trial",
-      "to": "m6_s2",
-      "label": "Test x = 2 directly"
+      "from": "m5_s3",
+      "to": "conclusion",
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "m4_s3",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     },
     {
       "from": "m6_s2",
-      "to": "m6_s3",
-      "label": "Other root"
-    },
-    {
-      "from": "m6_s3",
       "to": "conclusion",
-      "label": "x = 2 or x = 3"
-    },
-    {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_factor",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_formula",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m3_square",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m4_graph",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m5_vieta",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m6_trial",
-      "label": "Choose a solution method"
+      "label": "Final Conclusion"
     }
   ]
 }

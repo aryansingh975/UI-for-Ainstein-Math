@@ -783,6 +783,8 @@ def test_partial_text_and_partial_math_working_flow():
     assert g2.status == "ADVANCED"
     assert nav_n.current_node["id"] == "given_extraction"
     assert nav_n.process_input("How old are Nuri and Sonu at present").status == "ADVANCED"
+    plan = "let the present ages be x and y, write an equation from each sentence, then solve the pair by elimination"
+    assert nav_n.process_input(plan).status == "PLAN_ACCEPTED"
     r_decl = nav_n.process_input("let x be nuri's present age and y be sonu's present age")
     assert r_decl.status == "WORKING"
     assert r_decl.matched_node and r_decl.matched_node["id"] == "p1_form"

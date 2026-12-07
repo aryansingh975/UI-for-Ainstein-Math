@@ -1,0 +1,349 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-largest-137",
+    "problem_uuid": "g08-hegp206-largest-137",
+    "problem_text": "Fill the digits 1, 3 and 7 in [ ][ ] × [ ], using each digit once, to make the largest product possible.",
+    "solver_key": "P2 6.5-3",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Six arrangements; largest digit 7 as the multiplier, the other two in decreasing order: 31 × 7 = 217.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.5 The Largest Product, Figure it Out Q1 (p. 144)"
+    },
+    "navigation_label": "Largest Product with 1, 3, 7",
+    "total_methods": 2,
+    "total_nodes": 9,
+    "total_edges": 9,
+    "solver_part": "(i)"
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Fill the digits 1, 3 and 7 in [ ][ ] × [ ], using each digit once, to make the largest product possible.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "The digits 1, 3 and 7, each used once, in a 2-digit × 1-digit product.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "the digits 1, 3 and 7 in [ ][ ] × [ ]",
+        "digits 1, 3 and 7 used once"
+      ],
+      "hints": [
+        "Which digits can you use?",
+        "How many boxes are there?",
+        "The digits 1, 3 and 7, once each, in [ ][ ] × [ ]"
+      ],
+      "optional": false,
+      "keywords": [
+        "3"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The largest possible product.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the largest product",
+        "the biggest product possible"
+      ],
+      "hints": [
+        "Read the question.",
+        "Largest what?",
+        "The largest product"
+      ],
+      "optional": false,
+      "keywords": [
+        "largest|biggest|greatest"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the largest product?",
+      "accept": [],
+      "hints": [
+        "Which digit should be the one-digit multiplier?",
+        "Where should the other two digits go?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "choosing the multiplier",
+          "keywords": [
+            "largest digit as the multiplier",
+            "largest digit as multiplier",
+            "largest digit is the multiplier",
+            "biggest digit as the multiplier",
+            "multiply by the largest",
+            "7 as the multiplier",
+            "7 is the multiplier",
+            "multiply by 7",
+            "× 7",
+            "x 7",
+            "* 7",
+            "list all",
+            "all six",
+            "six ways",
+            "all the ways",
+            "compare all",
+            "try all",
+            "every arrangement"
+          ],
+          "hints": [
+            "Which digit should be the one-digit multiplier?",
+            "The multiplier multiplies both other digits. Which digit is best there?"
+          ],
+          "answer": "Use the largest digit, 7, as the multiplier (or list all six products and compare)."
+        },
+        {
+          "id": "C2",
+          "idea": "ordering the other two digits",
+          "keywords": [
+            "decreasing",
+            "larger digit in the tens",
+            "bigger digit in the tens",
+            "larger one in the tens",
+            "3 in the tens",
+            "1 in the ones",
+            "smallest digit in the ones",
+            "smallest digit 1 in the ones",
+            "ones place",
+            "31",
+            "list all",
+            "all six",
+            "six ways",
+            "compare all",
+            "try all",
+            "every arrangement"
+          ],
+          "hints": [
+            "Where should the other two digits go?",
+            "Which of the two should be in the tens place?"
+          ],
+          "answer": "Put the other two in decreasing order: 31."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "six",
+          "list",
+          "all the ways",
+          "compare"
+        ],
+        "method2": [
+          "rule",
+          "largest digit as",
+          "multiplier",
+          "decreasing"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "37 ×",
+            "largest digit in the tens",
+            "biggest number first",
+            "biggest digit in tens",
+            "biggest digit in the tens",
+            "largest digit in the tens",
+            "biggest in the tens",
+            "largest in the tens"
+          ],
+          "response": "Putting the largest digit in the tens place is not always best. Which digit gets multiplied with both of the others?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the largest product?",
+      "retry_response": "Use that idea and try the plan again: how will you find the largest product?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Which is bigger: 52 × 3 or 53 × 2?",
+          "understanding": "52 × 3 = 156"
+        },
+        {
+          "id": "K2",
+          "question": "Which is bigger: 32 × 5 or 52 × 3?",
+          "understanding": "32 × 5 = 160"
+        },
+        {
+          "id": "K3",
+          "question": "With digits p < q < r, which is largest?",
+          "understanding": "qp × r"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: use the largest digit, 7, as the multiplier, and put the other two digits in decreasing order (31).",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Compare the Arrangements",
+      "description": "List and compare the six products.",
+      "prompt": "Compare the arrangements.",
+      "accept": [
+        "Compare the arrangements."
+      ],
+      "hints": [],
+      "jev_description": "Six products: 31 × 7 = 217; 71 × 3 = 213; 13 × 7 = 91; 73 × 1 = 73; 17 × 3 = 51; 37 × 1 = 37. Largest 31 × 7 = 217."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Work Out Some Products",
+      "description": "31 × 7 = 217; 71 × 3 = 213; 13 × 7 = 91; 73 × 1 = 73; 17 × 3 = 51; 37 × 1 = 37",
+      "prompt": "Work out some of the possible products.",
+      "accept": [
+        "71 × 3 = 213",
+        "13 × 7 = 91",
+        "73 × 1 = 73"
+      ],
+      "hints": [
+        "Try a few arrangements.",
+        "Keep the multiplier the same and swap the other two.",
+        "71 × 3 = 213; 13 × 7 = 91"
+      ],
+      "optional": true,
+      "identity_step": {
+        "contains_any": [
+          "213",
+          "91",
+          "73",
+          "51",
+          "37"
+        ]
+      }
+    },
+    {
+      "id": "method2",
+      "type": "method",
+      "label": "Path B: Use the Rule",
+      "description": "Largest digit 7 multiplies the other two in decreasing order.",
+      "prompt": "Use the rule.",
+      "accept": [
+        "Use the rule."
+      ],
+      "hints": [],
+      "jev_description": "Rule: largest digit 7 is the multiplier; the others in decreasing order: 31 × 7 = 217."
+    },
+    {
+      "id": "p_best",
+      "type": "step",
+      "label": "The Largest Product",
+      "description": "31 × 7 = 217",
+      "prompt": "Which arrangement gives the largest product?",
+      "accept": [
+        "31 × 7 = 217"
+      ],
+      "hints": [
+        "Compare your products.",
+        "Which digit should multiply?",
+        "31 × 7 = 217"
+      ],
+      "identity_step": {
+        "contains": [
+          "217"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "The largest product is 31 × 7 = 217.",
+      "prompt": "So what is the largest product?",
+      "accept": [
+        "the largest product is 31 × 7 = 217",
+        "31 × 7 = 217"
+      ],
+      "hints": [
+        "Use the product you found.",
+        "Write the arrangement too.",
+        "31 × 7 = 217"
+      ],
+      "answer_values": [
+        "217"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Compare the Arrangements"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Work Out Some Products"
+    },
+    {
+      "from": "m1_s1",
+      "to": "p_best",
+      "label": "The Largest Product"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Path B: Use the Rule"
+    },
+    {
+      "from": "method2",
+      "to": "p_best",
+      "label": "The Largest Product"
+    },
+    {
+      "from": "p_best",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

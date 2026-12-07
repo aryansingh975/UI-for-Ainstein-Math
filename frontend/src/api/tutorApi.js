@@ -74,11 +74,30 @@ export const AVAILABLE_CHAPTERS = [
     id: 'algebra-play',
     title: 'Algebra Play',
     grade: 8,
-    description: 'Grade 8 · 4 problems',
+    description: 'Grade 8 · 22 problems',
     problems: [
-      { id: 'g08-hegp206-grid-eq', title: 'Grid Intersection Points', uuid: 'g08-hegp206-grid-eq' },
+      { id: 'g08-hegp206-grid-eq', title: 'Calendar Magic: 2 × 2 Block Adding to 36', uuid: 'g08-hegp206-grid-eq' },
       { id: 'g08-hegp206-age-q7', title: 'Mother and Daughter Age Problem', uuid: 'g08-hegp206-age-q7' },
       { id: 'g08-hegp206-heads-legs', title: 'Horses and Hens Problem', uuid: 'g08-hegp206-heads-legs' },
+      { id: 'g08-hegp206-cyclic-37-q3', title: 'Cycling Digits: Sum Divisible by 37', uuid: 'g08-hegp206-cyclic-37-q3' },
+      { id: 'g08-hegp206-abcabc-q4', title: 'abcabc Divided by 7, 11 and 13', uuid: 'g08-hegp206-abcabc-q4' },
+      { id: 'g08-hegp206-think-number', title: 'Think of a Number: Always 2', uuid: 'g08-hegp206-think-number' },
+      { id: 'g08-hegp206-date-trick', title: 'Date Trick: Find the Dates', uuid: 'g08-hegp206-date-trick' },
+      { id: 'g08-hegp206-pyramid-3row', title: 'Number Pyramid: Top of 3 Rows', uuid: 'g08-hegp206-pyramid-3row' },
+      { id: 'g08-hegp206-pyramid-4row', title: 'Number Pyramid: Top of 4 Rows', uuid: 'g08-hegp206-pyramid-4row' },
+      { id: 'g08-hegp206-largest-137', title: 'Largest Product with 1, 3, 7', uuid: 'g08-hegp206-largest-137' },
+      { id: 'g08-hegp206-largest-359', title: 'Largest Product with 3, 5, 9', uuid: 'g08-hegp206-largest-359' },
+      { id: 'g08-hegp206-largest-proof', title: 'Largest Product: Prove qp × r', uuid: 'g08-hegp206-largest-proof' },
+      { id: 'g08-hegp206-reverse-diff-q1', title: 'Reverse and Subtract: Divide by 9', uuid: 'g08-hegp206-reverse-diff-q1' },
+      { id: 'g08-hegp206-reverse-sum-q2', title: 'Number Plus Its Reverse: Divisible by 11', uuid: 'g08-hegp206-reverse-sum-q2' },
+      { id: 'g08-hegp206-shrines-q5', title: 'Three Shrines and Magical Ponds', uuid: 'g08-hegp206-shrines-q5' },
+      { id: 'g08-hegp206-cows-q8', title: 'Gauri and Naina\'s Cows', uuid: 'g08-hegp206-cows-q8' },
+      { id: 'g08-hegp206-dosa-price-q9', title: 'Dosa Cart (i): Selling Price', uuid: 'g08-hegp206-dosa-price-q9' },
+      { id: 'g08-hegp206-dosa-count-q9', title: 'Dosa Cart (ii): How Many Dosas', uuid: 'g08-hegp206-dosa-count-q9' },
+      { id: 'g08-hegp206-odd-fractions-q10', title: 'Fractions of Odd Numbers: Always 1/3', uuid: 'g08-hegp206-odd-fractions-q10' },
+      { id: 'g08-hegp206-genie-start-q11', title: 'Karim and the Genie (i): Coins at the Start', uuid: 'g08-hegp206-genie-start-q11' },
+      { id: 'g08-hegp206-genie-cost-q11', title: 'Karim and the Genie (ii): A Fair Cost', uuid: 'g08-hegp206-genie-cost-q11' },
+      { id: 'g08-hegp206-genie-all-q11', title: 'Karim and the Genie (iii): Take All the Coins', uuid: 'g08-hegp206-genie-all-q11' },
       { id: 'g08-lin-ex003', title: 'Linear Equation: 3(x − 2) + 5 = 2x + 4', uuid: 'g08-lin-ex003' }
     ]
   },
@@ -134,8 +153,9 @@ export const AVAILABLE_CHAPTERS = [
     id: 'surface-areas-and-volumes',
     title: 'Surface Areas and Volumes',
     grade: 10,
-    description: 'Grade 10 · 1 problem · Jev + SymPy',
+    description: 'Grade 10 · 2 problems · Jev + SymPy',
     problems: [
+      { id: 'g10-jemh112-ex-12-2-q1', title: 'Cone on a Hemisphere: Volume in Terms of π', uuid: 'g10-jemh112-ex-12-2-q1' },
       { id: 'g10-jemh112-ex-12-2-q6', title: 'Iron Pole: Two Cylinders, Find the Mass', uuid: 'g10-jemh112-ex-12-2-q6' }
     ]
   },

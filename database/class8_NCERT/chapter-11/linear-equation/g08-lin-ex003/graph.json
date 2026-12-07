@@ -7,18 +7,21 @@
     "variable": "x",
     "use_jev": true,
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for 3(x − 2) + 5 = 2x + 4 — captures all valid solution methods (transposition, balancing, trial and error). Transposition and balancing share their first two steps (expand, simplify) and differ from step 3. The tutor accepts any path through this graph as a valid solution.",
     "created": "2026-10-15",
     "total_methods": 3,
-    "total_nodes": 16,
-    "total_edges": 18,
+    "total_nodes": 19,
+    "total_edges": 20,
     "problem_context": {
       "chapter": "11",
       "topic": "Linear Equations",
-      "grade": "8"
+      "grade": "8",
+      "source": "Class 8 linear equations practice, practice"
     },
-    "navigation_label": "Linear Equation: 3(x − 2) + 5 = 2x + 4"
+    "navigation_label": "Linear Equation: 3(x − 2) + 5 = 2x + 4",
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -28,12 +31,10 @@
       "type": "start",
       "label": "Problem Statement",
       "description": "Solve 3(x − 2) + 5 = 2x + 4.",
-      "prompt": "Read the problem. Solve 3(x − 2) + 5 = 2x + 4 and find the value of x.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "This is a linear equation in one variable.",
-        "Start by removing the bracket.",
-        "You can use transposition, balancing, or trial and error."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -71,21 +72,126 @@
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "x = 5",
-      "prompt": "State your final answer: what is the value of x?",
-      "accept": [
-        "x = 5",
-        "x=5",
-        "the value of x is 5"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you solve the equation?",
+      "accept": [],
       "hints": [
-        "Check: 3(5 − 2) + 5 = 14 and 2(5) + 4 = 14.",
-        "Both sides are equal.",
-        "x = 5."
-      ]
+        "What do you do with 3(x − 2) first?",
+        "How do you get all the x's together?",
+        "What is x, and how can you check it?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "opening the bracket",
+          "keywords": [
+            "expand",
+            "open the bracket",
+            "3x - 6",
+            "distribute",
+            "multiply out",
+            "bracket"
+          ],
+          "hints": [
+            "What do you do with 3(x − 2) first?",
+            "Multiply 3 into the bracket."
+          ],
+          "answer": "3x − 6 + 5 = 2x + 4."
+        },
+        {
+          "id": "C2",
+          "idea": "collecting x on one side and numbers on the other",
+          "keywords": [
+            "collect",
+            "transpose",
+            "move",
+            "both sides",
+            "subtract 2x",
+            "balance",
+            "same side"
+          ],
+          "hints": [
+            "How do you get all the x's together?",
+            "Do the same to both sides (or transpose)."
+          ],
+          "answer": "3x − 2x = 4 + 1."
+        },
+        {
+          "id": "C3",
+          "idea": "solving for x (and checking)",
+          "keywords": [
+            "solve",
+            "x =",
+            "check",
+            "substitute",
+            "find x",
+            "trial"
+          ],
+          "hints": [
+            "What is x, and how can you check it?",
+            "Put it back into the equation."
+          ],
+          "answer": "x = 5; 3(3) + 5 = 14 = 2(5) + 4."
+        }
+      ],
+      "path_signals": {
+        "m1_transpose": [
+          "transpose",
+          "move"
+        ],
+        "m2_balance": [
+          "balance",
+          "both sides",
+          "subtract 2x"
+        ],
+        "m3_trial": [
+          "trial",
+          "try",
+          "substitute",
+          "guess"
+        ]
+      },
+      "default_path": "m1_transpose",
+      "misconceptions": [
+        {
+          "signal": "C1",
+          "keywords": [
+            "3x - 2",
+            "3x − 2 + 5",
+            "forgot the 3"
+          ],
+          "response": "When you open 3(x − 2), the 3 multiplies both x and 2. What do you get?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you solve the equation?",
+      "retry_response": "Use that idea and try the plan again: how will you solve the equation?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Expand 2(x + 3).",
+          "understanding": "2x + 6"
+        },
+        {
+          "id": "K2",
+          "question": "Solve x + 3 = 5.",
+          "understanding": "x = 2"
+        },
+        {
+          "id": "K3",
+          "question": "Solve 3x − 1 = 2x + 4.",
+          "understanding": "x = 5"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: open the bracket, collect the x terms on one side and the numbers on the other, and solve for x.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_transpose",
@@ -297,7 +403,7 @@
       "type": "step",
       "label": "Try x = 3",
       "description": "LHS = 3(3 − 2) + 5 = 8, RHS = 2(3) + 4 = 10. 8 ≠ 10, so x = 3 is not the answer.",
-      "prompt": "Substitute x = 3. Are both sides equal?",
+      "prompt": "Try a value of x, for example 3. Are both sides equal?",
       "accept": [
         "3(3 - 2) + 5 = 8",
         "2(3) + 4 = 10",
@@ -316,7 +422,7 @@
       "type": "step",
       "label": "Try x = 4",
       "description": "LHS = 3(4 − 2) + 5 = 11, RHS = 2(4) + 4 = 12. 11 ≠ 12, so x = 4 is not the answer.",
-      "prompt": "Substitute x = 4. Are both sides equal?",
+      "prompt": "Try another value. Are both sides equal now?",
       "accept": [
         "3(4 - 2) + 5 = 11",
         "2(4) + 4 = 12",
@@ -335,7 +441,7 @@
       "type": "step",
       "label": "Try x = 5",
       "description": "LHS = 3(5 − 2) + 5 = 14, RHS = 2(5) + 4 = 14. Both sides are equal, so x = 5.",
-      "prompt": "Substitute x = 5. Are both sides equal?",
+      "prompt": "Try again. Which value makes both sides equal?",
       "accept": [
         "3(5 - 2) + 5 = 14",
         "2(5) + 4 = 14",
@@ -348,71 +454,103 @@
         "RHS = 10 + 4 = 14",
         "14 = 14, so x = 5."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "x = 5",
+      "prompt": "State your final answer: what is the value of x?",
+      "accept": [
+        "x = 5",
+        "x=5",
+        "the value of x is 5"
+      ],
+      "hints": [
+        "Check: 3(5 − 2) + 5 = 14 and 2(5) + 4 = 14.",
+        "Both sides are equal.",
+        "x = 5."
+      ]
     }
   ],
   "edges": [
     {
       "from": "start",
+      "to": "given_extraction",
+      "label": "Identify the Equation"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_transpose",
       "label": "Method 1: Transposition"
     },
     {
       "from": "m1_transpose",
       "to": "m1_s1",
-      "label": "Expand"
+      "label": "Expand the bracket"
     },
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Simplify"
+      "label": "Simplify the left side"
     },
     {
       "from": "m1_s2",
       "to": "m1_s3",
-      "label": "Transpose"
+      "label": "Transpose terms"
     },
     {
       "from": "m1_s3",
       "to": "m1_s4",
-      "label": "Simplify"
+      "label": "Simplify to find x"
     },
     {
       "from": "m1_s4",
       "to": "conclusion",
-      "label": "x = 5"
+      "label": "Final Conclusion"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m2_balance",
       "label": "Method 2: Balancing"
     },
     {
       "from": "m2_balance",
       "to": "m2_s1",
-      "label": "Expand"
+      "label": "Expand the bracket"
     },
     {
       "from": "m2_s1",
       "to": "m2_s2",
-      "label": "Simplify"
+      "label": "Simplify the left side"
     },
     {
       "from": "m2_s2",
       "to": "m2_s3",
-      "label": "Subtract 2x"
+      "label": "Subtract 2x from both sides"
     },
     {
       "from": "m2_s3",
       "to": "m2_s4",
-      "label": "Add 1"
+      "label": "Add 1 to both sides"
     },
     {
       "from": "m2_s4",
       "to": "conclusion",
-      "label": "x = 5"
+      "label": "Final Conclusion"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m3_trial",
       "label": "Method 3: Trial and Error"
     },
@@ -432,39 +570,9 @@
       "label": "Try x = 5"
     },
     {
-      "from": "m3_trial",
-      "to": "m3_s3",
-      "label": "Try x = 5 directly"
-    },
-    {
       "from": "m3_s3",
       "to": "conclusion",
-      "label": "x = 5"
-    },
-    {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given equation"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_transpose",
-      "label": "Method 1: Transposition"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_balance",
-      "label": "Method 2: Balancing"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m3_trial",
-      "label": "Method 3: Trial and Error"
+      "label": "Final Conclusion"
     }
   ]
 }

@@ -1,0 +1,364 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-pyramid-4row",
+    "problem_uuid": "g08-hegp206-pyramid-4row",
+    "problem_text": "In a number pyramid, each number is the sum of the two numbers directly below it. Without building the entire pyramid, find the number in the topmost row of a pyramid with 4 rows, given the bottom row in each of these cases: (i) 8, 19, 21, 13 (ii) 7, 18, 19, 6 (iii) 9, 7, 5, 11.",
+    "solver_key": "P2 6.3-8",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "For bottom row a, b, c, d the top is a + 3b + 3c + d: (i) 141 (ii) 124 (iii) 56.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.3 Number Pyramids, Figure it Out Q3 (p. 140)"
+    },
+    "navigation_label": "Number Pyramid: Top of 4 Rows",
+    "total_methods": 1,
+    "identity_vars": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "total_nodes": 10,
+    "total_edges": 9
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "In a number pyramid, each number is the sum of the two numbers directly below it. Without building the entire pyramid, find the number in the topmost row of a pyramid with 4 rows, given the bottom row in each of these cases: (i) 8, 19, 21, 13 (ii) 7, 18, 19, 6 (iii) 9, 7, 5, 11.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Three bottom rows of 4-row pyramids: 8, 19, 21, 13; 7, 18, 19, 6; 9, 7, 5, 11.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "the bottom rows 8 19 21 13, 7 18 19 6 and 9 7 5 11",
+        "three bottom rows of 4"
+      ],
+      "hints": [
+        "What is given for each pyramid?",
+        "How many numbers are in each bottom row?",
+        "8, 19, 21, 13; 7, 18, 19, 6; 9, 7, 5, 11"
+      ],
+      "optional": false,
+      "keywords": [
+        "19|21|18"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The top number of each pyramid.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the top number of each pyramid",
+        "the number at the top"
+      ],
+      "hints": [
+        "Read the question.",
+        "Which row do we need?",
+        "The top number of each pyramid"
+      ],
+      "optional": false,
+      "keywords": [
+        "top"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the top numbers without building the pyramids?",
+      "accept": [],
+      "hints": [
+        "Can you find a rule for the top of a 4-row pyramid?",
+        "How do you use the rule for one pyramid?",
+        "Then what do you do?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding the rule for 4 rows",
+          "keywords": [
+            "a + 3b + 3c + d",
+            "3b",
+            "rule",
+            "formula",
+            "expression",
+            "letters"
+          ],
+          "hints": [
+            "Can you find a rule for the top of a 4-row pyramid?",
+            "Start with bottom a, b, c, d and build up with letters."
+          ],
+          "answer": "Top = a + 3b + 3c + d."
+        },
+        {
+          "id": "C2",
+          "idea": "putting in the bottom numbers",
+          "keywords": [
+            "put",
+            "substitute",
+            "plug",
+            "replace",
+            "use the numbers",
+            "values"
+          ],
+          "hints": [
+            "How do you use the rule for one pyramid?",
+            "Which number is a, b, c and d?"
+          ],
+          "answer": "Put each bottom row into the rule."
+        },
+        {
+          "id": "C3",
+          "idea": "working out each one",
+          "keywords": [
+            "calculate",
+            "add",
+            "work out",
+            "each",
+            "find"
+          ],
+          "hints": [
+            "Then what do you do?",
+            "Work out the value for each pyramid."
+          ],
+          "answer": "Work out each top number."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "a + 3b + 3c + d",
+          "rule",
+          "formula",
+          "letters"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "add all four",
+            "sum of the bottom",
+            "add the bottom row",
+            "a + 2b + 2c + d"
+          ],
+          "response": "Build the rule step by step: how many times is each bottom number used on the way to the top?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the top numbers without building the pyramids?",
+      "retry_response": "Use that idea and try the plan again: how will you find the top numbers without building the pyramids?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "For a 3-row pyramid with bottom a, b, c, what is the top?",
+          "understanding": "a + 2b + c"
+        },
+        {
+          "id": "K2",
+          "question": "For bottom a, b, c, d, what is the row above?",
+          "understanding": "a + b, b + c, c + d"
+        },
+        {
+          "id": "K3",
+          "question": "What is (a + 2b + c) + (b + 2c + d)?",
+          "understanding": "a + 3b + 3c + d"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: find the rule top = a + 3b + 3c + d, then put in each bottom row.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Find and Use the Rule",
+      "description": "Top = a + 3b + 3c + d.",
+      "prompt": "Find the rule for 4 rows.",
+      "accept": [
+        "Find the rule for 4 rows."
+      ],
+      "hints": [],
+      "jev_description": "Rule a + 3b + 3c + d: (i) 8 + 57 + 63 + 13 = 141 (ii) 7 + 54 + 57 + 6 = 124 (iii) 9 + 21 + 15 + 11 = 56."
+    },
+    {
+      "id": "m1_s0",
+      "type": "step",
+      "label": "The Rule for 4 Rows",
+      "description": "a + 3b + 3c + d",
+      "prompt": "For bottom row a, b, c, d, what is the top number?",
+      "accept": [
+        "a + 3b + 3c + d"
+      ],
+      "hints": [
+        "Build the next row up with letters.",
+        "Then the row above that.",
+        "a + 3b + 3c + d"
+      ],
+      "optional": true,
+      "identity_step": {
+        "value": "a + 3*b + 3*c + d"
+      }
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Pyramid (i): 8, 19, 21, 13",
+      "description": "8 + 3 × 19 + 3 × 21 + 13 = 141",
+      "prompt": "What is the top number for 8, 19, 21, 13?",
+      "accept": [
+        "8 + 3 × 19 + 3 × 21 + 13 = 141"
+      ],
+      "hints": [
+        "Which numbers are used 3 times?",
+        "The two middle ones.",
+        "8 + 3 × 19 + 3 × 21 + 13 = 141"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains": [
+          "141"
+        ]
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Pyramid (ii): 7, 18, 19, 6",
+      "description": "7 + 3 × 18 + 3 × 19 + 6 = 124",
+      "prompt": "What is the top number for 7, 18, 19, 6?",
+      "accept": [
+        "7 + 3 × 18 + 3 × 19 + 6 = 124"
+      ],
+      "hints": [
+        "Use the same rule.",
+        "Triple the two middle numbers.",
+        "7 + 3 × 18 + 3 × 19 + 6 = 124"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains": [
+          "124"
+        ]
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Pyramid (iii): 9, 7, 5, 11",
+      "description": "9 + 3 × 7 + 3 × 5 + 11 = 56",
+      "prompt": "What is the top number for 9, 7, 5, 11?",
+      "accept": [
+        "9 + 3 × 7 + 3 × 5 + 11 = 56"
+      ],
+      "hints": [
+        "Use the same rule.",
+        "Triple the two middle numbers.",
+        "9 + 3 × 7 + 3 × 5 + 11 = 56"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains": [
+          "56"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "(i) 141 (ii) 124 (iii) 56.",
+      "prompt": "So what are the three top numbers?",
+      "accept": [
+        "(i) 141 (ii) 124 (iii) 56",
+        "141, 124 and 56"
+      ],
+      "hints": [
+        "Use the numbers you found.",
+        "Write them in order.",
+        "(i) 141 (ii) 124 (iii) 56"
+      ],
+      "answer_values": [
+        "141",
+        "124",
+        "56"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Find and Use the Rule"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s0",
+      "label": "The Rule for 4 Rows"
+    },
+    {
+      "from": "m1_s0",
+      "to": "m1_s1",
+      "label": "Pyramid (i): 8, 19, 21, 13"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Pyramid (ii): 7, 18, 19, 6"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Pyramid (iii): 9, 7, 5, 11"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

@@ -1,286 +1,441 @@
 {
   "graph_meta": {
-    "graph_id": "sg-3f8a1c2d-4b5e-6f7a-8c9d-0e1f2a3b4c5d",
+    "graph_id": "sg-g08-hegp206-grid-eq",
     "problem_uuid": "g08-hegp206-grid-eq",
-    "problem_text": "4a + 16 = 36. Solve for a and find the four consecutive numbers starting at a.",
-    "navigation_label": "4a+16=36 Grid Problem",
-    "problem_context": {
-      "topic": "Linear Equations",
-      "chapter": "Chapter 11 – Algebra Play",
-      "difficulty": "Easy",
-      "grade": 8
-    },
+    "problem_text": "A page from the August 2025 calendar is given (each row of the calendar is one week). Your friend picks a 2 × 2 grid from this calendar, adds the 4 numbers in this grid and tells you the sum is 36. Can you find the 4 numbers in the grid?",
+    "solver_key": "P2 6.4-1",
+    "equation": "4*a + 16 = 36",
+    "variable": "a",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "sympy_note": "One unknown a (the top-left number): any equation equivalent to 4a + 16 = 36 is accepted; the final numbers are checked by value.",
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional), then the student solves alone.",
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
-    "description": "Solve the linear equation 4a + 16 = 36 for a, then list the four consecutive integers starting at a. Two solution paths: algebraic method and trial/guess-and-check.",
-    "created": "2026-10-12",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Calendar Magic: a 2 × 2 block a, a + 1, a + 7, a + 8 adds to 4a + 16 = 36, so a = 5 and the numbers are 5, 6, 12, 13. Path A forms and solves the equation; Path B uses the average 36 ÷ 4 = 9 = a + 4.",
+    "problem_context": {
+      "topic": "Algebra Play – Fun with Grids (Calendar Magic)",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.4 Fun with Grids, Calendar Magic (p. 141)"
+    },
+    "navigation_label": "Calendar Magic: 2 × 2 Block Adding to 36",
     "total_methods": 2,
-    "total_nodes": 11,
+    "total_nodes": 13,
     "total_edges": 13
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "A page from the August 2025 calendar is given (each row of the calendar is one week). Your friend picks a 2 × 2 grid from this calendar, adds the 4 numbers in this grid and tells you the sum is 36. Can you find the 4 numbers in the grid?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
       "id": "given_extraction",
       "type": "extraction",
-      "optional": true,
-      "label": "Identify the Equation",
-      "description": "Identify the equation and the starting value relationship.",
-      "prompt": "What equation is given?",
+      "label": "What Is Given",
+      "description": "A 2 × 2 block from the August 2025 calendar; its 4 numbers add up to 36.",
+      "prompt": "What is given in the question?",
       "accept": [
-        "4a + 16 = 36",
-        "4a+16=36",
-        "the equation is 4a + 16 = 36"
+        "a 2 × 2 block of the calendar with sum 36",
+        "the 4 numbers add up to 36",
+        "sum is 36"
       ],
       "hints": [
-        "The problem gives one equation containing a."
+        "What did your friend pick from the calendar?",
+        "What did your friend tell you about it?",
+        "A 2 × 2 block whose 4 numbers add up to 36"
+      ],
+      "optional": false,
+      "keywords": [
+        "36"
       ]
     },
     {
       "id": "goal_extraction",
       "type": "extraction",
-      "optional": true,
-      "label": "Identify the Goal",
-      "description": "Identify both quantities to find.",
+      "label": "What We Need to Find",
+      "description": "The 4 numbers in the block.",
       "prompt": "What do we need to find?",
       "accept": [
-        "a and four consecutive numbers",
-        "solve for a and find four consecutive numbers",
-        "the value of a"
+        "the 4 numbers in the grid",
+        "the four numbers",
+        "find the 4 numbers"
       ],
       "hints": [
-        "First solve for a, then list the four consecutive numbers beginning with it."
+        "Read the last question.",
+        "How many numbers are in the block?",
+        "The 4 numbers in the grid"
+      ],
+      "optional": false,
+      "keywords": [
+        "number"
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "4a + 16 = 36. Solve for a and find the four consecutive numbers starting at a.",
-      "prompt": "We have the equation 4a + 16 = 36. How would you like to solve it?",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the 4 numbers?",
       "accept": [],
       "hints": [
-        "We need to find the value of 'a' that makes the equation true.",
-        "You can isolate 'a' by moving numbers to one side, or try guessing a value.",
-        "Start by choosing a method: solve it algebraically or guess-and-check."
-      ]
+        "What one number would you name with a letter?",
+        "How are the other numbers in the block related to it?",
+        "How can the sum 36 help?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "naming the top-left number",
+          "keywords": [
+            "let",
+            "suppose",
+            "a",
+            "x",
+            "top left",
+            "first number",
+            "unknown",
+            "variable",
+            "average",
+            "middle"
+          ],
+          "hints": [
+            "Which number in the block would you call a?",
+            "Example: let the top-left number be a."
+          ],
+          "answer": "Let the top-left number be a."
+        },
+        {
+          "id": "C2",
+          "idea": "writing the other numbers using a",
+          "keywords": [
+            "+ 1",
+            "+1",
+            "+ 7",
+            "+7",
+            "+ 8",
+            "+8",
+            "next week",
+            "below",
+            "7 more",
+            "week",
+            "row",
+            "average",
+            "middle",
+            "mean"
+          ],
+          "hints": [
+            "The number to the right of a is the next day. What about the number below a?",
+            "In a calendar, how much bigger is the date just below?"
+          ],
+          "answer": "The others are a + 1, a + 7 and a + 8."
+        },
+        {
+          "id": "C3",
+          "idea": "adding them and solving",
+          "keywords": [
+            "add",
+            "sum",
+            "equation",
+            "solve",
+            "36",
+            "divide",
+            "total"
+          ],
+          "hints": [
+            "You know the four numbers add up to 36. How can you use that?",
+            "Add the four expressions and set the sum equal to 36."
+          ],
+          "answer": "Add them: 4a + 16 = 36, and solve for a."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "equation",
+          "a + 1",
+          "4a",
+          "+ 7"
+        ],
+        "method2": [
+          "average",
+          "divide by 4",
+          "36 ÷ 4",
+          "36/4",
+          "middle",
+          "mean"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "consecutive",
+            "a + 2",
+            "a + 3",
+            "next four",
+            "four numbers in a row",
+            "5, 6, 7, 8"
+          ],
+          "response": "In a 2 × 2 block, the number below a is a week later. Is it really the next number?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with the calendar block. How will you find the 4 numbers?",
+      "retry_response": "Use that idea and try the plan again: how will you find the 4 numbers?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If today's date is a, what is tomorrow's date?",
+          "understanding": "a + 1"
+        },
+        {
+          "id": "K2",
+          "question": "If today's date is a, what is the date one week later?",
+          "understanding": "a + 7"
+        },
+        {
+          "id": "K3",
+          "question": "Solve 4a + 8 = 20.",
+          "understanding": "a = 3"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let the top-left number be a, so the block is a, a + 1, a + 7, a + 8; add them to get 4a + 16 = 36 and solve for a.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "method1",
       "type": "method",
-      "label": "Method 1: Solve the Equation Algebraically",
-      "description": "Isolate the variable a step-by-step using inverse operations.",
-      "prompt": "We'll solve 4a + 16 = 36 by isolating a. What is the first step?",
+      "label": "Path A: Name the Top-Left Number",
+      "description": "a, a + 1, a + 7, a + 8; 4a + 16 = 36; a = 5.",
+      "prompt": "Let the top-left number be a.",
       "accept": [
-        "subtract 16 from both sides",
-        "move 16 to the other side",
-        "subtract 16",
-        "4a = 36 - 16",
-        "4a = 20",
-        "isolate 4a"
+        "let the top-left number be a"
+      ],
+      "hints": [],
+      "jev_description": "Algebra: top-left a, then a + 1, a + 7, a + 8; sum 4a + 16 = 36; 4a = 20; a = 5; numbers 5, 6, 12, 13."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "The Other Numbers",
+      "description": "a + 1, a + 7 and a + 8.",
+      "prompt": "Let the top-left number be a. What are the other three numbers?",
+      "accept": [
+        "a + 1, a + 7 and a + 8",
+        "a + 1, a + 7, a + 8"
       ],
       "hints": [
-        "To isolate the term with 'a', we need to remove the constant from the left side.",
-        "Subtract 16 from both sides of the equation.",
-        "4a + 16 − 16 = 36 − 16, which gives 4a = 20."
+        "The number to the right is the next day.",
+        "The number below is one week later.",
+        "a + 1, a + 7 and a + 8"
+      ],
+      "optional": true
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Form the Equation",
+      "description": "a + (a + 1) + (a + 7) + (a + 8) = 36, i.e. 4a + 16 = 36.",
+      "prompt": "The four numbers add up to 36. Write this as an equation.",
+      "accept": [
+        "a + (a + 1) + (a + 7) + (a + 8) = 36",
+        "4a + 16 = 36"
+      ],
+      "hints": [
+        "Add the four expressions.",
+        "How many a's are there, and what do the numbers add up to?",
+        "4a + 16 = 36"
       ]
     },
     {
-      "id": "m1_step1",
+      "id": "m1_s3",
       "type": "step",
-      "label": "Subtract 16 from Both Sides",
-      "description": "4a + 16 − 16 = 36 − 16 → 4a = 20",
-      "prompt": "After subtracting 16 from both sides we get 4a = 20. What is the next step to find a?",
+      "label": "Solve for a",
+      "description": "4a = 20, a = 5.",
+      "prompt": "Solve the equation. What is a?",
       "accept": [
-        "divide both sides by 4",
-        "divide by 4",
-        "4a ÷ 4 = 20 ÷ 4",
-        "a = 20 ÷ 4",
-        "a = 5",
-        "divide 20 by 4"
+        "4a = 20, a = 5",
+        "a = 5"
       ],
       "hints": [
-        "We now have 4a = 20. We need to get 'a' alone.",
-        "Divide both sides by the coefficient of a, which is 4.",
-        "4a ÷ 4 = 20 ÷ 4, so a = 5."
-      ]
-    },
-    {
-      "id": "m1_step2",
-      "type": "step",
-      "label": "Divide Both Sides by 4",
-      "description": "4a ÷ 4 = 20 ÷ 4 → a = 5",
-      "prompt": "We found a = 5. Now list the four consecutive numbers starting at a = 5.",
-      "accept": [
-        "5, 6, 7, 8",
-        "5 6 7 8",
-        "a=5, a+1=6, a+2=7, a+3=8",
-        "five, six, seven, eight",
-        "5 and 6 and 7 and 8"
-      ],
-      "hints": [
-        "Consecutive numbers follow one after another without gaps.",
-        "If the first number is 5, the next three are 5+1, 5+2, 5+3.",
-        "The four consecutive numbers are 5, 6, 7, 8."
-      ]
-    },
-    {
-      "id": "m1_step3",
-      "type": "step",
-      "label": "List Four Consecutive Numbers",
-      "description": "Starting at a = 5: the four consecutive numbers are 5, 6, 7, 8.",
-      "prompt": "Great! The four consecutive numbers are 5, 6, 7, 8. Can you verify that a = 5 satisfies the original equation 4a + 16 = 36?",
-      "accept": [
-        "4(5) + 16 = 36",
-        "20 + 16 = 36",
-        "36 = 36",
-        "yes it checks out",
-        "verified",
-        "yes",
-        "correct"
-      ],
-      "hints": [
-        "Substitute a = 5 back into 4a + 16 = 36.",
-        "Calculate 4 × 5 + 16 = 20 + 16.",
-        "20 + 16 = 36 ✓. The solution is verified."
+        "Take 16 away from both sides first.",
+        "Then divide both sides by the number in front of a.",
+        "4a = 20, so a = 5"
       ]
     },
     {
       "id": "method2",
       "type": "method",
-      "label": "Method 2: Trial / Guess and Check",
-      "description": "Guess a value for a, substitute into the equation, and check if both sides balance.",
-      "prompt": "We'll guess a value for a and test it in 4a + 16 = 36. What value would you try first?",
+      "label": "Path B: Use the Average",
+      "description": "36 ÷ 4 = 9; the average of the block is a + 4; a + 4 = 9, a = 5.",
+      "prompt": "Find the average of the four numbers.",
       "accept": [
-        "try a = 5",
-        "a = 5",
-        "guess 5",
+        "use the average"
+      ],
+      "hints": [],
+      "jev_description": "Average: 36 ÷ 4 = 9; the average of a, a + 1, a + 7, a + 8 is a + 4; a + 4 = 9 so a = 5; numbers 5, 6, 12, 13."
+    },
+    {
+      "id": "m2_s1",
+      "type": "step",
+      "label": "The Average",
+      "description": "36 ÷ 4 = 9.",
+      "prompt": "What is the average of the four numbers?",
+      "accept": [
+        "36 ÷ 4 = 9",
+        "36 / 4 = 9"
+      ],
+      "hints": [
+        "The average is the total divided by how many numbers.",
+        "Divide 36 by 4.",
+        "36 ÷ 4 = 9"
+      ]
+    },
+    {
+      "id": "m2_s2",
+      "type": "step",
+      "label": "Average Equals a + 4",
+      "description": "The average of a, a + 1, a + 7, a + 8 is a + 4, so a + 4 = 9 and a = 5.",
+      "prompt": "The block is a, a + 1, a + 7, a + 8. What is their average in terms of a? Use it to find a.",
+      "accept": [
+        "a + 4 = 9, so a = 5",
+        "a + 4 = 9"
+      ],
+      "hints": [
+        "Add the four expressions and divide by 4.",
+        "(4a + 16) ÷ 4 = ?",
+        "a + 4 = 9, so a = 5"
+      ]
+    },
+    {
+      "id": "p_numbers",
+      "type": "step",
+      "label": "The Four Numbers",
+      "description": "a = 5, so the numbers are 5, 6, 12 and 13.",
+      "prompt": "Now write the four numbers in the block.",
+      "accept": [
+        "5, 6, 12, 13",
+        "the numbers are 5, 6, 12 and 13"
+      ],
+      "hints": [
+        "Use a = 5 in a + 1, a + 7 and a + 8.",
+        "5 + 1, 5 + 7, 5 + 8.",
+        "5, 6, 12, 13"
+      ],
+      "keywords": [
         "5",
-        "try 5"
-      ],
-      "hints": [
-        "Pick a value you think might work. Think: 4 times what, plus 16, equals 36?",
-        "The right side minus 16 is 20. What divided by 4 gives 20? That's your guess.",
-        "Try a = 5: 4(5) + 16 = 20 + 16 = 36. ✓"
-      ]
-    },
-    {
-      "id": "m2_step1",
-      "type": "step",
-      "label": "Test a = 5 in the Equation",
-      "description": "Substitute a = 5: 4(5) + 16 = 20 + 16 = 36 ✓",
-      "prompt": "a = 5 works! 4(5) + 16 = 36 ✓. Now list the four consecutive numbers starting at 5.",
-      "accept": [
-        "5, 6, 7, 8",
-        "5 6 7 8",
-        "five six seven eight",
-        "5 and then 6 7 8",
-        "a=5, a+1=6, a+2=7, a+3=8"
-      ],
-      "hints": [
-        "We confirmed a = 5. Now we need four numbers in a row starting at 5.",
-        "Add 0, 1, 2, 3 to the starting number to get consecutive integers.",
-        "The four consecutive numbers are 5, 6, 7, 8."
-      ]
-    },
-    {
-      "id": "m2_step2",
-      "type": "step",
-      "label": "List Four Consecutive Numbers (Method 2)",
-      "description": "Starting at a = 5: consecutive numbers are 5, 6, 7, 8.",
-      "prompt": "The four consecutive numbers are 5, 6, 7, 8. What is the final answer?",
-      "accept": [
-        "a = 5, numbers are 5 6 7 8",
-        "a equals 5 and numbers are 5, 6, 7, 8",
-        "5, 6, 7, 8",
-        "a=5",
-        "five six seven eight"
-      ],
-      "hints": [
-        "State the value of a and the four consecutive numbers.",
-        "a = 5 satisfies the equation, and the numbers start at 5.",
-        "a = 5; the four consecutive numbers are 5, 6, 7, 8."
+        "6",
+        "12",
+        "13"
       ]
     },
     {
       "id": "conclusion",
       "type": "conclusion",
       "label": "Final Answer",
-      "description": "a = 5; the four consecutive numbers starting at a are 5, 6, 7, 8.",
-      "prompt": "What is the final answer?",
+      "description": "The 4 numbers are 5, 6, 12 and 13 (5 + 6 + 12 + 13 = 36).",
+      "prompt": "So which 4 numbers are in the grid?",
       "accept": [
-        "a = 5",
-        "a equals 5",
-        "5, 6, 7, 8",
-        "a = 5 and the numbers are 5, 6, 7, 8",
-        "five six seven eight",
-        "a=5; 5,6,7,8",
-        "the four consecutive numbers are 5 6 7 8"
+        "the 4 numbers are 5, 6, 12 and 13",
+        "5, 6, 12 and 13",
+        "the grid is 5, 6 / 12, 13"
       ],
       "hints": [
-        "We solved 4a + 16 = 36 to find a.",
-        "a = 5, and consecutive numbers starting at 5 are found by adding 0, 1, 2, 3.",
-        "a = 5; the four consecutive numbers are 5, 6, 7, 8."
+        "Use the numbers you found.",
+        "Check that they add up to 36.",
+        "The 4 numbers are 5, 6, 12 and 13"
+      ],
+      "answer_values": [
+        "5",
+        "6",
+        "12",
+        "13"
       ]
     }
   ],
   "edges": [
     {
       "from": "start",
-      "to": "method1"
-    },
-    {
-      "from": "start",
-      "to": "method2"
-    },
-    {
-      "from": "method1",
-      "to": "m1_step1"
-    },
-    {
-      "from": "m1_step1",
-      "to": "m1_step2"
-    },
-    {
-      "from": "m1_step2",
-      "to": "m1_step3"
-    },
-    {
-      "from": "m1_step3",
-      "to": "conclusion"
-    },
-    {
-      "from": "method2",
-      "to": "m2_step1"
-    },
-    {
-      "from": "m2_step1",
-      "to": "m2_step2"
-    },
-    {
-      "from": "m2_step2",
-      "to": "conclusion"
-    },
-    {
-      "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "What Is Given"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "What We Need to Find"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "method1",
-      "label": "Choose a solution method"
+      "label": "Path A: Name the Top-Left Number"
     },
     {
-      "from": "goal_extraction",
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "The Other Numbers"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Form the Equation"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Solve for a"
+    },
+    {
+      "from": "m1_s3",
+      "to": "p_numbers",
+      "label": "The Four Numbers"
+    },
+    {
+      "from": "method_choice",
       "to": "method2",
-      "label": "Choose a solution method"
+      "label": "Path B: Use the Average"
+    },
+    {
+      "from": "method2",
+      "to": "m2_s1",
+      "label": "The Average"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Average Equals a + 4"
+    },
+    {
+      "from": "m2_s2",
+      "to": "p_numbers",
+      "label": "The Four Numbers"
+    },
+    {
+      "from": "p_numbers",
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

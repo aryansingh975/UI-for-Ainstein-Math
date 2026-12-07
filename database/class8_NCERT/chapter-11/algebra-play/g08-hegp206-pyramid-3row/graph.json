@@ -1,0 +1,338 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-pyramid-3row",
+    "problem_uuid": "g08-hegp206-pyramid-3row",
+    "problem_text": "In a number pyramid, each number is the sum of the two numbers directly below it. For a pyramid with three rows and bottom row a, b, c, the top number is a + 2b + c. Without building the entire pyramid, find the number in the topmost row given the bottom row in each of these cases: (i) 4, 13, 8 (ii) 7, 11, 3 (iii) 10, 14, 25.",
+    "solver_key": "P2 6.3-6",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Top = a + 2b + c: (i) 38 (ii) 32 (iii) 63.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.3 Number Pyramids, Figure it Out Q1 (p. 140)"
+    },
+    "navigation_label": "Number Pyramid: Top of 3 Rows",
+    "total_methods": 1,
+    "identity_vars": [
+      "a",
+      "b",
+      "c"
+    ],
+    "total_nodes": 9,
+    "total_edges": 8
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "In a number pyramid, each number is the sum of the two numbers directly below it. For a pyramid with three rows and bottom row a, b, c, the top number is a + 2b + c. Without building the entire pyramid, find the number in the topmost row given the bottom row in each of these cases: (i) 4, 13, 8 (ii) 7, 11, 3 (iii) 10, 14, 25.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Three bottom rows of 3-row pyramids: 4, 13, 8; 7, 11, 3; 10, 14, 25.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "the bottom rows 4 13 8, 7 11 3 and 10 14 25",
+        "three bottom rows"
+      ],
+      "hints": [
+        "What is given for each pyramid?",
+        "Which row is given?",
+        "The bottom rows 4, 13, 8; 7, 11, 3; 10, 14, 25"
+      ],
+      "optional": false,
+      "keywords": [
+        "13|11|14"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The top number of each pyramid.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the top number of each pyramid",
+        "the number at the top"
+      ],
+      "hints": [
+        "Read the question.",
+        "Which row do we need?",
+        "The top number of each pyramid"
+      ],
+      "optional": false,
+      "keywords": [
+        "top"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the top numbers without building the pyramids?",
+      "accept": [],
+      "hints": [
+        "Is there a rule that gives the top from the bottom row?",
+        "How do you use the rule for one pyramid?",
+        "Then what do you do?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using the rule a + 2b + c",
+          "keywords": [
+            "a + 2b + c",
+            "2b",
+            "twice the middle",
+            "double the middle",
+            "formula",
+            "rule"
+          ],
+          "hints": [
+            "Is there a rule that gives the top from the bottom row?",
+            "For a 3-row pyramid the top is a + 2b + c."
+          ],
+          "answer": "Top = a + 2b + c."
+        },
+        {
+          "id": "C2",
+          "idea": "putting in the bottom numbers",
+          "keywords": [
+            "put",
+            "substitute",
+            "plug",
+            "replace",
+            "use the numbers",
+            "values"
+          ],
+          "hints": [
+            "How do you use the rule for one pyramid?",
+            "Which number is a, b and c?"
+          ],
+          "answer": "Put the bottom numbers into a + 2b + c."
+        },
+        {
+          "id": "C3",
+          "idea": "working out each one",
+          "keywords": [
+            "calculate",
+            "add",
+            "work out",
+            "each",
+            "find"
+          ],
+          "hints": [
+            "Then what do you do?",
+            "Work out the value for each pyramid."
+          ],
+          "answer": "Work out each top number."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "a + 2b + c",
+          "rule",
+          "formula"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "add all three",
+            "4 + 13 + 8",
+            "sum of the bottom",
+            "add the bottom row"
+          ],
+          "response": "The middle number is used twice on the way up. Does every bottom number count the same?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the top numbers without building the pyramids?",
+      "retry_response": "Use that idea and try the plan again: how will you find the top numbers without building the pyramids?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "In a 2-row pyramid with bottom a, b, what is the top?",
+          "understanding": "a + b"
+        },
+        {
+          "id": "K2",
+          "question": "In a 3-row pyramid with bottom a, b, c, what is the middle row?",
+          "understanding": "a + b and b + c"
+        },
+        {
+          "id": "K3",
+          "question": "What is (a + b) + (b + c)?",
+          "understanding": "a + 2b + c"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: use top = a + 2b + c and put in each bottom row.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Use the Rule a + 2b + c",
+      "description": "Top = a + 2b + c for each bottom row.",
+      "prompt": "Use top = a + 2b + c.",
+      "accept": [
+        "Use top = a + 2b + c."
+      ],
+      "hints": [],
+      "jev_description": "Rule a + 2b + c: (i) 4 + 26 + 8 = 38 (ii) 7 + 22 + 3 = 32 (iii) 10 + 28 + 25 = 63."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Pyramid (i): 4, 13, 8",
+      "description": "4 + 2 × 13 + 8 = 38",
+      "prompt": "What is the top number for 4, 13, 8?",
+      "accept": [
+        "4 + 2 × 13 + 8 = 38"
+      ],
+      "hints": [
+        "Which number is in the middle?",
+        "Use it twice.",
+        "4 + 2 × 13 + 8 = 38"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains": [
+          "38"
+        ]
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Pyramid (ii): 7, 11, 3",
+      "description": "7 + 2 × 11 + 3 = 32",
+      "prompt": "What is the top number for 7, 11, 3?",
+      "accept": [
+        "7 + 2 × 11 + 3 = 32"
+      ],
+      "hints": [
+        "Use the same rule.",
+        "Double the middle number.",
+        "7 + 2 × 11 + 3 = 32"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains": [
+          "32"
+        ]
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Pyramid (iii): 10, 14, 25",
+      "description": "10 + 2 × 14 + 25 = 63",
+      "prompt": "What is the top number for 10, 14, 25?",
+      "accept": [
+        "10 + 2 × 14 + 25 = 63"
+      ],
+      "hints": [
+        "Use the same rule.",
+        "Double the middle number.",
+        "10 + 2 × 14 + 25 = 63"
+      ],
+      "depends_on": [],
+      "identity_step": {
+        "contains": [
+          "63"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "(i) 38 (ii) 32 (iii) 63.",
+      "prompt": "So what are the three top numbers?",
+      "accept": [
+        "(i) 38 (ii) 32 (iii) 63",
+        "38, 32 and 63"
+      ],
+      "hints": [
+        "Use the numbers you found.",
+        "Write them in order.",
+        "(i) 38 (ii) 32 (iii) 63"
+      ],
+      "answer_values": [
+        "38",
+        "32",
+        "63"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Use the Rule a + 2b + c"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Pyramid (i): 4, 13, 8"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Pyramid (ii): 7, 11, 3"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Pyramid (iii): 10, 14, 25"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

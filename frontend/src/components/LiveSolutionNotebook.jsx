@@ -1,6 +1,10 @@
 import React, { useMemo, useState, useRef, useEffect } from 'react';
 import katex from 'katex';
 
+// Not wrong, just not finished: shown amber, never struck through
+// (partly right plan or step, a correct answer that skips steps, a step already done, the other method's line)
+const NOT_WRONG_VERDICTS = new Set(['WORKING', 'STEP_JUMP', 'IRRELEVANT_TRUE', 'METHOD_LOCKED', 'STEP_REVEALED']);
+
 function formatLatexString(raw) {
   let text = (raw || '').trim();
   if (!text) return '';
@@ -206,6 +210,8 @@ export default function LiveSolutionNotebook({
     if (jevMessage) return true;
     if (!stepResult) return false;
     const verdict = (stepResult.verdict || '').toUpperCase();
+    // Partly right / skipped / already done / other method: not an error, so the draft is not struck through
+    if (NOT_WRONG_VERDICTS.has(verdict)) return false;
     const isVerdictWrong = [
       'MISCONCEPTION',
       'WRONG_CLAIM',
@@ -918,7 +924,9 @@ export default function LiveSolutionNotebook({
                     className={`rounded-2xl rounded-tr-xs p-2.5 text-xs shadow-2xs font-mono-math break-words ${
                       turn.is_correct || turn.verdict === 'PARTIAL_EXTRACTION'
                         ? 'bg-indigo-600 text-white'
-                        : 'bg-rose-600 text-white line-through opacity-90'
+                        : NOT_WRONG_VERDICTS.has(turn.verdict)
+                          ? 'bg-amber-500 text-white'
+                          : 'bg-rose-600 text-white line-through opacity-90'
                     }`}
                   >
                     {turn.input}

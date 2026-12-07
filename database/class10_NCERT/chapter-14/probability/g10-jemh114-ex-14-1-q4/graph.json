@@ -9,17 +9,17 @@
     "sympy_can_finish": false,
     "sympy_note": "There is no unknown, so there is no equation: SymPy checks the numeric lines (15/100 = 0.15, 1 − (−1.5) = 2.5, −1.5 < 0, 2.5 > 1). The answer is an option letter, so the conclusion node decides when the problem is solved.",
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for NCERT Class 10 Ex 14.1 Q4 (multiple choice: which number cannot be a probability; answer (B) –1.5). Three methods from Chapter 14: the rule 0 ≤ P(E) ≤ 1, the complement rule P(not E) = 1 − P(E), and the definition P(E) = favourable outcomes ÷ total outcomes.",
     "created": "2026-11-02",
     "total_methods": 3,
-    "total_nodes": 16,
-    "total_edges": 20,
+    "total_nodes": 17,
+    "total_edges": 18,
     "problem_context": {
       "chapter": "14",
       "topic": "Probability",
       "grade": "10",
-      "source": "NCERT Class 10 Mathematics, Chapter 14 Probability, Exercise 14.1, Q4 (p. 214)",
+      "source": "NCERT Class 10 Mathematics, Chapter 14 Probability, Exercise 14.1 Q4",
       "question_type": "multiple_choice",
       "options": {
         "A": "2/3",
@@ -29,7 +29,9 @@
       },
       "correct_option": "B"
     },
-    "navigation_label": "Ex 14.1 Q4: Which Cannot Be a Probability? (MCQ)"
+    "navigation_label": "Ex 14.1 Q4: Which Cannot Be a Probability? (MCQ)",
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -39,12 +41,10 @@
       "type": "start",
       "label": "Problem Statement",
       "description": "Which of the following cannot be the probability of an event? (A) 2/3 (B) –1.5 (C) 15% (D) 0.7",
-      "prompt": "Look at each option. Which one can never be the probability of an event?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "A probability can never be less than 0 or more than 1.",
-        "Write every option as a decimal: 2/3, –1.5, 15% and 0.7.",
-        "Which option is outside the range 0 to 1?"
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -85,49 +85,110 @@
       "optional": true
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Answer",
-      "description": "(B) –1.5",
-      "prompt": "State your final answer: which option cannot be the probability of an event?",
-      "accept": [
-        "(B) -1.5",
-        "(B) –1.5",
-        "(B) −1.5",
-        "(b) -1.5",
-        "(b) –1.5",
-        "(b) −1.5",
-        "B) -1.5",
-        "b) -1.5",
-        "option (B)",
-        "option (b)",
-        "option B",
-        "option b",
-        "(B)",
-        "(b)",
-        "B",
-        "b",
-        "the answer is (B)",
-        "the answer is (B) -1.5",
-        "the answer is (B) –1.5",
-        "the answer is option B",
-        "-1.5",
-        "–1.5",
-        "−1.5",
-        "-1.5 cannot be a probability",
-        "–1.5 cannot be a probability",
-        "−1.5 cannot be a probability",
-        "-1.5 cannot be the probability of an event",
-        "–1.5 cannot be the probability of an event",
-        "−1.5 cannot be the probability of an event",
-        "(B) -1.5 cannot be a probability",
-        "(B) –1.5 cannot be a probability"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the option that cannot be a probability?",
+      "accept": [],
       "hints": [
-        "A probability is never negative.",
-        "–1.5 is less than 0.",
-        "So (B) –1.5 cannot be the probability of an event."
-      ]
+        "What values can a probability take?",
+        "How will you compare the options with that range?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "the range of a probability (0 to 1)",
+          "keywords": [
+            "0 and 1",
+            "0 to 1",
+            "between 0",
+            "0 ≤",
+            "negative",
+            "less than 0",
+            "more than 1",
+            "range"
+          ],
+          "hints": [
+            "What values can a probability take?",
+            "A probability is never below 0 or above 1."
+          ],
+          "answer": "0 ≤ P(E) ≤ 1."
+        },
+        {
+          "id": "C2",
+          "idea": "checking each option",
+          "keywords": [
+            "check",
+            "each option",
+            "decimal",
+            "15%",
+            "0.15",
+            "compare",
+            "convert"
+          ],
+          "hints": [
+            "How will you compare the options with that range?",
+            "Write them all as decimals."
+          ],
+          "answer": "2/3 ≈ 0.67, −1.5, 0.15, 0.7."
+        }
+      ],
+      "path_signals": {
+        "m1_range": [
+          "0 and 1",
+          "range",
+          "between"
+        ],
+        "m2_complement": [
+          "p(not e)",
+          "complement",
+          "1 -"
+        ],
+        "m3_definition": [
+          "favourable",
+          "outcomes"
+        ]
+      },
+      "default_path": "m1_range",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "15% cannot",
+            "percent cannot",
+            "0.7 cannot",
+            "2/3 cannot"
+          ],
+          "response": "Percentages and fractions can be probabilities if they are between 0 and 1. Which option is outside that?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the option that cannot be a probability?",
+      "retry_response": "Use that idea and try the plan again: how will you find the option that cannot be a probability?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Can a probability be more than 1?",
+          "understanding": "No"
+        },
+        {
+          "id": "K2",
+          "question": "Can a probability be negative?",
+          "understanding": "No"
+        },
+        {
+          "id": "K3",
+          "question": "What is 15% as a decimal?",
+          "understanding": "0.15"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: a probability is always between 0 and 1; write each option as a decimal and find the one outside that range.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_range",
@@ -396,11 +457,71 @@
         "That means –3 favourable outcomes out of 2.",
         "The number of outcomes can never be negative."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "(B) –1.5",
+      "prompt": "State your final answer: which option cannot be the probability of an event?",
+      "accept": [
+        "(B) -1.5",
+        "(B) –1.5",
+        "(B) −1.5",
+        "(b) -1.5",
+        "(b) –1.5",
+        "(b) −1.5",
+        "B) -1.5",
+        "b) -1.5",
+        "option (B)",
+        "option (b)",
+        "option B",
+        "option b",
+        "(B)",
+        "(b)",
+        "B",
+        "b",
+        "the answer is (B)",
+        "the answer is (B) -1.5",
+        "the answer is (B) –1.5",
+        "the answer is option B",
+        "-1.5",
+        "–1.5",
+        "−1.5",
+        "-1.5 cannot be a probability",
+        "–1.5 cannot be a probability",
+        "−1.5 cannot be a probability",
+        "-1.5 cannot be the probability of an event",
+        "–1.5 cannot be the probability of an event",
+        "−1.5 cannot be the probability of an event",
+        "(B) -1.5 cannot be a probability",
+        "(B) –1.5 cannot be a probability"
+      ],
+      "hints": [
+        "A probability is never negative.",
+        "–1.5 is less than 0.",
+        "So (B) –1.5 cannot be the probability of an event."
+      ]
     }
   ],
   "edges": [
     {
       "from": "start",
+      "to": "given_extraction",
+      "label": "Identify the Given Information"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_range",
       "label": "Method 1: The Rule 0 ≤ P(E) ≤ 1"
     },
@@ -425,7 +546,7 @@
       "label": "Final Answer"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m2_complement",
       "label": "Method 2: The Complement Rule P(not E) = 1 − P(E)"
     },
@@ -450,7 +571,7 @@
       "label": "Final Answer"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m3_definition",
       "label": "Method 3: Favourable Outcomes ÷ Total Outcomes"
     },
@@ -473,31 +594,6 @@
       "from": "m3_s3",
       "to": "conclusion",
       "label": "Final Answer"
-    },
-    {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_range",
-      "label": "Method 1: The Rule 0 ≤ P(E) ≤ 1"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_complement",
-      "label": "Method 2: The Complement Rule P(not E) = 1 − P(E)"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m3_definition",
-      "label": "Method 3: Favourable Outcomes ÷ Total Outcomes"
     }
   ]
 }

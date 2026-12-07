@@ -22,7 +22,7 @@ from .polynomials import _show, expr
 # ============================================================================
 
 KINDS = ("pair_form", "pair_solve", "pair_verify")
-_JOINS = re.compile(r"[;\n]|⇒|=>|→|,|\band\b|\b(?:so|hence|therefore|thus|then|which gives|gives|i\.e\.)\b", re.I)
+_JOINS = re.compile(r"[;\n]|⇒|=>|→|,|\.(?!\d)|\band\b|\b(?:so|hence|therefore|thus|then|which gives|gives|i\.e\.)\b", re.I)
 _REF = re.compile(r"(?<![\w)])\(\s*[12]\s*\)")
 
 
@@ -54,11 +54,11 @@ def _label_patterns(spec: Dict):
     age = r"(?:'s)?(?:\s+(?:present|current))?(?:\s+age)?"
     return [
         re.compile(
-            rf"(?:^|\s)(?:let\s+)?(?:the\s+)?(?:present\s+|current\s+)?(?:age\s+of\s+)?({names}){age}"
+            rf"(?:^|\s)(?:let\s+)?(?:the\s+)?(?:present\s+|current\s+)?(?:(?:age|number)\s+of\s+)?(?:the\s+)?({names}){age}"
             rf"\s*(?:=|is|be|as)\s*([a-z])\s*(?:years?)?\s*$"
         ),
         re.compile(
-            rf"(?:^|\s)(?:let\s+)?([a-z])\s*(?:=|be|is|as)\s*(?:the\s+)?(?:present\s+)?(?:age\s+of\s+)?"
+            rf"(?:^|\s)(?:let\s+)?([a-z])\s*(?:=|be|is|as)\s*(?:the\s+)?(?:present\s+)?(?:(?:age|number)\s+of\s+)?(?:the\s+)?"
             rf"({names}){age}\s*$"
         ),
     ]
@@ -66,7 +66,8 @@ def _label_patterns(spec: Dict):
 
 def _label(claim: str, spec: Dict) -> Optional[Tuple[str, str]]:
     """Extract `(name, letter)` from one variable assignment phrase, or None."""
-    low = claim.lower().replace("’", "'").strip(" .:")
+    low = re.sub(r"\([^()]*\)", " ", claim.lower().replace("’", "'")).strip(" .:")   # '(chickens)'
+    low = re.sub(r"\s+", " ", low).strip()
     first, second = _label_patterns(spec)
     m = first.search(low)
     if m:
@@ -85,7 +86,7 @@ def labels(answer: str, spec: Dict) -> Dict[str, str]:
             out[letter] = people[name]
     if len(chosen) == 1 and out:
         (name, letter), = chosen.items()
-        other = next(n for n in people if n != name)
+        other = next(n for n in people if people[n] != people[name])  # 'horse'/'horses' are one name
         if letter == people[other]:
             out[people[name]] = people[other]
     return out
@@ -159,8 +160,27 @@ def _proportional(e: sp.Expr, t: sp.Expr, xs: List[sp.Symbol]) -> bool:
 _SPEC: Dict = {}
 
 
+def _describes_age(claim: str, spec: Dict) -> bool:
+    """'Nuri age = x + 10', "Sonu's age = y - 5": a person's age then, written with their own letter.
+
+    It names an expression; it is not the equation 'x = x + 10'.
+    """
+    names = "|".join(map(re.escape, sorted(_people(spec), key=len, reverse=True)))
+    if not names:
+        return False
+    m = re.match(rf"\s*(?:then|now|so)?\s*({names})(?:'s)?(?:\s+age)?\s*(?:=|is|was|will be)\s*(.+)$", claim.lower().replace("’", "'"))
+    if not m:
+        return False
+    own = _people(spec)[m.group(1)]
+    rhs = expr(_relabel(m.group(2), spec.get("letters") or {}).strip(" ."), "".join(spec["vars"]))
+    return rhs is not None and {str(v) for v in rhs.free_symbols} == {own} and sp.Poly(rhs, sp.Symbol(own)).degree() == 1
+
+
 def _claims(answer: str) -> List[str]:
-    return [c for c in _JOINS.split(answer) if c and c.strip() and not (_SPEC and _label(c, _SPEC))]
+    return [
+        c for c in _JOINS.split(answer)
+        if c and c.strip() and not (_SPEC and (_label(c, _SPEC) or _describes_age(c, _SPEC)))
+    ]
 
 
 # ============================================================================
@@ -185,7 +205,7 @@ def form_step(answer: str, spec: Dict, have: List[str]) -> Optional[dict]:
             if not _linear(e, xs):
                 return {
                     "wrong": True,
-                    "message": f"{text} is not linear: each age appears on its own, never multiplied by the other.",
+                    "message": f"{text} is not linear: each unknown appears on its own, never multiplied by the other.",
                 }
             match = next((i for i, t in enumerate(targets) if _proportional(e, t, xs)), None)
             if match is not None:
@@ -212,8 +232,8 @@ def form_step(answer: str, spec: Dict, have: List[str]) -> Optional[dict]:
                 return {
                     "wrong": True,
                     "message": (
-                        f'{text} has the two ages the wrong way round for "{spec["conditions"][back]}". '
-                        f"Who is older, and whose age is multiplied?"
+                        f'{text} has the two unknowns the wrong way round for "{spec["conditions"][back]}". '
+                        + spec.get("swap_hint", "Check which letter stands for which.")
                     ),
                 }
             k = _closest(e, targets, xs)
@@ -224,15 +244,15 @@ def form_step(answer: str, spec: Dict, have: List[str]) -> Optional[dict]:
     if len(got) >= len(targets):
         return {"done": True, "have": got}
     if not got:
+        # True, but solving work (or the answer) before the two equations: the forming step was skipped
         solved = solve_step(answer, spec, [])
-        found = ", ".join(f"{v} = {spec['solution'][v]}" for v in spec["vars"])
         return {
-            "working": True,
+            "skipped": True,
             "have": got,
             "message": (
-                f"Right: {found} fits both sentences. Now show the equations it comes from: one for each sentence."
-                if solved and solved.get("done")
-                else "That is true, but it is not one of the two sentences yet. Write one equation for each sentence."
+                "Your answer is correct, but you can't skip forming the equations. Write one equation for each sentence first."
+                if solved and (solved.get("done") or solved.get("skipped"))
+                else "Your working is correct, but you can't skip forming the equations. Write one equation for each sentence first."
             ),
         }
     left = next(i for i in range(len(targets)) if str(i) not in got)
@@ -310,6 +330,9 @@ def solve_step(answer: str, spec: Dict, have: List[str]) -> Optional[dict]:
     xs = _symbols(spec)
     got, seen, method, last, one = list(have), False, None, None, None
     shown = " and ".join(spec["shown"])
+    # Real working: a true step that is neither a given equation rearranged nor just 'x = 50'
+    worked = "work" in got
+    givens = [sp.sympify(g) for g in spec["equations"]]
 
     for claim in _claims(answer):
         eqs = _equations(claim, spec)
@@ -332,6 +355,13 @@ def solve_step(answer: str, spec: Dict, have: List[str]) -> Optional[dict]:
                         f"{'substitute' if method == 'm2' else 'add or subtract'}."
                     ),
                 }
+            sides0 = [x.strip() for x in _prepare(text, {**spec, "letters": {}}).split("=")]
+            just_value = len(sides0) == 2 and any(
+                a in spec["vars"] and re.fullmatch(r"-?\d+(?:\.\d+)?", b.replace(" ", ""))
+                for a, b in (sides0, sides0[::-1])
+            )
+            if not just_value and not any(_proportional(e, g, xs) for g in givens):
+                worked = True
             if len(e.free_symbols) == 1:
                 v = next(iter(e.free_symbols))
                 sides = [x.strip() for x in _prepare(text, {**spec, "letters": {}}).split("=")]
@@ -343,10 +373,15 @@ def solve_step(answer: str, spec: Dict, have: List[str]) -> Optional[dict]:
 
     if not seen:
         return None
+    if worked and "work" not in got:
+        got.append("work")
     if all(v in got for v in spec["vars"]):
+        if not worked:
+            # Right values, but no solving shown: a skipped step, not a mistake
+            return {"skipped": True, "have": got, "method": method}
         return {"done": True, "have": got, "method": method}
-    if last is not None or got:
-        v = next(x for x in spec["vars"] if x in got)
+    if last is not None or any(v in got for v in spec["vars"]):
+        v = next(x for x in spec["vars"] if x in got)  # 'work' is not a variable
         other = next(x for x in spec["vars"] if x not in got)
         return {
             "found": True,

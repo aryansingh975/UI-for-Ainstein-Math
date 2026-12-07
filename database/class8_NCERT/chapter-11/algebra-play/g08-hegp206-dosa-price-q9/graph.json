@@ -1,0 +1,388 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-dosa-price-q9",
+    "problem_uuid": "g08-hegp206-dosa-price-q9",
+    "problem_text": "I run a small dosa cart and my expenses are as follows: rent for the dosa cart is ₹5000 per day; the cost of making one dosa (including all the ingredients and fuel) is ₹10. (i) If I can sell 100 dosas a day, what should be the selling price of my dosa to make a profit of ₹2000?",
+    "solver_key": "P2 6.6-9",
+    "equation": "100*x - 6000 = 2000",
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Cost 5000 + 10 × 100 = 6000; 100p − 6000 = 2000; p = 80.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q9 (i) (p. 146)"
+    },
+    "navigation_label": "Dosa Cart (i): Selling Price",
+    "total_methods": 2,
+    "total_nodes": 12,
+    "total_edges": 12,
+    "solver_part": "(i)"
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "I run a small dosa cart and my expenses are as follows: rent for the dosa cart is ₹5000 per day; the cost of making one dosa (including all the ingredients and fuel) is ₹10. (i) If I can sell 100 dosas a day, what should be the selling price of my dosa to make a profit of ₹2000?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Rent ₹5000 a day, ₹10 per dosa, 100 dosas sold, profit ₹2000.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "rent 5000, 10 per dosa, 100 dosas, profit 2000",
+        "5000 rent, 10 each, 100 dosas, 2000 profit"
+      ],
+      "hints": [
+        "What are the costs?",
+        "How many dosas, and what profit?",
+        "Rent ₹5000, ₹10 per dosa, 100 dosas, profit ₹2000"
+      ],
+      "optional": false,
+      "keywords": [
+        "5000",
+        "2000"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The selling price of one dosa.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the selling price of a dosa",
+        "the price of one dosa"
+      ],
+      "hints": [
+        "Read the question.",
+        "The price of what?",
+        "The selling price of one dosa"
+      ],
+      "optional": false,
+      "keywords": [
+        "price"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the selling price?",
+      "accept": [],
+      "hints": [
+        "How much does a day cost in all?",
+        "How is profit worked out?",
+        "Once you know the income, how do you get the price?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding the total cost",
+          "keywords": [
+            "cost",
+            "expenses",
+            "6000",
+            "rent",
+            "5000 + 1000",
+            "spend"
+          ],
+          "hints": [
+            "How much does a day cost in all?",
+            "Rent plus the cost of 100 dosas."
+          ],
+          "answer": "Total cost = 5000 + 10 × 100 = 6000."
+        },
+        {
+          "id": "C2",
+          "idea": "using profit = income − cost",
+          "keywords": [
+            "profit",
+            "income",
+            "earn",
+            "sales",
+            "- cost",
+            "8000"
+          ],
+          "hints": [
+            "How is profit worked out?",
+            "Profit = income − cost."
+          ],
+          "answer": "Income must be cost + profit."
+        },
+        {
+          "id": "C3",
+          "idea": "finding the price per dosa",
+          "keywords": [
+            "divide",
+            "per dosa",
+            "each",
+            "price",
+            "100p",
+            "equation",
+            "solve"
+          ],
+          "hints": [
+            "Once you know the income, how do you get the price?",
+            "Income is 100 × price."
+          ],
+          "answer": "Divide the income by 100."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "p",
+          "equation",
+          "100p"
+        ],
+        "method2": [
+          "8000",
+          "divide",
+          "add the profit",
+          "income needed"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "2000 / 100",
+            "2000 ÷ 100",
+            "divide 2000",
+            "only the profit"
+          ],
+          "response": "The money from selling must pay the costs too, not only the profit. What is the total you need?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the selling price?",
+      "retry_response": "Use that idea and try the plan again: how will you find the selling price?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Rent ₹5000 and 100 dosas at ₹10 each: total cost?",
+          "understanding": "₹6000"
+        },
+        {
+          "id": "K2",
+          "question": "Profit = income − cost. If cost is 6000 and profit 2000, income?",
+          "understanding": "8000"
+        },
+        {
+          "id": "K3",
+          "question": "100 dosas bring ₹8000. Price of one?",
+          "understanding": "₹80"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: total cost = 5000 + 10 × 100; the income must be cost + 2000; divide the income by 100.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "p_cost",
+      "type": "step",
+      "label": "Total Cost",
+      "description": "5000 + 10 × 100 = 6000",
+      "prompt": "What is the total cost for a day?",
+      "accept": [
+        "5000 + 10 × 100 = 6000"
+      ],
+      "hints": [
+        "Rent plus the cost of making 100 dosas.",
+        "10 × 100 = ?",
+        "5000 + 1000 = 6000"
+      ]
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Form an Equation",
+      "description": "100p − 6000 = 2000; p = 80.",
+      "prompt": "Let the price be p.",
+      "accept": [
+        "Let the price be p."
+      ],
+      "hints": [],
+      "jev_description": "Equation: 100p − (5000 + 1000) = 2000; 100p = 8000; p = 80."
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Form the Equation",
+      "description": "100p − 6000 = 2000",
+      "prompt": "Let the price be p. Write an equation for the profit.",
+      "accept": [
+        "100p - 6000 = 2000"
+      ],
+      "hints": [
+        "Profit = income − cost.",
+        "Income from 100 dosas at p each.",
+        "100p − 6000 = 2000"
+      ]
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Solve",
+      "description": "100p = 8000, p = 80",
+      "prompt": "Solve for p.",
+      "accept": [
+        "100p = 8000, p = 80",
+        "p = 80"
+      ],
+      "hints": [
+        "Add 6000 to both sides.",
+        "Then divide by 100.",
+        "p = 80"
+      ]
+    },
+    {
+      "id": "method2",
+      "type": "method",
+      "label": "Path B: Work It Out Step by Step",
+      "description": "Cost 6000; income 8000; 8000 ÷ 100 = 80.",
+      "prompt": "Work out the cost and the income.",
+      "accept": [
+        "Work out the cost and the income."
+      ],
+      "hints": [],
+      "jev_description": "Arithmetic: cost 5000 + 1000 = 6000; income needed 6000 + 2000 = 8000; price 8000 ÷ 100 = 80."
+    },
+    {
+      "id": "m2_s2",
+      "type": "step",
+      "label": "Income Needed",
+      "description": "6000 + 2000 = 8000",
+      "prompt": "How much money must the dosas bring in?",
+      "accept": [
+        "6000 + 2000 = 8000"
+      ],
+      "hints": [
+        "It must cover the cost and the profit.",
+        "Cost + profit.",
+        "6000 + 2000 = 8000"
+      ]
+    },
+    {
+      "id": "m2_s3",
+      "type": "step",
+      "label": "Price of One Dosa",
+      "description": "8000 ÷ 100 = 80",
+      "prompt": "What is the price of one dosa?",
+      "accept": [
+        "8000 ÷ 100 = 80"
+      ],
+      "hints": [
+        "Share the income over the dosas.",
+        "Divide by 100.",
+        "8000 ÷ 100 = 80"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "The selling price should be ₹80 per dosa.",
+      "prompt": "So what should the selling price be?",
+      "accept": [
+        "₹80 per dosa",
+        "80 rupees",
+        "the price is 80"
+      ],
+      "hints": [
+        "Use the price you found.",
+        "Write it in rupees.",
+        "₹80 per dosa"
+      ],
+      "answer_values": [
+        "80"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "p_cost",
+      "label": "Total Cost"
+    },
+    {
+      "from": "p_cost",
+      "to": "method1",
+      "label": "Path A: Form an Equation"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s2",
+      "label": "Form the Equation"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Solve"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "p_cost",
+      "to": "method2",
+      "label": "Path B: Work It Out Step by Step"
+    },
+    {
+      "from": "method2",
+      "to": "m2_s2",
+      "label": "Income Needed"
+    },
+    {
+      "from": "m2_s2",
+      "to": "m2_s3",
+      "label": "Price of One Dosa"
+    },
+    {
+      "from": "m2_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

@@ -1,77 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="750" font-family="Arial, sans-serif">
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
-    </marker>
-  </defs>
-
-  <!-- Title -->
-  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">Solution Graph: Chickens and Cows</text>
-
-  <!-- ═══ START NODE ═══ -->
-  <rect x="280" y="60" width="240" height="50" rx="8" fill="#4CAF50"/>
-  <text x="400" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">START</text>
-  <text x="400" y="102" text-anchor="middle" font-size="11" fill="white">Total heads = 18, Total legs = 50</text>
-
-  <!-- ═══ EXTRACTION NODES ═══ -->
-  <rect x="280" y="140" width="240" height="50" rx="8" fill="#FF9800"/>
-  <text x="400" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Extract Given Information</text>
-  <text x="400" y="182" text-anchor="middle" font-size="10" fill="white">What are heads and legs? [optional]</text>
-
-  <rect x="280" y="210" width="240" height="50" rx="8" fill="#FF9800"/>
-  <text x="400" y="235" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Identify the Goal</text>
-  <text x="400" y="252" text-anchor="middle" font-size="10" fill="white">Find number of each animal [optional]</text>
-
-  <!-- ═══ METHOD 1 NODE ═══ -->
-  <rect x="50" y="300" width="300" height="50" rx="8" fill="#2196F3"/>
-  <text x="200" y="325" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Method 1: Algebraic Approach</text>
-  <text x="200" y="342" text-anchor="middle" font-size="10" fill="white">Let chickens = x, cows = y</text>
-
-  <!-- ═══ M1 STEP 1 ═══ -->
-  <rect x="50" y="380" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 1: Set Up Equations</text>
-  <text x="200" y="422" text-anchor="middle" font-size="10" fill="white">x + y = 18 (heads)</text>
-  <text x="200" y="439" text-anchor="middle" font-size="10" fill="white">2x + 4y = 50 (legs)</text>
-
-  <!-- ═══ M1 STEP 2 ═══ -->
-  <rect x="50" y="460" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="485" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 2: Solve Simultaneous Equations</text>
-  <text x="200" y="502" text-anchor="middle" font-size="10" fill="white">From first: x = 18 - y</text>
-
-  <!-- ═══ M1 STEP 3 ═══ -->
-  <rect x="50" y="540" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="565" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 3: Substitute and Solve</text>
-  <text x="200" y="582" text-anchor="middle" font-size="10" fill="white">2(18-y) + 4y = 50</text>
-
-  <!-- ═══ CONCLUSION NODE ═══ -->
-  <rect x="280" y="640" width="240" height="50" rx="8" fill="#9C27B0"/>
-  <text x="400" y="665" text-anchor="middle" font-size="12" font-weight="bold" fill="white">CONCLUSION</text>
-  <text x="400" y="682" text-anchor="middle" font-size="11" fill="white">Chickens: 11, Cows: 7</text>
-
-  <!-- ═══ CONNECTIONS ═══ -->
-  <!-- Start to extractions -->
-  <line x1="400" y1="110" x2="400" y2="140" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="400" y1="110" x2="400" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Extractions to method -->
-  <line x1="400" y1="190" x2="200" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="400" y1="190" x2="600" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Method 1 steps -->
-  <line x1="200" y1="350" x2="200" y2="380" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="430" x2="200" y2="460" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="510" x2="200" y2="540" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Steps to conclusion -->
-  <line x1="200" y1="590" x2="400" y2="640" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Legend -->
-  <rect x="20" y="710" width="18" height="18" fill="#4CAF50" rx="2"/>
-  <text x="42" y="725" font-size="10" fill="#555">Start</text>
-  <rect x="20" y="715" width="18" height="18" fill="#2196F3" rx="2"/>
-  <text x="42" y="730" font-size="10" fill="#555">Method</text>
-  <rect x="20" y="730" width="18" height="18" fill="#FF9800" rx="2"/>
-  <text x="42" y="745" font-size="10" fill="#555">Step/Extraction</text>
-  <rect x="20" y="745" width="18" height="18" fill="#9C27B0" rx="2"/>
-  <text x="42" y="760" font-size="10" fill="#555">Conclusion</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- g08-hegp206-heads-legs: generated from graph.json -->
+<svg width="1144pt" height="868pt" viewBox="0 0 1144 868" xmlns="http://www.w3.org/2000/svg">
+<title>Horses and Hens</title>
+<rect width="100%" height="100%" fill="#111827"/>
+<defs><marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker><marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker></defs>
+<g class="edge"><title>start-&gt;given_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,64.0 C572.0,83.0 572.0,83.0 572.0,102.0"/></g>
+<g class="edge"><title>given_extraction-&gt;goal_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,142.0 C572.0,161.0 572.0,161.0 572.0,180.0"/></g>
+<g class="edge"><title>goal_extraction-&gt;method_choice</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,220.0 C572.0,239.0 572.0,239.0 572.0,258.0"/></g>
+<g class="edge"><title>method_choice-&gt;method1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 298.0,317.0 298.0,336.0"/></g>
+<g class="edge"><title>method1-&gt;p1_form</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M298.0,376.0 C298.0,395.0 298.0,395.0 298.0,414.0"/></g>
+<g class="edge"><title>p1_form-&gt;m1_solve</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M298.0,454.0 C298.0,473.0 298.0,473.0 298.0,492.0"/></g>
+<g class="edge"><title>m1_solve-&gt;p1_verify</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M298.0,532.0 C298.0,629.0 572.0,629.0 572.0,726.0"/></g>
+<g class="edge"><title>method_choice-&gt;method2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 846.0,317.0 846.0,336.0"/></g>
+<g class="edge"><title>method2-&gt;m2_step1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M846.0,376.0 C846.0,395.0 846.0,395.0 846.0,414.0"/></g>
+<g class="edge"><title>m2_step1-&gt;m2_step2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M846.0,454.0 C846.0,473.0 846.0,473.0 846.0,492.0"/></g>
+<g class="edge"><title>m2_step2-&gt;m2_step3</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M846.0,532.0 C846.0,551.0 846.0,551.0 846.0,570.0"/></g>
+<g class="edge"><title>m2_step3-&gt;m2_step4</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M846.0,610.0 C846.0,629.0 846.0,629.0 846.0,648.0"/></g>
+<g class="edge"><title>m2_step4-&gt;p1_verify</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M846.0,688.0 C846.0,707.0 572.0,707.0 572.0,726.0"/></g>
+<g class="edge"><title>p1_verify-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M572.0,766.0 C572.0,785.0 572.0,785.0 572.0,804.0"/></g>
+<g class="node"><title>given_extraction</title><rect x="494.8" y="104.0" width="154.4" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="121.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">What Is Given</text><text text-anchor="middle" x="572.0" y="136.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">55 heads and 150 legs</text></g>
+<g class="node"><title>goal_extraction</title><rect x="482.0" y="182.0" width="180.0" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="199.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">What We Need to Find</text><text text-anchor="middle" x="572.0" y="214.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">number of horses and hens</text></g>
+<g class="node"><title>method_choice</title><rect x="408.4" y="260.0" width="327.2" height="40" rx="6" fill="#1e1b4b" stroke="#f472b6" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="277.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Describe the Plan</text><text text-anchor="middle" x="572.0" y="292.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Describe the plan to solve. A correct plan needs</text></g>
+<g class="node"><title>method1</title><rect x="203.4" y="338.0" width="189.3" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="298.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Path A: Two Equations</text><text text-anchor="middle" x="298.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">form two equations</text></g>
+<g class="node"><title>p1_form</title><rect x="198.4" y="416.0" width="199.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="298.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Form the Equations</text><text text-anchor="middle" x="298.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">x + y = 55 and 4x + 2y = 150</text></g>
+<g class="node"><title>m1_solve</title><rect x="70.4" y="494.0" width="455.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="298.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Solve the Pair</text><text text-anchor="middle" x="298.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">2x + y = 75; (2x + y) − (x + y) = 75 − 55, x = 20; y = 55 − 20 = 35.</text></g>
+<g class="node"><title>method2</title><rect x="743.3" y="338.0" width="205.4" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="846.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Path B: Assume All Hens</text><text text-anchor="middle" x="846.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">assume all are hens</text></g>
+<g class="node"><title>m2_step1</title><rect x="757.9" y="416.0" width="176.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="846.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Legs If All Were Hens</text><text text-anchor="middle" x="846.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">55 × 2 = 110 legs.</text></g>
+<g class="node"><title>m2_step2</title><rect x="752.8" y="494.0" width="186.4" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="846.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Extra Legs</text><text text-anchor="middle" x="846.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">150 − 110 = 40 extra legs.</text></g>
+<g class="node"><title>m2_step3</title><rect x="698.4" y="572.0" width="295.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="846.0" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Number of Horses</text><text text-anchor="middle" x="846.0" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Each horse adds 2 legs: 40 ÷ 2 = 20 horses.</text></g>
+<g class="node"><title>m2_step4</title><rect x="778.4" y="650.0" width="135.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="846.0" y="667.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Number of Hens</text><text text-anchor="middle" x="846.0" y="682.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">55 − 20 = 35 hens.</text></g>
+<g class="node"><title>p1_verify</title><rect x="344.4" y="728.0" width="455.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="745.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Verify</text><text text-anchor="middle" x="572.0" y="760.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">20 + 35 = 55 and 4 × 20 + 2 × 35 = 150. — both methods converge here</text></g>
+<g class="node"><title>start</title><rect x="427.6" y="26.0" width="288.8" height="40" rx="6" fill="#1f2937" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="43.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">START</text><text text-anchor="middle" x="572.0" y="58.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">In a farmyard, there are 55 heads and 150…</text></g>
+<g class="node"><title>conclusion</title><rect x="459.6" y="806.0" width="224.8" height="40" rx="6" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="823.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">✅ CONCLUSION</text><text text-anchor="middle" x="572.0" y="838.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">There are 20 horses and 35 hens.</text></g>
 </svg>

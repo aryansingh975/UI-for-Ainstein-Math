@@ -2,7 +2,7 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp107-ex011",
     "problem_uuid": "g08-hegp107-ex011",
-    "problem_text": "Prashanti and Bhuvan started a food cart business near their school. Prashanti invested ₹75,000 and Bhuvan invested ₹25,000. At the end of the first month, they gained a profit of ₹4,000. They decided that they would share the profit in the same ratio as that of their investment. What is each person’s share of the profit?",
+    "problem_text": "Prashanti and Bhuvan started a food cart business near their school. Prashanti invested ₹75,000 and Bhuvan invested ₹25,000. At the end of the first month, they gained a profit of ₹4,000. They decided that they would share the profit in the same ratio as that of their investment. What is each person's share of the profit?",
     "navigation_label": "Profit sharing",
     "problem_context": {
       "first": [
@@ -12,31 +12,31 @@
       "second": [
         3000,
         1000
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.5 Sharing, but Not Equally, Example 11 (p. 173)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for sharing a profit in the same proportion as the investment ratios.",
     "created": "2026-10-11",
     "total_methods": 2,
-    "total_nodes": 10,
-    "total_edges": 11
+    "total_nodes": 13,
+    "total_edges": 14,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "each person’s share of the profit"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Prashanti and Bhuvan started a food cart business near their school. Prashanti invested ₹75,000 and Bhuvan invested ₹25,000. At the end of the first month, they gained a profit of ₹4,000. They decided that they would share the profit in the same ratio as that of their investment. What is each person's share of the profit?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,38 +54,148 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Prashanti and Bhuvan invested ₹75,000 and ₹25,000. Their profit of ₹4,000 must be shared in the same ratio as their investment.",
-      "prompt": "Find the investment ratio, then divide the profit by the total number of parts.",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "each person’s share of the profit"
+      ],
       "hints": [
-        "75000 : 25000 simplifies to 3 : 1.",
-        "The total number of parts is 3 + 1 = 4.",
-        "Split ₹4000 into 4 equal parts."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "Prashanti gets ₹3,000 and Bhuvan gets ₹1,000.",
-      "prompt": "State each person’s share of the profit.",
-      "accept": [
-        "Prashanti gets 3000 and Bhuvan gets 1000",
-        "Prashanti gets ₹3000 and Bhuvan gets ₹1000",
-        "3000 and 1000",
-        "Prashanti's share is 3000 and Bhuvan's share is 1000",
-        "Prashanti gets ₹3,000 and Bhuvan gets ₹1,000",
-        "₹3000 and ₹1000",
-        "3,000 and 1,000"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you share the profit?",
+      "accept": [],
       "hints": [
-        "The profit is split in the ratio 3 : 1.",
-        "Each part is ₹1000.",
-        "So Prashanti gets 3 × 1000 = 3000 and Bhuvan gets 1 × 1000 = 1000."
-      ]
+        "What is the ratio of their investments?",
+        "How many equal parts does the profit split into?",
+        "How many parts does each person get?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "simplifying the investment ratio",
+          "keywords": [
+            "simplif",
+            "simplest",
+            "hcf",
+            "divide",
+            "reduce",
+            "lowest terms",
+            "scale",
+            "multiply",
+            "factor",
+            "cross",
+            "decimal",
+            "fraction",
+            "prime",
+            "75000 : 25000",
+            "3 : 1"
+          ],
+          "hints": [
+            "What is the ratio of their investments?",
+            "Write it and simplify."
+          ],
+          "answer": "75000 : 25000 = 3 : 1."
+        },
+        {
+          "id": "C2",
+          "idea": "splitting the profit into equal parts",
+          "keywords": [
+            "parts",
+            "4 parts",
+            "divide 4000",
+            "each part",
+            "1000",
+            "total parts",
+            "3 + 1",
+            "fraction",
+            "3/4"
+          ],
+          "hints": [
+            "How many equal parts does the profit split into?",
+            "3 + 1 = 4 parts."
+          ],
+          "answer": "4000 ÷ 4 = 1000 per part."
+        },
+        {
+          "id": "C3",
+          "idea": "giving each person their parts",
+          "keywords": [
+            "3 parts",
+            "1 part",
+            "3 × 1000",
+            "3000",
+            "share",
+            "each gets"
+          ],
+          "hints": [
+            "How many parts does each person get?",
+            "Prashanti gets 3 parts, Bhuvan 1 part."
+          ],
+          "answer": "₹3000 and ₹1000."
+        }
+      ],
+      "path_signals": {
+        "m1_ratio": [
+          "parts",
+          "3 : 1",
+          "simplif"
+        ],
+        "m2_fraction": [
+          "fraction",
+          "3/4",
+          "1/4"
+        ]
+      },
+      "default_path": "m1_ratio",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "equally",
+            "half each",
+            "2000 each",
+            "divide by 2",
+            "same share"
+          ],
+          "response": "They invested different amounts. Should the profit be shared equally?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you share the profit?",
+      "retry_response": "Use that idea and try the plan again: how will you share the profit?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 75000 : 25000 in simplest form?",
+          "understanding": "3 : 1"
+        },
+        {
+          "id": "K2",
+          "question": "Into how many equal parts do you split 3 : 1?",
+          "understanding": "4"
+        },
+        {
+          "id": "K3",
+          "question": "What is 3/4 of 4000?",
+          "understanding": "3000"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: simplify 75000 : 25000 to 3 : 1, split ₹4000 into 3 + 1 = 4 equal parts, and give 3 parts and 1 part.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_ratio",
@@ -130,7 +240,7 @@
       "type": "step",
       "label": "Divide the profit into 4 parts",
       "description": "3 + 1 = 4, so each part is ₹4000 ÷ 4 = ₹1000.",
-      "prompt": "How much is each equal part of the profit?",
+      "prompt": "Into how many equal parts is the profit split, and how much is each part?",
       "accept": [
         "4000/4=1000",
         "4000 ÷ 4 = 1000",
@@ -143,24 +253,6 @@
         "Add the ratio parts: 3 + 1 = 4.",
         "Divide ₹4000 by 4.",
         "Each part is ₹1000."
-      ]
-    },
-    {
-      "id": "m2_share",
-      "type": "method",
-      "label": "Method 2: Allocate the profit by parts",
-      "description": "Multiply the value of each part by 3 and by 1 to find the individual shares.",
-      "prompt": "Use the ratio 3 : 1 to distribute the profit.",
-      "accept": [
-        "share by parts",
-        "divide in ratio 3:1",
-        "allocate profit",
-        "same ratio"
-      ],
-      "hints": [
-        "Each part is ₹1000.",
-        "Prashanti gets 3 parts and Bhuvan gets 1 part.",
-        "Multiply by 1000."
       ]
     },
     {
@@ -200,63 +292,145 @@
         "1 × 1000 = 1000.",
         "So Bhuvan gets ₹1000."
       ]
+    },
+    {
+      "id": "m2_fraction",
+      "type": "method",
+      "label": "Path B: Fractions of the Profit",
+      "description": "Prashanti gets 3/4 of 4000 = 3000; Bhuvan 1/4 of 4000 = 1000.",
+      "prompt": "Use fractions of the profit.",
+      "accept": [
+        "Use fractions of the profit."
+      ],
+      "hints": [],
+      "jev_description": "Fractions: 3 : 1 means 3/4 and 1/4; 3/4 × 4000 = 3000; 1/4 × 4000 = 1000."
+    },
+    {
+      "id": "m2f_s1",
+      "type": "step",
+      "label": "Prashanti's Fraction",
+      "description": "3/4 × 4000 = 3000",
+      "prompt": "What fraction of the profit does Prashanti get? How much is it?",
+      "accept": [
+        "3/4 × 4000 = 3000"
+      ],
+      "hints": [
+        "Ratio 3 : 1 has 4 parts in all.",
+        "Prashanti has 3 of the 4 parts.",
+        "3/4 × 4000 = 3000"
+      ]
+    },
+    {
+      "id": "m2f_s2",
+      "type": "step",
+      "label": "Bhuvan's Fraction",
+      "description": "1/4 × 4000 = 1000",
+      "prompt": "And Bhuvan?",
+      "accept": [
+        "1/4 × 4000 = 1000"
+      ],
+      "hints": [
+        "Bhuvan has 1 of the 4 parts.",
+        "1/4 × 4000 = ?",
+        "1/4 × 4000 = 1000"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "Prashanti gets ₹3,000 and Bhuvan gets ₹1,000.",
+      "prompt": "State each person’s share of the profit.",
+      "accept": [
+        "Prashanti gets 3000 and Bhuvan gets 1000",
+        "Prashanti gets ₹3000 and Bhuvan gets ₹1000",
+        "3000 and 1000",
+        "Prashanti's share is 3000 and Bhuvan's share is 1000",
+        "Prashanti gets ₹3,000 and Bhuvan gets ₹1,000",
+        "₹3000 and ₹1000",
+        "3,000 and 1,000"
+      ],
+      "hints": [
+        "The profit is split in the ratio 3 : 1.",
+        "Each part is ₹1000.",
+        "So Prashanti gets 3 × 1000 = 3000 and Bhuvan gets 1 × 1000 = 1000."
+      ],
+      "answer_values": [
+        "3000",
+        "1000"
+      ]
     }
   ],
   "edges": [
     {
-      "from": "m1_ratio",
-      "to": "m1_s1",
-      "label": "Investment ratio"
-    },
-    {
-      "from": "m1_s1",
-      "to": "m1_s2",
-      "label": "Divide profit"
-    },
-    {
-      "from": "m1_s2",
-      "to": "m2_share",
-      "label": "Allocate parts"
-    },
-    {
-      "from": "m2_share",
-      "to": "m2_s1",
-      "label": "Prashanti"
-    },
-    {
-      "from": "m2_share",
-      "to": "m2_s2",
-      "label": "Bhuvan"
-    },
-    {
-      "from": "m2_s1",
-      "to": "conclusion",
-      "label": "Final share"
-    },
-    {
-      "from": "m2_s2",
-      "to": "conclusion",
-      "label": "Final share"
-    },
-    {
       "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_ratio",
-      "label": "Choose a solution method"
+      "label": "Method 1: Simplify the investment ratio"
     },
     {
-      "from": "goal_extraction",
-      "to": "m2_share",
-      "label": "Choose a solution method"
+      "from": "m1_ratio",
+      "to": "m1_s1",
+      "label": "Simplify the investment ratio"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Divide the profit into 4 parts"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m2_s1",
+      "label": "Prashanti's share"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Bhuvan's share"
+    },
+    {
+      "from": "m2_s2",
+      "to": "conclusion",
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
+      "to": "m2_fraction",
+      "label": "Path B: Fractions of the Profit"
+    },
+    {
+      "from": "m2_fraction",
+      "to": "m1_s1",
+      "label": "Simplify the investment ratio"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m2f_s1",
+      "label": "Prashanti's Fraction"
+    },
+    {
+      "from": "m2f_s1",
+      "to": "m2f_s2",
+      "label": "Bhuvan's Fraction"
+    },
+    {
+      "from": "m2f_s2",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

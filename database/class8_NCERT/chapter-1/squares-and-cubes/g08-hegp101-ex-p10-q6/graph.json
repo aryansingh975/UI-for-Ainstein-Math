@@ -2,16 +2,20 @@
   "graph_meta": {
     "graph_id": "sg-c3d4e5f6-a7b8-9012-cdef-ab3456789003",
     "problem_uuid": "g08-hegp101-ex-p10-q6",
-    "problem_text": "Find the smallest number by which 9408 must be multiplied so that the product is a perfect square. Also find the square root of that product.",
+    "problem_text": "Find the smallest number by which 9408 must be multiplied so that the product is a perfect square. Find the square root of the product.",
     "navigation_label": "Perfect Square from 9408",
-    "problem_context": {},
+    "problem_context": {
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 1 A Square and a Cube, Figure it Out Q6 (p. 10)"
+    },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Single-method solution graph: prime factorise 9408, identify unpaired prime factors, multiply by the missing factor to get a perfect square, then find the square root of the product.",
     "created": "2026-10-12",
     "total_methods": 1,
-    "total_nodes": 10,
-    "total_edges": 10
+    "total_nodes": 11,
+    "total_edges": 10,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -20,13 +24,11 @@
       "id": "start",
       "type": "start",
       "label": "Problem Statement",
-      "description": "Find the smallest multiplier for 9408 to make it a perfect square, and find the square root of the result.",
-      "prompt": "Find the smallest number by which 9408 must be multiplied so that the product is a perfect square. Also find the square root of that product. How would you begin?",
+      "description": "Find the smallest number by which 9408 must be multiplied so that the product is a perfect square. Find the square root of the product.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "A perfect square has all prime factors appearing an even number of times.",
-        "Start by finding the prime factorisation of 9408.",
-        "Divide 9408 by 2 repeatedly, then continue with the remaining odd number."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -66,6 +68,118 @@
         "Part 1: What is the smallest number to multiply 9408 by?",
         "Part 1: smallest multiplier. Part 2: √(9408 × multiplier)."
       ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the smallest multiplier?",
+      "accept": [],
+      "hints": [
+        "How can you break 9408 into primes?",
+        "Which prime factor does not come in a pair?",
+        "Once it is a perfect square, how do you find its square root?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "prime factorising 9408",
+          "keywords": [
+            "prime",
+            "factor",
+            "factorise",
+            "factorization",
+            "factorisation",
+            "divide by primes"
+          ],
+          "hints": [
+            "How can you break 9408 into primes?",
+            "Divide by 2 again and again, then by 3 and 7."
+          ],
+          "answer": "9408 = 2⁶ × 3 × 7²."
+        },
+        {
+          "id": "C2",
+          "idea": "finding the factor without a pair",
+          "keywords": [
+            "pair",
+            "unpaired",
+            "odd power",
+            "left over",
+            "not in a pair",
+            "single",
+            "alone"
+          ],
+          "hints": [
+            "Which prime factor does not come in a pair?",
+            "Look for a prime with an odd power."
+          ],
+          "answer": "3 is alone, so multiply by 3."
+        },
+        {
+          "id": "C3",
+          "idea": "taking the square root of the product",
+          "keywords": [
+            "square root",
+            "√",
+            "one from each pair",
+            "168",
+            "half the powers"
+          ],
+          "hints": [
+            "Once it is a perfect square, how do you find its square root?",
+            "Take one factor from each pair."
+          ],
+          "answer": "2³ × 3 × 7 = 168."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "prime",
+          "factor",
+          "pair"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "multiply by 2",
+            "× 2",
+            "add",
+            "divide by 3"
+          ],
+          "response": "Which prime is missing its partner? Multiplying by that prime completes the pair."
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the smallest multiplier?",
+      "retry_response": "Use that idea and try the plan again: how will you find the smallest multiplier?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "72 = 2³ × 3². Which prime is unpaired?",
+          "understanding": "2"
+        },
+        {
+          "id": "K2",
+          "question": "Write 9408 as a product of primes.",
+          "understanding": "2⁶ × 3 × 7²"
+        },
+        {
+          "id": "K3",
+          "question": "What is 2³ × 3 × 7?",
+          "understanding": "168"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write 9408 as a product of primes, find the prime without a pair, multiply by it, then take one factor from each pair.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "method1",
@@ -111,7 +225,7 @@
       "type": "step",
       "label": "Step 2: Identify Unpaired Factors",
       "description": "Find which prime factors have odd exponents (unpaired).",
-      "prompt": "Look at the exponents in 9408 = 2⁶ × 3¹ × 7². Which prime factor is unpaired (has an odd exponent)?",
+      "prompt": "Which prime factor does not come in a pair?",
       "accept": [
         "3",
         "3 is unpaired",
@@ -131,7 +245,7 @@
       "type": "step",
       "label": "Step 3: Find the Smallest Multiplier",
       "description": "Identify the smallest number needed to pair all factors.",
-      "prompt": "To make all exponents even, what is the smallest number you must multiply 9408 by?",
+      "prompt": "What is the smallest number to multiply by?",
       "accept": [
         "3",
         "multiply by 3",
@@ -150,7 +264,7 @@
       "type": "step",
       "label": "Step 4: Find the Product",
       "description": "Multiply 9408 by 3 and express the product as a perfect square.",
-      "prompt": "Calculate 9408 × 3. What is the result, and how can you express it as a perfect square?",
+      "prompt": "What is the product?",
       "accept": [
         "28224",
         "9408 × 3 = 28224",
@@ -170,7 +284,7 @@
       "type": "step",
       "label": "Step 5: Find the Square Root of the Product",
       "description": "Take the square root of 28224.",
-      "prompt": "Find √28224. Use the factorisation 28224 = 2⁶ × 3² × 7².",
+      "prompt": "What is the square root of the product?",
       "accept": [
         "168",
         "√28224 = 168",
@@ -208,43 +322,53 @@
   "edges": [
     {
       "from": "start",
-      "to": "given_extraction"
+      "to": "given_extraction",
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
-      "to": "goal_extraction"
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
-      "to": "method1"
+      "to": "method_choice",
+      "label": "Describe the Plan"
     },
     {
-      "from": "start",
-      "to": "method1"
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Method 1: Prime Factorisation & Pairing"
     },
     {
       "from": "method1",
-      "to": "m1_step1"
+      "to": "m1_step1",
+      "label": "Step 1: Prime Factorise 9408"
     },
     {
       "from": "m1_step1",
-      "to": "m1_step2"
+      "to": "m1_step2",
+      "label": "Step 2: Identify Unpaired Factors"
     },
     {
       "from": "m1_step2",
-      "to": "m1_step3"
+      "to": "m1_step3",
+      "label": "Step 3: Find the Smallest Multiplier"
     },
     {
       "from": "m1_step3",
-      "to": "m1_step4"
+      "to": "m1_step4",
+      "label": "Step 4: Find the Product"
     },
     {
       "from": "m1_step4",
-      "to": "m1_step5"
+      "to": "m1_step5",
+      "label": "Step 5: Find the Square Root of the Product"
     },
     {
       "from": "m1_step5",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

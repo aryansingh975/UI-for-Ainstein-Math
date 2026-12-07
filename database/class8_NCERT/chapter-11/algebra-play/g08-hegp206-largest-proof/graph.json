@@ -1,0 +1,310 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-largest-proof",
+    "problem_uuid": "g08-hegp206-largest-proof",
+    "problem_text": "Suppose p, q and r are three digits such that p < q < r. Using each digit once in [ ][ ] × [ ], show using algebra that the largest product is qp × r: the largest digit is the multiplier and the other two are in decreasing order.",
+    "solver_key": "P2 6.5-2",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "In each pair the larger tens digit wins; rp × q − rq × p = 10r(q − p) > 0; qp × r − rp × q = p(r − q) > 0; so qp × r is largest.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.5 The Largest Product (p. 143)"
+    },
+    "navigation_label": "Largest Product: Prove qp × r",
+    "total_methods": 1,
+    "identity_vars": [
+      "p",
+      "q",
+      "r"
+    ],
+    "digit_numbers": {
+      "qp": "10*q + p",
+      "rp": "10*r + p",
+      "rq": "10*r + q"
+    },
+    "total_nodes": 8,
+    "total_edges": 7
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Suppose p, q and r are three digits such that p < q < r. Using each digit once in [ ][ ] × [ ], show using algebra that the largest product is qp × r: the largest digit is the multiplier and the other two are in decreasing order.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Three digits p < q < r, used once each in [ ][ ] × [ ].",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "three digits p < q < r",
+        "p < q < r in [ ][ ] × [ ]"
+      ],
+      "hints": [
+        "What do we know about p, q and r?",
+        "Which is the smallest, which the largest?",
+        "Three digits with p < q < r"
+      ],
+      "optional": false,
+      "keywords": [
+        "p",
+        "r"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "Show that qp × r is the largest product.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "show qp × r is the largest",
+        "prove the largest product is qp × r"
+      ],
+      "hints": [
+        "Read the question.",
+        "Which product must we show is largest?",
+        "Show that qp × r is the largest"
+      ],
+      "optional": false,
+      "keywords": [
+        "qp|largest"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you show qp × r is the largest?",
+      "accept": [],
+      "hints": [
+        "How can you cut down the six products?",
+        "How do you write the 2-digit number qp with letters?",
+        "How can algebra show one product is bigger?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "grouping by the multiplier",
+          "keywords": [
+            "group",
+            "pairs",
+            "same multiplier",
+            "tens digit",
+            "larger tens"
+          ],
+          "hints": [
+            "How can you cut down the six products?",
+            "Pair products with the same multiplier: which of each pair is bigger?"
+          ],
+          "answer": "Group by multiplier; in each pair the larger tens digit wins."
+        },
+        {
+          "id": "C2",
+          "idea": "writing the numbers with place value",
+          "keywords": [
+            "place value",
+            "10q + p",
+            "10r",
+            "expand",
+            "10 ×",
+            "letters"
+          ],
+          "hints": [
+            "How do you write the 2-digit number qp with letters?",
+            "qp = 10q + p."
+          ],
+          "answer": "Write each 2-digit number as 10 × tens + ones."
+        },
+        {
+          "id": "C3",
+          "idea": "subtracting to compare",
+          "keywords": [
+            "subtract",
+            "difference",
+            "minus",
+            "compare",
+            "bigger than"
+          ],
+          "hints": [
+            "How can algebra show one product is bigger?",
+            "Look at the difference of two products: is it positive?"
+          ],
+          "answer": "Subtract two products and show the difference is positive."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "group",
+          "subtract",
+          "difference"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "try examples",
+            "try some digits",
+            "check with numbers",
+            "try 2, 3, 5"
+          ],
+          "response": "Examples show it for those digits. How can algebra show it for every p < q < r?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you show qp × r is the largest?",
+      "retry_response": "Use that idea and try the plan again: how will you show qp × r is the largest?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Write the 2-digit number qp using q and p.",
+          "understanding": "10q + p"
+        },
+        {
+          "id": "K2",
+          "question": "If q > p, is 10r(q − p) positive?",
+          "understanding": "Yes"
+        },
+        {
+          "id": "K3",
+          "question": "Expand (10q + p) × r.",
+          "understanding": "10qr + pr"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: in each pair keep the larger tens digit, then subtract the remaining products to compare them.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Compare by Subtracting",
+      "description": "rp × q − rq × p = 10r(q − p); qp × r − rp × q = p(r − q).",
+      "prompt": "Compare the products by subtracting.",
+      "accept": [
+        "Compare the products by subtracting."
+      ],
+      "hints": [],
+      "jev_description": "Algebra: rp × q − rq × p = 10r(q − p) > 0; qp × r − rp × q = p(r − q) > 0; largest qp × r."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Compare rp × q and rq × p",
+      "description": "rp × q − rq × p = (10r + p)q − (10r + q)p = 10r(q − p)",
+      "prompt": "Show that rp × q is bigger than rq × p.",
+      "accept": [
+        "rp × q - rq × p = 10r(q - p)"
+      ],
+      "hints": [
+        "Write rp and rq with place value.",
+        "(10r + p)q − (10r + q)p = ?",
+        "10r(q − p), positive since q > p"
+      ],
+      "identity_step": {
+        "value": "10*r*(q - p)"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Compare qp × r and rp × q",
+      "description": "qp × r − rp × q = (10q + p)r − (10r + p)q = p(r − q)",
+      "prompt": "Now show that qp × r is bigger than rp × q.",
+      "accept": [
+        "qp × r - rp × q = p(r - q)"
+      ],
+      "hints": [
+        "Write qp and rp with place value.",
+        "(10q + p)r − (10r + p)q = ?",
+        "p(r − q), positive since r > q"
+      ],
+      "identity_step": {
+        "value": "p*(r - q)"
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "qp × r is the largest: the largest digit is the multiplier and the other two are in decreasing order.",
+      "prompt": "So which product is the largest, and why?",
+      "accept": [
+        "qp × r is the largest",
+        "the largest product is qp × r",
+        "largest digit as the multiplier, the other two in decreasing order"
+      ],
+      "hints": [
+        "Look at the two differences you found.",
+        "Both are positive.",
+        "qp × r is the largest"
+      ],
+      "keywords": [
+        "qp|largest digit"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Compare by Subtracting"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Compare rp × q and rq × p"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Compare qp × r and rp × q"
+    },
+    {
+      "from": "m1_s2",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

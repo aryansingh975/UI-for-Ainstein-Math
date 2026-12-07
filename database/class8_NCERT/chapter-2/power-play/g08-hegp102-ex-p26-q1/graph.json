@@ -2,20 +2,35 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp102-ex-p26-q1",
     "problem_uuid": "g08-hegp102-ex-p26-q1",
-    "problem_text": "Find units digit in 2²²⁴ ÷ 4³².",
+    "problem_text": "Find out the units digit in the value of 2²²⁴ ÷ 4³². [Hint: 4 = 2²]",
     "navigation_label": "Units Digit of 2²²⁴ ÷ 4³²",
-    "problem_context": {},
+    "problem_context": {
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 2 Power Play, Figure it Out Q1 (p. 26)"
+    },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Find the units digit of 2²²⁴ ÷ 4³² using patterns in powers of 2.",
     "created": "2026-10-12",
     "total_methods": 1,
-    "total_nodes": 7,
-    "total_edges": 7
+    "total_nodes": 10,
+    "total_edges": 9,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Find out the units digit in the value of 2²²⁴ ÷ 4³². [Hint: 4 = 2²]",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
     {
       "id": "given_extraction",
       "type": "extraction",
@@ -49,24 +64,122 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Find units digit in 2²²⁴ ÷ 4³².",
-      "prompt": "How would you begin finding the units digit of 2²²⁴ ÷ 4³²?",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the units digit?",
       "accept": [],
       "hints": [
-        "First, simplify the expression using laws of exponents.",
-        "Notice that 4 = 2², so 4³² = (2²)³² = 2⁶⁴.",
-        "Then 2²²⁴ ÷ 2⁶⁴ = 2²²⁴⁻⁶⁴ = 2¹⁶⁰."
-      ]
+        "Can you write 4³² with base 2?",
+        "What is 2²²⁴ ÷ 2⁶⁴?",
+        "What pattern do the units digits of powers of 2 follow?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing 4³² as a power of 2",
+          "keywords": [
+            "4 = 2²",
+            "4 = 2^2",
+            "2^64",
+            "2⁶⁴",
+            "power of 2",
+            "same base"
+          ],
+          "hints": [
+            "Can you write 4³² with base 2?",
+            "Use the hint: 4 = 2²."
+          ],
+          "answer": "4³² = 2⁶⁴."
+        },
+        {
+          "id": "C2",
+          "idea": "dividing the powers",
+          "keywords": [
+            "subtract",
+            "224 - 64",
+            "2^160",
+            "2¹⁶⁰",
+            "quotient rule",
+            "divide"
+          ],
+          "hints": [
+            "What is 2²²⁴ ÷ 2⁶⁴?",
+            "Subtract the exponents."
+          ],
+          "answer": "2¹⁶⁰."
+        },
+        {
+          "id": "C3",
+          "idea": "using the pattern of units digits",
+          "keywords": [
+            "pattern",
+            "2, 4, 8, 6",
+            "repeat",
+            "cycle",
+            "every 4",
+            "units digit"
+          ],
+          "hints": [
+            "What pattern do the units digits of powers of 2 follow?",
+            "2, 4, 8, 6, then it repeats."
+          ],
+          "answer": "160 is a multiple of 4, so the units digit is 6."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "pattern",
+          "power of 2"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "224 ÷ 32",
+            "7",
+            "2^7",
+            "divide the exponents"
+          ],
+          "response": "The bases are different (2 and 4). Can you make them the same first?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the units digit?",
+      "retry_response": "Use that idea and try the plan again: how will you find the units digit?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 4³ as a power of 2?",
+          "understanding": "2⁶"
+        },
+        {
+          "id": "K2",
+          "question": "What is 2²²⁴ ÷ 2⁶⁴?",
+          "understanding": "2¹⁶⁰"
+        },
+        {
+          "id": "K3",
+          "question": "What is the units digit of 2⁴, 2⁸, 2¹²?",
+          "understanding": "6"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write 4³² = 2⁶⁴, divide to get 2¹⁶⁰, and use the repeating pattern of units digits.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "method1",
       "type": "method",
       "label": "Method 1: Pattern of Units Digits",
       "description": "Find the pattern in units digits of powers of 2 and use it for 2¹⁶⁰.",
-      "prompt": "What is the repeating pattern in the units digits of powers of 2?",
+      "prompt": "Make the bases the same, then look at the pattern of units digits.",
       "accept": [
         "2, 4, 8, 6",
         "the cycle is 2, 4, 8, 6",
@@ -79,11 +192,43 @@
       ]
     },
     {
+      "id": "m1_s_a",
+      "type": "step",
+      "label": "Write 4³² as a Power of 2",
+      "description": "4³² = (2²)³² = 2⁶⁴",
+      "prompt": "Write 4³² as a power of 2.",
+      "accept": [
+        "4³² = (2²)³² = 2⁶⁴",
+        "2^64"
+      ],
+      "hints": [
+        "Use 4 = 2².",
+        "(2²)³² = 2^(2 × 32).",
+        "2⁶⁴"
+      ]
+    },
+    {
+      "id": "m1_s_b",
+      "type": "step",
+      "label": "Divide the Powers",
+      "description": "2²²⁴ ÷ 2⁶⁴ = 2¹⁶⁰",
+      "prompt": "What is 2²²⁴ ÷ 2⁶⁴?",
+      "accept": [
+        "2²²⁴ ÷ 2⁶⁴ = 2¹⁶⁰",
+        "2^160"
+      ],
+      "hints": [
+        "Same base: subtract the exponents.",
+        "224 − 64 = ?",
+        "2¹⁶⁰"
+      ]
+    },
+    {
       "id": "m1_step1",
       "type": "step",
       "label": "Find the Remainder",
       "description": "Find where 160 falls in the 4-number cycle by computing 160 mod 4.",
-      "prompt": "What is the remainder when 160 is divided by 4?",
+      "prompt": "Where does 2¹⁶⁰ fall in the repeating pattern of units digits (2, 4, 8, 6)?",
       "accept": [
         "0",
         "160 ÷ 4 = 40 remainder 0",
@@ -100,7 +245,7 @@
       "type": "step",
       "label": "Map Remainder to Units Digit",
       "description": "A remainder of 0 corresponds to the last digit in the cycle (6).",
-      "prompt": "If the remainder is 0, what is the units digit of 2¹⁶⁰?",
+      "prompt": "So what is the units digit of 2¹⁶⁰?",
       "accept": [
         "6",
         "units digit is 6",
@@ -130,24 +275,50 @@
     }
   ],
   "edges": [
-    { "from": "start", "to": "method1" },
-    { "from": "method1", "to": "m1_step1" },
-    { "from": "m1_step1", "to": "m1_step2" },
-    { "from": "m1_step2", "to": "conclusion" },
     {
       "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify the Given Expression"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "method1",
-      "label": "Choose a solution method"
+      "label": "Method 1: Pattern of Units Digits"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s_a",
+      "label": "Write 4³² as a Power of 2"
+    },
+    {
+      "from": "m1_s_a",
+      "to": "m1_s_b",
+      "label": "Divide the Powers"
+    },
+    {
+      "from": "m1_s_b",
+      "to": "m1_step1",
+      "label": "Find the Remainder"
+    },
+    {
+      "from": "m1_step1",
+      "to": "m1_step2",
+      "label": "Map Remainder to Units Digit"
+    },
+    {
+      "from": "m1_step2",
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

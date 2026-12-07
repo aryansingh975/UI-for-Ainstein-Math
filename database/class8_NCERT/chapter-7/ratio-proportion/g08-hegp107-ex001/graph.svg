@@ -1,153 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1280" width="100%" height="100%">
-  <defs>
-    <style>
-      text { font-family: 'Segoe UI', Arial, sans-serif; }
-      .title { font-size: 22px; font-weight: 700; fill: #f1f5f9; }
-      .subtitle { font-size: 13px; fill: #94a3b8; }
-      .method { font-size: 15px; font-weight: 700; fill: #e2e8f0; }
-      .step { font-size: 13px; font-weight: 600; fill: #e2e8f0; }
-      .detail { font-size: 11px; fill: #aab6c5; }
-      .connector { fill: none; stroke: #38bdf8; stroke-width: 2; marker-end: url(#arrow); }
-      .success { fill: none; stroke: #34d399; stroke-width: 2.5; marker-end: url(#arrow-green); }
-      .method-box { fill: #1e1b4b; stroke: #818cf8; stroke-width: 1.5; rx: 8; }
-      .step-box { fill: #1e293b; stroke: #38bdf8; stroke-width: 1.2; rx: 7; }
-      .shared-box { fill: #123b36; stroke: #34d399; stroke-width: 2; rx: 10; }
-      .conclusion-box { fill: #064e3b; stroke: #34d399; stroke-width: 2.5; rx: 10; }
-    </style>
-    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#38bdf8"/>
-    </marker>
-    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-      <path d="M0 0 L10 5 L0 10 z" fill="#34d399"/>
-    </marker>
-  </defs>
-
-  <rect width="1600" height="1280" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
-  <text x="800" y="38" text-anchor="middle" class="title">SOLUTION GRAPH — g08-hegp107-ex001</text>
-  <text x="800" y="62" text-anchor="middle" class="subtitle">Are the ratios 3 : 4 and 72 : 96 proportional?</text>
-
-  <rect x="600" y="78" width="400" height="66" class="method-box"/>
-  <text x="800" y="105" text-anchor="middle" class="method">START</text>
-  <text x="800" y="126" text-anchor="middle" class="detail">Choose a valid method</text>
-
-  <path d="M800 144 V160 H210 M800 160 H1560" fill="none" stroke="#38bdf8" stroke-width="2"/>
-  <path d="M210 160 V190 M590 160 V190 M970 160 V190 M1390 160 V190" class="connector"/>
-  <path d="M1560 160 V744 H210 M1560 744 H590 M1560 744 H970 M1560 744 H1390" fill="none" stroke="#38bdf8" stroke-width="2"/>
-  <path d="M210 744 V770 M590 744 V770 M970 744 V770 M1390 744 V770" class="connector"/>
-
-  <!-- Shared-comparison methods, ordered M1-M4 -->
-  <rect x="40" y="190" width="340" height="50" class="method-box"/>
-  <text x="210" y="221" text-anchor="middle" class="method">M1 · Simplification (HCF)</text>
-  <rect x="55" y="265" width="310" height="45" class="step-box"/>
-  <text x="210" y="284" text-anchor="middle" class="step">Find HCF: 24</text>
-  <text x="210" y="300" text-anchor="middle" class="detail">HCF of 72 and 96</text>
-  <path d="M210 310 V325" class="connector"/>
-  <rect x="55" y="325" width="310" height="45" class="step-box"/>
-  <text x="210" y="344" text-anchor="middle" class="step">Divide both terms by 24</text>
-  <text x="210" y="360" text-anchor="middle" class="detail">72:96 becomes 3:4</text>
-  <path d="M210 370 V385" class="connector"/>
-  <rect x="55" y="385" width="310" height="45" class="step-box"/>
-  <text x="210" y="413" text-anchor="middle" class="step">Reduced ratio: 3:4</text>
-  <path d="M210 430 C275 470 400 500 500 530" class="success"/>
-
-  <rect x="420" y="190" width="340" height="50" class="method-box"/>
-  <text x="590" y="221" text-anchor="middle" class="method">M2 · Fraction Simplification</text>
-  <rect x="435" y="265" width="310" height="45" class="step-box"/>
-  <text x="590" y="293" text-anchor="middle" class="step">Write 72:96 as 72/96</text>
-  <path d="M590 310 V325" class="connector"/>
-  <rect x="435" y="325" width="310" height="45" class="step-box"/>
-  <text x="590" y="353" text-anchor="middle" class="step">Simplify to 3/4</text>
-  <path d="M590 370 C620 425 680 470 730 500" class="success"/>
-
-  <rect x="800" y="190" width="340" height="50" class="method-box"/>
-  <text x="970" y="221" text-anchor="middle" class="method">M3 · Prime Factorization</text>
-  <rect x="815" y="265" width="145" height="48" class="step-box"/>
-  <text x="887" y="285" text-anchor="middle" class="step">Factorize 72</text>
-  <text x="887" y="301" text-anchor="middle" class="detail">2^3 × 3^2</text>
-  <rect x="980" y="265" width="145" height="48" class="step-box"/>
-  <text x="1052" y="285" text-anchor="middle" class="step">Factorize 96</text>
-  <text x="1052" y="301" text-anchor="middle" class="detail">2^5 × 3</text>
-  <path d="M887 313 L970 330 M1052 313 L970 330" class="connector"/>
-  <rect x="815" y="330" width="310" height="45" class="step-box"/>
-  <text x="970" y="358" text-anchor="middle" class="step">Cancel common factors</text>
-  <path d="M970 375 V390" class="connector"/>
-  <rect x="815" y="390" width="310" height="45" class="step-box"/>
-  <text x="970" y="418" text-anchor="middle" class="step">Reduced ratio: 3/4</text>
-  <path d="M970 435 C965 465 930 485 900 500" class="success"/>
-
-  <rect x="1180" y="190" width="340" height="50" class="method-box"/>
-  <text x="1350" y="221" text-anchor="middle" class="method">M4 · Step-by-Step Reduction</text>
-  <rect x="1195" y="260" width="310" height="38" class="step-box"/>
-  <text x="1350" y="284" text-anchor="middle" class="step">72:96 → 36:48</text>
-  <path d="M1350 298 V305" class="connector"/>
-  <rect x="1195" y="305" width="310" height="38" class="step-box"/>
-  <text x="1350" y="329" text-anchor="middle" class="step">36:48 → 18:24</text>
-  <path d="M1350 343 V350" class="connector"/>
-  <rect x="1195" y="350" width="310" height="38" class="step-box"/>
-  <text x="1350" y="374" text-anchor="middle" class="step">18:24 → 9:12</text>
-  <path d="M1350 388 V395" class="connector"/>
-  <rect x="1195" y="395" width="310" height="38" class="step-box"/>
-  <text x="1350" y="419" text-anchor="middle" class="step">9:12 → 3:4</text>
-  <path d="M1350 433 C1285 470 1160 500 1100 530" class="success"/>
-
-  <rect x="500" y="500" width="600" height="70" class="shared-box"/>
-  <text x="800" y="529" text-anchor="middle" class="method">SHARED COMPARISON</text>
-  <text x="800" y="551" text-anchor="middle" class="detail">Does the result match the original ratio 3:4?</text>
-  <path d="M800 570 V610 H20 V1080 H800 V1160" class="success"/>
-
-  <!-- Remaining methods, ordered M5-M8 -->
-  <rect x="40" y="770" width="340" height="50" class="method-box"/>
-  <text x="210" y="801" text-anchor="middle" class="method">M5 · Cross Multiplication</text>
-  <rect x="55" y="840" width="310" height="42" class="step-box"/>
-  <text x="210" y="866" text-anchor="middle" class="step">Set up 3×96 and 4×72</text>
-  <rect x="55" y="895" width="145" height="42" class="step-box"/>
-  <text x="127" y="921" text-anchor="middle" class="step">3×96 = 288</text>
-  <rect x="220" y="895" width="145" height="42" class="step-box"/>
-  <text x="292" y="921" text-anchor="middle" class="step">4×72 = 288</text>
-  <path d="M127 937 L210 950 M292 937 L210 950" class="connector"/>
-  <rect x="55" y="950" width="310" height="42" class="step-box"/>
-  <text x="210" y="976" text-anchor="middle" class="step">Compare the products</text>
-  <path d="M210 992 V1080" class="success"/>
-
-  <rect x="420" y="770" width="340" height="50" class="method-box"/>
-  <text x="590" y="801" text-anchor="middle" class="method">M6 · Scaling</text>
-  <rect x="435" y="840" width="310" height="42" class="step-box"/>
-  <text x="590" y="866" text-anchor="middle" class="step">Find scale factor: 24</text>
-  <path d="M590 882 V895" class="connector"/>
-  <rect x="435" y="895" width="310" height="42" class="step-box"/>
-  <text x="590" y="921" text-anchor="middle" class="step">Verify 4×24 = 96</text>
-  <path d="M590 937 V950" class="connector"/>
-  <rect x="435" y="950" width="310" height="42" class="step-box"/>
-  <text x="590" y="976" text-anchor="middle" class="step">Both terms scale by 24</text>
-  <path d="M590 992 V1080" class="success"/>
-
-  <rect x="800" y="770" width="340" height="50" class="method-box"/>
-  <text x="970" y="801" text-anchor="middle" class="method">M7 · Decimal Comparison</text>
-  <rect x="815" y="840" width="145" height="42" class="step-box"/>
-  <text x="887" y="866" text-anchor="middle" class="step">3÷4 = 0.75</text>
-  <rect x="980" y="840" width="145" height="42" class="step-box"/>
-  <text x="1052" y="866" text-anchor="middle" class="step">72÷96 = 0.75</text>
-  <path d="M887 882 L970 900 M1052 882 L970 900" class="connector"/>
-  <rect x="815" y="900" width="310" height="42" class="step-box"/>
-  <text x="970" y="926" text-anchor="middle" class="step">Compare decimal values</text>
-  <path d="M970 942 V1080" class="success"/>
-
-  <rect x="1180" y="770" width="340" height="50" class="method-box"/>
-  <text x="1350" y="801" text-anchor="middle" class="method">M8 · Equivalent Fraction</text>
-  <rect x="1195" y="840" width="310" height="42" class="step-box"/>
-  <text x="1350" y="866" text-anchor="middle" class="step">Multiply 3:4 by 24</text>
-  <path d="M1350 882 V895" class="connector"/>
-  <rect x="1195" y="895" width="310" height="42" class="step-box"/>
-  <text x="1350" y="921" text-anchor="middle" class="step">Get 72:96</text>
-  <path d="M1350 937 V950" class="connector"/>
-  <rect x="1195" y="950" width="310" height="42" class="step-box"/>
-  <text x="1350" y="976" text-anchor="middle" class="step">Recognize equivalent ratios</text>
-  <path d="M1350 992 V1080" class="success"/>
-
-  <path d="M210 1080 H1350 M800 1080 V1160" fill="none" stroke="#34d399" stroke-width="2.5"/>
-
-  <rect x="600" y="1160" width="400" height="70" class="conclusion-box"/>
-  <text x="800" y="1191" text-anchor="middle" class="method">CONCLUSION</text>
-  <text x="800" y="1213" text-anchor="middle" class="detail">3:4 and 72:96 are proportional</text>
-  <text x="800" y="1255" text-anchor="middle" class="detail">8 methods · 35 nodes · 44 edges</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- g08-hegp107-ex001: generated from graph.json -->
+<svg width="1144pt" height="868pt" viewBox="0 0 1144 868" xmlns="http://www.w3.org/2000/svg">
+<title>Ratios 3:4 and 72:96</title>
+<rect width="100%" height="100%" fill="#111827"/>
+<defs><marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker><marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker></defs>
+<g class="edge"><title>start-&gt;given_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,64.0 C572.0,83.0 572.0,83.0 572.0,102.0"/></g>
+<g class="edge"><title>given_extraction-&gt;goal_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,142.0 C572.0,161.0 572.0,161.0 572.0,180.0"/></g>
+<g class="edge"><title>goal_extraction-&gt;method_choice</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,220.0 C572.0,239.0 572.0,239.0 572.0,258.0"/></g>
+<g class="edge"><title>method_choice-&gt;m1_simplify</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 80.0,317.0 80.0,336.0"/></g>
+<g class="edge"><title>m1_simplify-&gt;m1_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M80.0,376.0 C80.0,395.0 80.0,395.0 80.0,414.0"/></g>
+<g class="edge"><title>m1_s1-&gt;m1_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M80.0,454.0 C80.0,473.0 80.0,473.0 80.0,492.0"/></g>
+<g class="edge"><title>m1_s2-&gt;m1_s3</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M80.0,532.0 C80.0,551.0 80.0,551.0 80.0,570.0"/></g>
+<g class="edge"><title>m1_s3-&gt;shared_ratio_comparison</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M80.0,610.0 C80.0,668.0 572.0,668.0 572.0,726.0"/></g>
+<g class="edge"><title>method_choice-&gt;m2_fraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 220.6,317.0 220.6,336.0"/></g>
+<g class="edge"><title>m2_fraction-&gt;m2_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M220.6,376.0 C220.6,395.0 220.6,395.0 220.6,414.0"/></g>
+<g class="edge"><title>m2_s1-&gt;m2_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M220.6,454.0 C220.6,473.0 220.6,473.0 220.6,492.0"/></g>
+<g class="edge"><title>m2_s2-&gt;shared_ratio_comparison</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M220.6,532.0 C220.6,629.0 572.0,629.0 572.0,726.0"/></g>
+<g class="edge"><title>method_choice-&gt;m3_prime</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 361.1,317.0 361.1,336.0"/></g>
+<g class="edge"><title>m3_prime-&gt;m3_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M361.1,376.0 C361.1,395.0 361.1,395.0 361.1,414.0"/></g>
+<g class="edge"><title>m3_s1-&gt;m3_s3</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M361.1,454.0 C361.1,473.0 361.1,473.0 361.1,492.0"/></g>
+<g class="edge"><title>method_choice-&gt;m4_reduce</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 501.7,317.0 501.7,336.0"/></g>
+<g class="edge"><title>m4_reduce-&gt;m4_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M501.7,376.0 C501.7,395.0 501.7,395.0 501.7,414.0"/></g>
+<g class="edge"><title>m4_s1-&gt;m4_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M501.7,454.0 C501.7,473.0 501.7,473.0 501.7,492.0"/></g>
+<g class="edge"><title>m4_s2-&gt;m4_s3</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M501.7,532.0 C501.7,551.0 501.7,551.0 501.7,570.0"/></g>
+<g class="edge"><title>m4_s3-&gt;m4_s4</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M501.7,610.0 C501.7,629.0 501.7,629.0 501.7,648.0"/></g>
+<g class="edge"><title>m4_s4-&gt;shared_ratio_comparison</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M501.7,688.0 C501.7,707.0 572.0,707.0 572.0,726.0"/></g>
+<g class="edge"><title>method_choice-&gt;m5_cross_multiply</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 642.3,317.0 642.3,336.0"/></g>
+<g class="edge"><title>m5_cross_multiply-&gt;m5_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M642.3,376.0 C642.3,395.0 642.3,395.0 642.3,414.0"/></g>
+<g class="edge"><title>m5_s1-&gt;m5_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M642.3,454.0 C642.3,473.0 642.3,473.0 642.3,492.0"/></g>
+<g class="edge"><title>m5_s2-&gt;m5_s4</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M642.3,532.0 C642.3,551.0 642.3,551.0 642.3,570.0"/></g>
+<g class="edge"><title>method_choice-&gt;m6_scale</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 782.9,317.0 782.9,336.0"/></g>
+<g class="edge"><title>m6_scale-&gt;m6_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M782.9,376.0 C782.9,395.0 782.9,395.0 782.9,414.0"/></g>
+<g class="edge"><title>m6_s1-&gt;m6_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M782.9,454.0 C782.9,473.0 782.9,473.0 782.9,492.0"/></g>
+<g class="edge"><title>m6_s2-&gt;m6_s3</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M782.9,532.0 C782.9,551.0 782.9,551.0 782.9,570.0"/></g>
+<g class="edge"><title>m6_s3-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M782.9,610.0 C782.9,707.0 572.0,707.0 572.0,804.0"/></g>
+<g class="edge"><title>method_choice-&gt;m7_decimal</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 923.4,317.0 923.4,336.0"/></g>
+<g class="edge"><title>m7_decimal-&gt;m7_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M923.4,376.0 C923.4,395.0 923.4,395.0 923.4,414.0"/></g>
+<g class="edge"><title>m7_s1-&gt;m7_s3</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M923.4,454.0 C923.4,473.0 923.4,473.0 923.4,492.0"/></g>
+<g class="edge"><title>method_choice-&gt;m8_equivalent</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 1064.0,317.0 1064.0,336.0"/></g>
+<g class="edge"><title>m8_equivalent-&gt;m8_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M1064.0,376.0 C1064.0,395.0 1064.0,395.0 1064.0,414.0"/></g>
+<g class="edge"><title>m8_s1-&gt;m8_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M1064.0,454.0 C1064.0,473.0 1064.0,473.0 1064.0,492.0"/></g>
+<g class="edge"><title>m8_s2-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M1064.0,532.0 C1064.0,668.0 572.0,668.0 572.0,804.0"/></g>
+<g class="edge"><title>shared_ratio_comparison-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M572.0,766.0 C572.0,785.0 572.0,785.0 572.0,804.0"/></g>
+<g class="edge"><title>m5_s4-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M642.3,610.0 C642.3,707.0 572.0,707.0 572.0,804.0"/></g>
+<g class="edge"><title>m7_s3-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M923.4,532.0 C923.4,668.0 572.0,668.0 572.0,804.0"/></g>
+<g class="edge"><title>m3_s3-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M361.1,532.0 C361.1,668.0 572.0,668.0 572.0,804.0"/></g>
+<g class="node"><title>given_extraction</title><rect x="491.3" y="104.0" width="161.4" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="121.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Identify the Ratios</text><text text-anchor="middle" x="572.0" y="136.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">3:4 and 72:96</text></g>
+<g class="node"><title>goal_extraction</title><rect x="450.0" y="182.0" width="244.0" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="199.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Identify the Goal</text><text text-anchor="middle" x="572.0" y="214.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">whether the ratios are proportional</text></g>
+<g class="node"><title>method_choice</title><rect x="408.4" y="260.0" width="327.2" height="40" rx="6" fill="#1e1b4b" stroke="#f472b6" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="277.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Describe the Plan</text><text text-anchor="middle" x="572.0" y="292.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Describe the plan to solve. A correct plan needs</text></g>
+<g class="node"><title>m1_simplify</title><rect x="24.5" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="80.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 1: Simplification (HCF)</text><text text-anchor="middle" x="80.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">simplif</text></g>
+<g class="node"><title>m1_s1</title><rect x="24.5" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="80.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Find HCF of 72 and 96</text><text text-anchor="middle" x="80.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Determine the…</text></g>
+<g class="node"><title>m1_s2</title><rect x="24.5" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="80.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Divide both terms by HCF</text><text text-anchor="middle" x="80.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Divide 72 and…</text></g>
+<g class="node"><title>m1_s3</title><rect x="24.5" y="572.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="80.0" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Simplified ratio is 3 : 4</text><text text-anchor="middle" x="80.0" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">72 : 96 simpl…</text></g>
+<g class="node"><title>m2_fraction</title><rect x="165.1" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="220.6" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 2: Fraction Simplification</text><text text-anchor="middle" x="220.6" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">fraction</text></g>
+<g class="node"><title>m2_s1</title><rect x="165.1" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="220.6" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Write as fraction</text><text text-anchor="middle" x="220.6" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">72 : 96 can b…</text></g>
+<g class="node"><title>m2_s2</title><rect x="165.1" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="220.6" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Simplify the fraction</text><text text-anchor="middle" x="220.6" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">72/96 simplif…</text></g>
+<g class="node"><title>m3_prime</title><rect x="305.6" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="361.1" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 3: Prime Factorization</text><text text-anchor="middle" x="361.1" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">prime</text></g>
+<g class="node"><title>m3_s1</title><rect x="305.6" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="361.1" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Prime factorize 72</text><text text-anchor="middle" x="361.1" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">72 = 2³ × 3²</text></g>
+<g class="node"><title>m4_reduce</title><rect x="446.2" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="501.7" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 4: Step-by-Step Reduction</text><text text-anchor="middle" x="501.7" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">reduce step b…</text></g>
+<g class="node"><title>m4_s1</title><rect x="446.2" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="501.7" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Divide by 2: 72 : 96 → 36 : 48</text><text text-anchor="middle" x="501.7" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">72 ÷ 2 = 36 a…</text></g>
+<g class="node"><title>m4_s2</title><rect x="446.2" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="501.7" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Divide by 2: 36 : 48 → 18 : 24</text><text text-anchor="middle" x="501.7" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">36 ÷ 2 = 18 a…</text></g>
+<g class="node"><title>m4_s3</title><rect x="446.2" y="572.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="501.7" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Divide by 2: 18 : 24 → 9 : 12</text><text text-anchor="middle" x="501.7" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">18 ÷ 2 = 9 an…</text></g>
+<g class="node"><title>m4_s4</title><rect x="446.2" y="650.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="501.7" y="667.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Divide by 3: 9 : 12 → 3 : 4</text><text text-anchor="middle" x="501.7" y="682.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">9 ÷ 3 = 3 and…</text></g>
+<g class="node"><title>m5_cross_multiply</title><rect x="586.8" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="642.3" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 5: Cross Multiplication</text><text text-anchor="middle" x="642.3" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">cross multiply</text></g>
+<g class="node"><title>m5_s1</title><rect x="586.8" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="642.3" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Set up cross multiplication</text><text text-anchor="middle" x="642.3" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Set up the pr…</text></g>
+<g class="node"><title>m5_s2</title><rect x="586.8" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="642.3" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Compute 3 × 96</text><text text-anchor="middle" x="642.3" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Calculate the…</text></g>
+<g class="node"><title>m6_scale</title><rect x="727.4" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="782.9" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 6: Scaling</text><text text-anchor="middle" x="782.9" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">scale</text></g>
+<g class="node"><title>m6_s1</title><rect x="727.4" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="782.9" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Find scaling factor for first term</text><text text-anchor="middle" x="782.9" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Determine the…</text></g>
+<g class="node"><title>m6_s2</title><rect x="727.4" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="782.9" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Verify scaling factor for second term</text><text text-anchor="middle" x="782.9" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Check if 4 ×…</text></g>
+<g class="node"><title>m6_s3</title><rect x="727.4" y="572.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="782.9" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Both terms scale by same factor</text><text text-anchor="middle" x="782.9" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Since 3 × 24…</text></g>
+<g class="node"><title>m7_decimal</title><rect x="867.9" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="923.4" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 7: Decimal Comparison</text><text text-anchor="middle" x="923.4" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">decimal</text></g>
+<g class="node"><title>m7_s1</title><rect x="867.9" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="923.4" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Convert 3 : 4 to decimal</text><text text-anchor="middle" x="923.4" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">3 ÷ 4 = 0.75</text></g>
+<g class="node"><title>m8_equivalent</title><rect x="1008.5" y="338.0" width="111.0" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="1064.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 8: Equivalent Fraction</text><text text-anchor="middle" x="1064.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">equivalent</text></g>
+<g class="node"><title>m8_s1</title><rect x="1008.5" y="416.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="1064.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Multiply 3 : 4 by 24</text><text text-anchor="middle" x="1064.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">3 × 24 = 72 a…</text></g>
+<g class="node"><title>m8_s2</title><rect x="1008.5" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="1064.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Recognize equivalence</text><text text-anchor="middle" x="1064.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Since 3 : 4 ×…</text></g>
+<g class="node"><title>m3_s3</title><rect x="305.6" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="361.1" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Cancel common factors</text><text text-anchor="middle" x="361.1" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">72/96 = (2³ ×…</text></g>
+<g class="node"><title>m5_s4</title><rect x="586.8" y="572.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="642.3" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Compare cross products</text><text text-anchor="middle" x="642.3" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">3 × 96 = 288…</text></g>
+<g class="node"><title>m7_s3</title><rect x="867.9" y="494.0" width="111.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="923.4" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Compare decimal values</text><text text-anchor="middle" x="923.4" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">0.75 = 0.75,…</text></g>
+<g class="node"><title>shared_ratio_comparison</title><rect x="277.2" y="728.0" width="589.6" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="745.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Compare the equivalent ratios</text><text text-anchor="middle" x="572.0" y="760.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">The result from each reduction-based method is equivalent to the original ratio 3 : 4. —…</text></g>
+<g class="node"><title>start</title><rect x="424.4" y="26.0" width="295.2" height="40" rx="6" fill="#1f2937" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="43.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">START</text><text text-anchor="middle" x="572.0" y="58.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Are the ratios 3 : 4 and 72 : 96 proportio…</text></g>
+<g class="node"><title>conclusion</title><rect x="344.4" y="806.0" width="455.2" height="40" rx="6" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="823.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">✅ CONCLUSION</text><text text-anchor="middle" x="572.0" y="838.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Yes, 3 : 4 and 72 : 96 are proportional. — all methods converge here</text></g>
 </svg>

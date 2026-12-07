@@ -1,0 +1,369 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-reverse-diff-q1",
+    "problem_uuid": "g08-hegp206-reverse-diff-q1",
+    "problem_text": "Choose a 2-digit number with different digits. Reverse the digits to get another number. Subtract the smaller number from the larger one. Divide the result by 9: there won't be any remainder (for example 74 − 47 = 27 and 27 ÷ 9 = 3). What is the quotient when you divide by 9? Is there a relationship between the two numbers and the quotient?",
+    "solver_key": "P2 6.6-1",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "ba − ab = (10b + a) − (10a + b) = 9b − 9a = 9(b − a); the quotient is b − a, the difference of the digits.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q1 (p. 145)"
+    },
+    "navigation_label": "Reverse and Subtract: Divide by 9",
+    "total_methods": 1,
+    "identity_vars": [
+      "a",
+      "b"
+    ],
+    "digit_numbers": {
+      "ab": "10*a + b",
+      "ba": "10*b + a"
+    },
+    "total_nodes": 10,
+    "total_edges": 9
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Choose a 2-digit number with different digits. Reverse the digits to get another number. Subtract the smaller number from the larger one. Divide the result by 9: there won't be any remainder (for example 74 − 47 = 27 and 27 ÷ 9 = 3). What is the quotient when you divide by 9? Is there a relationship between the two numbers and the quotient?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "A 2-digit number ab with different digits, its reverse ba, the difference, divided by 9.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "a 2-digit number and its reverse, subtract, divide by 9",
+        "the difference of ab and ba divided by 9"
+      ],
+      "hints": [
+        "What is done with the number?",
+        "Reverse, subtract, then…",
+        "A 2-digit number and its reverse are subtracted and divided by 9"
+      ],
+      "optional": false,
+      "keywords": [
+        "9|reverse"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The quotient, and how it is related to the digits.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the quotient and its relationship with the digits",
+        "what the quotient is"
+      ],
+      "hints": [
+        "Read the question.",
+        "What happens when you divide by 9?",
+        "The quotient and how it relates to the number"
+      ],
+      "optional": false,
+      "keywords": [
+        "quotient"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the quotient?",
+      "accept": [],
+      "hints": [
+        "How do you write ab with its digits?",
+        "What do you do with the two numbers?",
+        "What happens when you divide by 9?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing the numbers with place value",
+          "keywords": [
+            "place value",
+            "10a + b",
+            "10b + a",
+            "letters",
+            "ab",
+            "let"
+          ],
+          "hints": [
+            "How do you write ab with its digits?",
+            "ab = 10a + b."
+          ],
+          "answer": "ab = 10a + b and ba = 10b + a."
+        },
+        {
+          "id": "C2",
+          "idea": "subtracting and simplifying",
+          "keywords": [
+            "subtract",
+            "difference",
+            "minus",
+            "simplify",
+            "collect"
+          ],
+          "hints": [
+            "What do you do with the two numbers?",
+            "Subtract them and collect like terms."
+          ],
+          "answer": "Subtract and simplify: 9b − 9a."
+        },
+        {
+          "id": "C3",
+          "idea": "dividing by 9",
+          "keywords": [
+            "divide",
+            "9",
+            "factor",
+            "quotient",
+            "take out"
+          ],
+          "hints": [
+            "What happens when you divide by 9?",
+            "Take 9 out as a common factor."
+          ],
+          "answer": "9(b − a) ÷ 9 = b − a."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "place value",
+          "letters",
+          "10a"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "try examples",
+            "try some numbers",
+            "try 47",
+            "check with numbers"
+          ],
+          "response": "Examples show a pattern. How can algebra show it for every 2-digit number?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the quotient?",
+      "retry_response": "Use that idea and try the plan again: how will you find the quotient?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Write the 2-digit number ab using a and b.",
+          "understanding": "10a + b"
+        },
+        {
+          "id": "K2",
+          "question": "Simplify 10b + a − 10a − b.",
+          "understanding": "9b − 9a"
+        },
+        {
+          "id": "K3",
+          "question": "What is 9(b − a) ÷ 9?",
+          "understanding": "b − a"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write ab = 10a + b and ba = 10b + a, subtract, take out 9, and divide.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Use Place Value",
+      "description": "(10b + a) − (10a + b) = 9(b − a).",
+      "prompt": "Write the numbers with place value.",
+      "accept": [
+        "Write the numbers with place value."
+      ],
+      "hints": [],
+      "jev_description": "ba − ab = 9b − 9a = 9(b − a); quotient b − a."
+    },
+    {
+      "id": "m1_ex",
+      "type": "step",
+      "label": "Try an Example",
+      "description": "74 − 47 = 27, 27 ÷ 9 = 3.",
+      "prompt": "Try it with a number of your own.",
+      "accept": [
+        "74 - 47 = 27",
+        "27 ÷ 9 = 3"
+      ],
+      "hints": [
+        "Pick a 2-digit number with different digits.",
+        "Reverse it and subtract.",
+        "74 − 47 = 27, 27 ÷ 9 = 3"
+      ],
+      "optional": true,
+      "identity_step": {
+        "contains_any": [
+          "÷9",
+          "/9"
+        ]
+      }
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Subtract",
+      "description": "(10b + a) − (10a + b) = 9b − 9a",
+      "prompt": "Write ba − ab with place value and simplify.",
+      "accept": [
+        "(10b + a) - (10a + b) = 9b - 9a"
+      ],
+      "hints": [
+        "ba = 10b + a, ab = 10a + b.",
+        "Collect the a terms and the b terms.",
+        "9b − 9a"
+      ],
+      "identity_step": {
+        "values": [
+          "9*b - 9*a",
+          "9*a - 9*b"
+        ],
+        "form": "collected"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Take Out 9",
+      "description": "9b − 9a = 9(b − a)",
+      "prompt": "Write the difference as a product.",
+      "accept": [
+        "9b - 9a = 9(b - a)"
+      ],
+      "hints": [
+        "What do both terms share?",
+        "Take it outside a bracket.",
+        "9(b − a)"
+      ],
+      "identity_step": {
+        "values": [
+          "9*(b - a)",
+          "9*(a - b)"
+        ],
+        "form": "factored"
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "The Quotient",
+      "description": "9(b − a) ÷ 9 = b − a",
+      "prompt": "What is the quotient when you divide by 9?",
+      "accept": [
+        "(ba - ab)/9 = b - a"
+      ],
+      "hints": [
+        "Divide your product by 9.",
+        "What is left?",
+        "b − a"
+      ],
+      "identity_step": {
+        "values": [
+          "b - a",
+          "a - b"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "The quotient is the difference of the two digits (b − a), because ba − ab = 9(b − a).",
+      "prompt": "So what is the quotient, and how is it related to the number?",
+      "accept": [
+        "the quotient is the difference of the two digits",
+        "the quotient is b - a",
+        "it is the difference between the digits"
+      ],
+      "hints": [
+        "Look at your last line.",
+        "What is b − a in words?",
+        "The quotient is the difference of the two digits"
+      ],
+      "keywords": [
+        "difference|b - a|b − a"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Use Place Value"
+    },
+    {
+      "from": "method1",
+      "to": "m1_ex",
+      "label": "Try an Example"
+    },
+    {
+      "from": "m1_ex",
+      "to": "m1_s1",
+      "label": "Subtract"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Take Out 9"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "The Quotient"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

@@ -1,91 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="950" font-family="Arial, sans-serif">
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
-    </marker>
-  </defs>
-
-  <!-- Title -->
-  <text x="400" y="30" text-anchor="middle" font-size="18" font-weight="bold" fill="#333">Solution Graph: Perfect Square from 9408</text>
-
-  <!-- ═══ START NODE ═══ -->
-  <rect x="280" y="60" width="240" height="50" rx="8" fill="#4CAF50"/>
-  <text x="400" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">START</text>
-  <text x="400" y="102" text-anchor="middle" font-size="11" fill="white">Make 9408 a perfect square</text>
-
-  <!-- ═══ EXTRACTION NODES ═══ -->
-  <rect x="280" y="140" width="240" height="50" rx="8" fill="#FF9800"/>
-  <text x="400" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Identify Given Information</text>
-  <text x="400" y="182" text-anchor="middle" font-size="10" fill="white">What is the given number and goal? [optional]</text>
-
-  <rect x="280" y="210" width="240" height="50" rx="8" fill="#FF9800"/>
-  <text x="400" y="235" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Identify the Goal</text>
-  <text x="400" y="252" text-anchor="middle" font-size="10" fill="white">Find multiplier and square root [optional]</text>
-
-  <!-- ═══ METHOD 1 NODE ═══ -->
-  <rect x="50" y="300" width="300" height="50" rx="8" fill="#2196F3"/>
-  <text x="200" y="325" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Method 1: Prime Factorisation & Pairing</text>
-  <text x="200" y="342" text-anchor="middle" font-size="10" fill="white">Factorise, identify unpaired, multiply to complete pairs</text>
-
-  <!-- ═══ M1 STEP 1 ═══ -->
-  <rect x="50" y="380" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 1: Prime Factorise 9408</text>
-  <text x="200" y="422" text-anchor="middle" font-size="10" fill="white">Divide 9408 by primes repeatedly</text>
-
-  <!-- ═══ M1 STEP 2 ═══ -->
-  <rect x="50" y="460" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="485" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 2: Identify Unpaired Factors</text>
-  <text x="200" y="502" text-anchor="middle" font-size="10" fill="white">Find factors with odd exponents</text>
-
-  <!-- ═══ M1 STEP 3 ═══ -->
-  <rect x="50" y="540" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="565" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 3: Find Smallest Multiplier</text>
-  <text x="200" y="582" text-anchor="middle" font-size="10" fill="white">What number completes all pairs?</text>
-
-  <!-- ═══ M1 STEP 4 ═══ -->
-  <rect x="50" y="620" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="645" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 4: Find the Product</text>
-  <text x="200" y="662" text-anchor="middle" font-size="10" fill="white">Multiply 9408 by 3 and express as square</text>
-
-  <!-- ═══ M1 STEP 5 ═══ -->
-  <rect x="50" y="700" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="725" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Step 5: Square Root of Product</text>
-  <text x="200" y="742" text-anchor="middle" font-size="10" fill="white">Take square root of 28224</text>
-
-  <!-- ═══ CONCLUSION NODE ═══ -->
-  <rect x="280" y="800" width="240" height="50" rx="8" fill="#9C27B0"/>
-  <text x="400" y="825" text-anchor="middle" font-size="12" font-weight="bold" fill="white">CONCLUSION</text>
-  <text x="400" y="842" text-anchor="middle" font-size="11" fill="white">Multiply by 3; square root is 168</text>
-
-  <!-- ═══ CONNECTIONS ═══ -->
-  <!-- Start to extractions -->
-  <line x1="400" y1="110" x2="400" y2="140" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="400" y1="110" x2="400" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Extractions to method -->
-  <line x1="400" y1="190" x2="200" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="400" y1="190" x2="600" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Direct leap from start to method -->
-  <line x1="340" y1="110" x2="200" y2="300" stroke="#888" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
-
-  <!-- Method 1 steps -->
-  <line x1="200" y1="350" x2="200" y2="380" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="430" x2="200" y2="460" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="510" x2="200" y2="540" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="590" x2="200" y2="620" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="670" x2="200" y2="700" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Steps to conclusion -->
-  <line x1="200" y1="750" x2="400" y2="800" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Legend -->
-  <rect x="20" y="880" width="18" height="18" fill="#4CAF50" rx="2"/>
-  <text x="42" y="895" font-size="10" fill="#555">Start</text>
-  <rect x="20" y="905" width="18" height="18" fill="#2196F3" rx="2"/>
-  <text x="42" y="920" font-size="10" fill="#555">Method</text>
-  <rect x="20" y="930" width="18" height="18" fill="#FF9800" rx="2"/>
-  <text x="42" y="945" font-size="10" fill="#555">Step/Extraction</text>
-  <rect x="20" y="955" width="18" height="18" fill="#9C27B0" rx="2"/>
-  <text x="42" y="970" font-size="10" fill="#555">Conclusion</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- g08-hegp101-ex-p10-q6: generated from graph.json -->
+<svg width="1144pt" height="868pt" viewBox="0 0 1144 868" xmlns="http://www.w3.org/2000/svg">
+<title>Perfect Square from 9408</title>
+<rect width="100%" height="100%" fill="#111827"/>
+<defs><marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker><marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker></defs>
+<g class="edge"><title>start-&gt;given_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,64.0 C572.0,83.0 572.0,83.0 572.0,102.0"/></g>
+<g class="edge"><title>given_extraction-&gt;goal_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,142.0 C572.0,161.0 572.0,161.0 572.0,180.0"/></g>
+<g class="edge"><title>goal_extraction-&gt;method_choice</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,220.0 C572.0,239.0 572.0,239.0 572.0,258.0"/></g>
+<g class="edge"><title>method_choice-&gt;method1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 572.0,317.0 572.0,336.0"/></g>
+<g class="edge"><title>method1-&gt;m1_step1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,376.0 C572.0,395.0 572.0,395.0 572.0,414.0"/></g>
+<g class="edge"><title>m1_step1-&gt;m1_step2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,454.0 C572.0,473.0 572.0,473.0 572.0,492.0"/></g>
+<g class="edge"><title>m1_step2-&gt;m1_step3</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,532.0 C572.0,551.0 572.0,551.0 572.0,570.0"/></g>
+<g class="edge"><title>m1_step3-&gt;m1_step4</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,610.0 C572.0,629.0 572.0,629.0 572.0,648.0"/></g>
+<g class="edge"><title>m1_step4-&gt;m1_step5</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,688.0 C572.0,707.0 572.0,707.0 572.0,726.0"/></g>
+<g class="edge"><title>m1_step5-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M572.0,766.0 C572.0,785.0 572.0,785.0 572.0,804.0"/></g>
+<g class="node"><title>given_extraction</title><rect x="453.2" y="104.0" width="237.6" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="121.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Identify Given Information</text><text text-anchor="middle" x="572.0" y="136.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">9408 must be made a perfect square</text></g>
+<g class="node"><title>goal_extraction</title><rect x="414.8" y="182.0" width="314.4" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="199.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Identify the Goal</text><text text-anchor="middle" x="572.0" y="214.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">smallest multiplier and square root of product</text></g>
+<g class="node"><title>method_choice</title><rect x="408.4" y="260.0" width="327.2" height="40" rx="6" fill="#1e1b4b" stroke="#f472b6" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="277.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Describe the Plan</text><text text-anchor="middle" x="572.0" y="292.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Describe the plan to solve. A correct plan needs</text></g>
+<g class="node"><title>method1</title><rect x="404.8" y="338.0" width="334.3" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 1: Prime Factorisation &amp; Pairing</text><text text-anchor="middle" x="572.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">prime factorisation</text></g>
+<g class="node"><title>m1_step1</title><rect x="376.4" y="416.0" width="391.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Step 1: Prime Factorise 9408</text><text text-anchor="middle" x="572.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Divide 9408 by primes to get its full prime factorisation.</text></g>
+<g class="node"><title>m1_step2</title><rect x="386.0" y="494.0" width="372.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Step 2: Identify Unpaired Factors</text><text text-anchor="middle" x="572.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Find which prime factors have odd exponents (unpaired).</text></g>
+<g class="node"><title>m1_step3</title><rect x="382.8" y="572.0" width="378.4" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Step 3: Find the Smallest Multiplier</text><text text-anchor="middle" x="572.0" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Identify the smallest number needed to pair all factors.</text></g>
+<g class="node"><title>m1_step4</title><rect x="360.4" y="650.0" width="423.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="667.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Step 4: Find the Product</text><text text-anchor="middle" x="572.0" y="682.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Multiply 9408 by 3 and express the product as a perfect square.</text></g>
+<g class="node"><title>m1_step5</title><rect x="402.0" y="728.0" width="339.9" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="745.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Step 5: Find the Square Root of the Product</text><text text-anchor="middle" x="572.0" y="760.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Take the square root of 28224.</text></g>
+<g class="node"><title>start</title><rect x="424.4" y="26.0" width="295.2" height="40" rx="6" fill="#1f2937" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="43.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">START</text><text text-anchor="middle" x="572.0" y="58.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Find the smallest number by which 9408 mus…</text></g>
+<g class="node"><title>conclusion</title><rect x="306.0" y="806.0" width="532.0" height="40" rx="6" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="823.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">✅ CONCLUSION</text><text text-anchor="middle" x="572.0" y="838.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">The smallest multiplier is 3, and the square root of the product (28224) is 168.</text></g>
 </svg>

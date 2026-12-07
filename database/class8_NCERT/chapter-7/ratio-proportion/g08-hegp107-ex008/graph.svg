@@ -1,63 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="100%" height="100%">
-  <defs>
-    <style>
-      .title { font: 700 26px 'Segoe UI', Arial, sans-serif; fill: #f8fafc; }
-      .subtitle { font: 600 14px 'Segoe UI', Arial, sans-serif; fill: #cbd5e1; }
-      .method { font: 700 16px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
-      .step { font: 600 13px 'Segoe UI', Arial, sans-serif; fill: #e2e8f0; }
-      .detail { font: 12px 'Segoe UI', Arial, sans-serif; fill: #a5b4c8; }
-      .box { fill: #0f172a; stroke: #38bdf8; stroke-width: 1.5; rx: 10; }
-      .green { fill: #052e2b; stroke: #34d399; stroke-width: 2; rx: 10; }
-      .arrow { stroke: #38bdf8; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
-      .success { stroke: #34d399; stroke-width: 2.2; fill: none; marker-end: url(#arrowgreen); }
-    </style>
-    <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
-    </marker>
-    <marker id="arrowgreen" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#34d399"/>
-    </marker>
-  </defs>
-  <rect width="1280" height="720" fill="#0b1120"/>
-  <text x="640" y="42" text-anchor="middle" class="title">SOLUTION GRAPH - g08-hegp107-ex008</text>
-  <text x="640" y="70" text-anchor="middle" class="subtitle">Rice amount for rainy-day attendance</text>
-
-  <rect x="500" y="90" width="280" height="48" class="box"/>
-  <text x="640" y="120" text-anchor="middle" class="method">START</text>
-
-  <rect x="70" y="170" width="260" height="52" class="box"/>
-  <text x="200" y="201" text-anchor="middle" class="method">M1 Scaling</text>
-  <rect x="80" y="236" width="240" height="52" class="box"/>
-  <text x="200" y="267" text-anchor="middle" class="step">80/120 = 2/3</text>
-  <rect x="80" y="302" width="240" height="52" class="box"/>
-  <text x="200" y="333" text-anchor="middle" class="step">15 × 2/3 = 10</text>
-  <path d="M200 354 L200 390" class="arrow"/>
-  <rect x="80" y="390" width="240" height="52" class="green"/>
-  <text x="200" y="421" text-anchor="middle" class="step">10 kg</text>
-
-  <rect x="430" y="170" width="300" height="52" class="box"/>
-  <text x="580" y="201" text-anchor="middle" class="method">M2 Unit Rate</text>
-  <rect x="445" y="236" width="270" height="52" class="box"/>
-  <text x="580" y="267" text-anchor="middle" class="step">15/120 = 1/8 kg per student</text>
-  <rect x="445" y="302" width="270" height="52" class="box"/>
-  <text x="580" y="333" text-anchor="middle" class="step">80 × 1/8 = 10</text>
-  <path d="M580 354 L580 390" class="arrow"/>
-  <rect x="445" y="390" width="270" height="52" class="green"/>
-  <text x="580" y="421" text-anchor="middle" class="step">10 kg</text>
-
-  <rect x="840" y="170" width="300" height="52" class="box"/>
-  <text x="990" y="201" text-anchor="middle" class="method">M3 Cross Multiply</text>
-  <rect x="855" y="236" width="270" height="52" class="box"/>
-  <text x="990" y="267" text-anchor="middle" class="step">120:15 :: 80:x</text>
-  <rect x="855" y="302" width="270" height="52" class="box"/>
-  <text x="990" y="333" text-anchor="middle" class="step">120x = 1200; x = 10</text>
-  <path d="M990 354 L990 390" class="arrow"/>
-  <rect x="855" y="390" width="270" height="52" class="green"/>
-  <text x="990" y="421" text-anchor="middle" class="step">x = 10</text>
-
-  <path d="M640 138 L640 170" class="arrow"/>
-  <path d="M200 442 L200 560 L1080 560 L1080 442" class="success"/>
-  <rect x="470" y="560" width="340" height="72" class="green"/>
-  <text x="640" y="590" text-anchor="middle" class="method">CONCLUSION</text>
-  <text x="640" y="611" text-anchor="middle" class="detail">The cook should make 10 kg of rice</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- g08-hegp107-ex008: generated from graph.json -->
+<svg width="1144pt" height="634pt" viewBox="0 0 1144 634" xmlns="http://www.w3.org/2000/svg">
+<title>Rice for 80 students</title>
+<rect width="100%" height="100%" fill="#111827"/>
+<defs><marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker><marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker></defs>
+<g class="edge"><title>start-&gt;given_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,64.0 C572.0,83.0 572.0,83.0 572.0,102.0"/></g>
+<g class="edge"><title>given_extraction-&gt;goal_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,142.0 C572.0,161.0 572.0,161.0 572.0,180.0"/></g>
+<g class="edge"><title>goal_extraction-&gt;method_choice</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,220.0 C572.0,239.0 572.0,239.0 572.0,258.0"/></g>
+<g class="edge"><title>method_choice-&gt;m1_ratio</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 196.0,317.0 196.0,336.0"/></g>
+<g class="edge"><title>m1_ratio-&gt;m1_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M196.0,376.0 C196.0,395.0 196.0,395.0 196.0,414.0"/></g>
+<g class="edge"><title>m1_s1-&gt;m1_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M196.0,454.0 C196.0,473.0 196.0,473.0 196.0,492.0"/></g>
+<g class="edge"><title>m1_s2-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M196.0,532.0 C196.0,551.0 572.0,551.0 572.0,570.0"/></g>
+<g class="edge"><title>method_choice-&gt;m2_unit_rate</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 572.0,317.0 572.0,336.0"/></g>
+<g class="edge"><title>m2_unit_rate-&gt;m2_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,376.0 C572.0,395.0 572.0,395.0 572.0,414.0"/></g>
+<g class="edge"><title>m2_s1-&gt;m2_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,454.0 C572.0,473.0 572.0,473.0 572.0,492.0"/></g>
+<g class="edge"><title>m2_s2-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M572.0,532.0 C572.0,551.0 572.0,551.0 572.0,570.0"/></g>
+<g class="edge"><title>method_choice-&gt;m3_cross</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 948.0,317.0 948.0,336.0"/></g>
+<g class="edge"><title>m3_cross-&gt;m3_s1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M948.0,376.0 C948.0,395.0 948.0,395.0 948.0,414.0"/></g>
+<g class="edge"><title>m3_s1-&gt;m3_s2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M948.0,454.0 C948.0,473.0 948.0,473.0 948.0,492.0"/></g>
+<g class="edge"><title>m3_s2-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M948.0,532.0 C948.0,551.0 572.0,551.0 572.0,570.0"/></g>
+<g class="node"><title>given_extraction</title><rect x="389.2" y="104.0" width="365.6" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="121.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Identify Given Information</text><text text-anchor="middle" x="572.0" y="136.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">120 students need 15 kg of rice and 80 students attend</text></g>
+<g class="node"><title>goal_extraction</title><rect x="472.4" y="182.0" width="199.2" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="199.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Identify the Goal</text><text text-anchor="middle" x="572.0" y="214.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">how much rice should be made</text></g>
+<g class="node"><title>method_choice</title><rect x="408.4" y="260.0" width="327.2" height="40" rx="6" fill="#1e1b4b" stroke="#f472b6" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="277.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Describe the Plan</text><text text-anchor="middle" x="572.0" y="292.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Describe the plan to solve. A correct plan needs</text></g>
+<g class="node"><title>m1_ratio</title><rect x="65.1" y="338.0" width="261.8" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="196.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 1: Proportional scaling</text><text text-anchor="middle" x="196.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">scale</text></g>
+<g class="node"><title>m1_s1</title><rect x="107.9" y="416.0" width="176.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="196.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Find the scale factor</text><text text-anchor="middle" x="196.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">80/120 = 2/3.</text></g>
+<g class="node"><title>m1_s2</title><rect x="81.8" y="494.0" width="228.3" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="196.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Apply the factor to the rice</text><text text-anchor="middle" x="196.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">15 × 2/3 = 10.</text></g>
+<g class="node"><title>m2_unit_rate</title><rect x="485.4" y="338.0" width="173.1" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 2: Unit rate</text><text text-anchor="middle" x="572.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">unit rate</text></g>
+<g class="node"><title>m2_s1</title><rect x="472.4" y="416.0" width="199.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Find rice per student</text><text text-anchor="middle" x="572.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">15/120 = 1/8 kg per student.</text></g>
+<g class="node"><title>m2_s2</title><rect x="476.4" y="494.0" width="191.1" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Multiply by 80 students</text><text text-anchor="middle" x="572.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">80 × 1/8 = 10.</text></g>
+<g class="node"><title>m3_cross</title><rect x="817.1" y="338.0" width="261.8" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="948.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 3: Cross multiplication</text><text text-anchor="middle" x="948.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">cross multiply</text></g>
+<g class="node"><title>m3_s1</title><rect x="835.6" y="416.0" width="224.8" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="948.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Set up the proportion</text><text text-anchor="middle" x="948.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">120:15 :: 80:x or 120/15 = 80/x.</text></g>
+<g class="node"><title>m3_s2</title><rect x="832.4" y="494.0" width="231.2" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="948.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Solve the equation</text><text text-anchor="middle" x="948.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">120x = 15 × 80 = 1200, so x = 10.</text></g>
+<g class="node"><title>start</title><rect x="427.6" y="26.0" width="288.8" height="40" rx="6" fill="#1f2937" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="43.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">START</text><text text-anchor="middle" x="572.0" y="58.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">For the mid-day meal in a school with 120…</text></g>
+<g class="node"><title>conclusion</title><rect x="309.2" y="572.0" width="525.6" height="40" rx="6" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">✅ CONCLUSION</text><text text-anchor="middle" x="572.0" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">The cook should make 10 kg of rice for 80 students. — all methods converge here</text></g>
 </svg>

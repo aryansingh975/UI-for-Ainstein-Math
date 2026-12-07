@@ -4,14 +4,18 @@
     "problem_uuid": "g08-hegp101-sqrt-324",
     "problem_text": "Find the square root of 324 using prime factorisation.",
     "navigation_label": "√324 by Prime Factorisation",
-    "problem_context": {},
+    "problem_context": {
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 1 A Square and a Cube, 1.1 (p. 8)"
+    },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Two-method solution graph for finding √324: Method 1 uses prime factorisation and grouping into pairs; Method 2 uses estimation/verification.",
     "created": "2026-10-12",
     "total_methods": 2,
-    "total_nodes": 11,
-    "total_edges": 13
+    "total_nodes": 12,
+    "total_edges": 12,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -21,12 +25,10 @@
       "type": "start",
       "label": "Problem Statement",
       "description": "Find the square root of 324 using prime factorisation.",
-      "prompt": "Find the square root of 324 using prime factorisation. How would you begin?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Think about breaking 324 into its prime factors.",
-        "Start dividing 324 by the smallest prime number that divides it evenly.",
-        "324 is even, so start dividing by 2."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -68,6 +70,124 @@
         "We need to find a number that, when multiplied by itself, gives 324.",
         "We need to find √324."
       ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find √324?",
+      "accept": [],
+      "hints": [
+        "How can you break 324 into primes?",
+        "How do you get a square root from the factors?",
+        "What is the number made from one factor of each pair?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "prime factorising 324",
+          "keywords": [
+            "prime",
+            "factor",
+            "factorise",
+            "factorization",
+            "factorisation",
+            "divide by primes",
+            "estimate",
+            "between"
+          ],
+          "hints": [
+            "How can you break 324 into primes?",
+            "Divide by 2, then by 3, again and again."
+          ],
+          "answer": "324 = 2 × 2 × 3 × 3 × 3 × 3."
+        },
+        {
+          "id": "C2",
+          "idea": "pairing the factors",
+          "keywords": [
+            "pair",
+            "pairs",
+            "two of each",
+            "group",
+            "half the powers",
+            "square"
+          ],
+          "hints": [
+            "How do you get a square root from the factors?",
+            "Group equal factors in pairs; take one from each pair."
+          ],
+          "answer": "(2 × 3 × 3)²."
+        },
+        {
+          "id": "C3",
+          "idea": "multiplying one from each pair",
+          "keywords": [
+            "multiply",
+            "one from each",
+            "2 × 3 × 3",
+            "18"
+          ],
+          "hints": [
+            "What is the number made from one factor of each pair?",
+            "Multiply them."
+          ],
+          "answer": "2 × 3 × 3 = 18."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "prime",
+          "factor",
+          "pair"
+        ],
+        "method2": [
+          "estimate",
+          "between",
+          "try",
+          "guess"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "324 ÷ 2",
+            "162",
+            "half of 324",
+            "divide by 2"
+          ],
+          "response": "Halving gives 162, but a square root is a number that times itself gives 324. How can the prime factors help?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find √324?",
+      "retry_response": "Use that idea and try the plan again: how will you find √324?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is √36 using 36 = 2 × 2 × 3 × 3?",
+          "understanding": "2 × 3 = 6"
+        },
+        {
+          "id": "K2",
+          "question": "Write 324 as a product of primes.",
+          "understanding": "2² × 3⁴"
+        },
+        {
+          "id": "K3",
+          "question": "What is 2 × 3 × 3?",
+          "understanding": "18"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write 324 as a product of primes, pair equal factors, and multiply one factor from each pair.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "method1",
@@ -136,7 +256,7 @@
       "type": "step",
       "label": "Step 3: Take the Square Root",
       "description": "Extract the square root from the perfect square expression.",
-      "prompt": "Given that 324 = 18², what is √324?",
+      "prompt": "So what is √324?",
       "accept": [
         "18",
         "√324 = 18",
@@ -174,7 +294,7 @@
       "type": "step",
       "label": "Step 1: Test 18² = 324",
       "description": "Verify that 18² equals 324.",
-      "prompt": "Calculate 18². Does it equal 324?",
+      "prompt": "Which number multiplied by itself gives 324? Check it.",
       "accept": [
         "18² = 324",
         "18 × 18 = 324",
@@ -193,7 +313,7 @@
       "type": "step",
       "label": "Step 2: Confirm √324 = 18",
       "description": "State the final answer from the estimation method.",
-      "prompt": "Since 18² = 324, what is √324?",
+      "prompt": "So what is √324?",
       "accept": [
         "18",
         "√324 = 18",
@@ -229,55 +349,63 @@
   "edges": [
     {
       "from": "start",
-      "to": "given_extraction"
+      "to": "given_extraction",
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
-      "to": "goal_extraction"
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
-      "to": "method1"
+      "to": "method_choice",
+      "label": "Describe the Plan"
     },
     {
-      "from": "goal_extraction",
-      "to": "method2"
-    },
-    {
-      "from": "start",
-      "to": "method1"
-    },
-    {
-      "from": "start",
-      "to": "method2"
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Method 1: Prime Factorisation"
     },
     {
       "from": "method1",
-      "to": "m1_step1"
+      "to": "m1_step1",
+      "label": "Step 1: Divide by Primes"
     },
     {
       "from": "m1_step1",
-      "to": "m1_step2"
+      "to": "m1_step2",
+      "label": "Step 2: Group Factors into Pairs"
     },
     {
       "from": "m1_step2",
-      "to": "m1_step3"
+      "to": "m1_step3",
+      "label": "Step 3: Take the Square Root"
     },
     {
       "from": "m1_step3",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Method 2: Estimation & Verification"
     },
     {
       "from": "method2",
-      "to": "m2_step1"
+      "to": "m2_step1",
+      "label": "Step 1: Test 18² = 324"
     },
     {
       "from": "m2_step1",
-      "to": "m2_step2"
+      "to": "m2_step2",
+      "label": "Step 2: Confirm √324 = 18"
     },
     {
       "from": "m2_step2",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

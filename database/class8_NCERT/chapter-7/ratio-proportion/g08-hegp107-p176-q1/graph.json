@@ -6,19 +6,33 @@
     "navigation_label": "Orange to apple juice ratio",
     "problem_context": {
       "orange": 600,
-      "apple": 900
+      "apple": 900,
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.6 Figure it Out Q1 (p. 176)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for simplifying the ratio 600 : 900 to 2 : 3 using the HCF.",
     "created": "2026-10-11",
     "total_methods": 1,
-    "total_nodes": 7,
-    "total_edges": 7
+    "total_nodes": 8,
+    "total_edges": 7,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Anagh mixes 600 mL of orange juice with 900 mL of apple juice to make a fruit drink. Write the ratio of orange juice to apple juice in its simplest form.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
     {
       "id": "given_extraction",
       "type": "extraction",
@@ -52,38 +66,102 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "The ratio is 600 : 900. Find the simplest form.",
-      "prompt": "Write the ratio 600 : 900 in simplest form.",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you write the ratio in its simplest form?",
       "accept": [],
       "hints": [
-        "Divide both numbers by their common factor.",
-        "The HCF of 600 and 900 is 300.",
-        "600 / 300 = 2 and 900 / 300 = 3."
-      ]
-    },
-    {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "The simplest form of 600 : 900 is 2 : 3.",
-      "prompt": "State the ratio in its simplest form.",
-      "accept": [
-        "2:3",
-        "2 : 3",
-        "2 to 3",
-        "the ratio is 2:3",
-        "orange to apple is 2:3",
-        "2/3",
-        "the simplest form is 2:3"
+        "What is the ratio of orange juice to apple juice?",
+        "How do you make it simplest?"
       ],
-      "hints": [
-        "Divide both 600 and 900 by 300.",
-        "The result is 2 : 3.",
-        "So the ratio is 2 : 3."
-      ]
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing the ratio orange : apple",
+          "keywords": [
+            "600 : 900",
+            "600:900",
+            "orange to apple",
+            "ratio"
+          ],
+          "hints": [
+            "What is the ratio of orange juice to apple juice?",
+            "Write orange first, then apple."
+          ],
+          "answer": "600 : 900."
+        },
+        {
+          "id": "C2",
+          "idea": "simplifying it",
+          "keywords": [
+            "simplif",
+            "simplest",
+            "hcf",
+            "divide",
+            "reduce",
+            "lowest terms",
+            "scale",
+            "multiply",
+            "factor",
+            "cross",
+            "decimal",
+            "fraction",
+            "prime"
+          ],
+          "hints": [
+            "How do you make it simplest?",
+            "Divide both terms by their HCF."
+          ],
+          "answer": "600 : 900 = 2 : 3."
+        }
+      ],
+      "path_signals": {
+        "m1_simplify": [
+          "hcf",
+          "simplif",
+          "divide"
+        ]
+      },
+      "default_path": "m1_simplify",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "900 : 600",
+            "apple to orange",
+            "3 : 2"
+          ],
+          "response": "Check the order: the question asks for orange juice to apple juice."
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you write the ratio in its simplest form?",
+      "retry_response": "Use that idea and try the plan again: how will you write the ratio in its simplest form?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is the HCF of 600 and 900?",
+          "understanding": "300"
+        },
+        {
+          "id": "K2",
+          "question": "What is 6 : 9 in simplest form?",
+          "understanding": "2 : 3"
+        },
+        {
+          "id": "K3",
+          "question": "Which comes first in 'orange to apple'?",
+          "understanding": "Orange"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write 600 : 900 (orange to apple) and divide both terms by their HCF.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_simplify",
@@ -128,7 +206,7 @@
       "type": "step",
       "label": "Divide by the HCF",
       "description": "600 ÷ 300 = 2 and 900 ÷ 300 = 3.",
-      "prompt": "Divide both terms by 300. What do you get?",
+      "prompt": "Divide both terms by the HCF. What do you get?",
       "accept": [
         "600/300=2 and 900/300=3",
         "600 ÷ 300 = 2 and 900 ÷ 300 = 3",
@@ -140,43 +218,60 @@
         "900 ÷ 300 = 3",
         "So the ratio becomes 2 : 3."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "The simplest form of 600 : 900 is 2 : 3.",
+      "prompt": "State the ratio in its simplest form.",
+      "accept": [
+        "2 : 3",
+        "2:3",
+        "the ratio is 2 : 3"
+      ],
+      "hints": [
+        "Divide both 600 and 900 by 300.",
+        "The result is 2 : 3.",
+        "So the ratio is 2 : 3."
+      ]
     }
   ],
   "edges": [
     {
       "from": "start",
-      "to": "m1_simplify",
-      "label": "Use HCF"
-    },
-    {
-      "from": "m1_simplify",
-      "to": "m1_s1",
-      "label": "Find common factor"
-    },
-    {
-      "from": "m1_s1",
-      "to": "m1_s2",
-      "label": "Reduce ratio"
-    },
-    {
-      "from": "m1_s2",
-      "to": "conclusion",
-      "label": "Final ratio"
-    },
-    {
-      "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify the Juice Amounts"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_simplify",
-      "label": "Choose a solution method"
+      "label": "Method 1: Simplify by HCF"
+    },
+    {
+      "from": "m1_simplify",
+      "to": "m1_s1",
+      "label": "Find the HCF"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Divide by the HCF"
+    },
+    {
+      "from": "m1_s2",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

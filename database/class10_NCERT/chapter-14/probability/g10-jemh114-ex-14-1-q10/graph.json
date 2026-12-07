@@ -9,22 +9,23 @@
     "guided": true,
     "sympy_can_finish": false,
     "sympy_note": "There is no unknown, so there is no equation: SymPy and the claim checker check the numeric lines (100 + 50 + 20 + 10 = 180, 100/180 = 5/9, 170/180 = 17/18, 1 − 1/18 = 17/18).",
-    "guided_note": "Guided mode (Q10 hint sheet): one question at a time; a wrong answer shows Hint 1, then 2, then 3. Q3 (total) and Q4 (part i) are shared; at method_choice the student answers either path's first question, and Jev picks which path's hints to show for a wrong answer.",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
     "graph_type": "directed_acyclic_graph",
     "version": "2.0.0",
     "description": "Guided solution DAG for NCERT Class 10 Ex 14.1 Q10 (piggy bank: 100 × 50p, 50 × ₹1, 20 × ₹2, 10 × ₹5; answers (i) 5/9 (ii) 17/18). Shared: total 180 and part (i) 100/180 = 5/9. Part (ii): Path A counts the coins that are not ₹5 (170/180); Path B uses the complement rule (1 − 10/180).",
     "created": "2026-11-02",
     "total_methods": 2,
     "total_nodes": 13,
-    "total_edges": 13,
+    "total_edges": 14,
     "problem_context": {
       "chapter": "14",
       "topic": "Probability",
       "grade": "10",
-      "source": "NCERT Class 10 Mathematics, Chapter 14 Probability, Exercise 14.1, Q10 (p. 215)",
+      "source": "NCERT Class 10 Mathematics, Chapter 14 Probability, Exercise 14.1 Q10",
       "question_type": "short_answer"
     },
-    "navigation_label": "Ex 14.1 Q10: Piggy Bank Coins"
+    "navigation_label": "Ex 14.1 Q10: Piggy Bank Coins",
+    "updated": "2026-12-07"
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -88,6 +89,136 @@
       ]
     },
     {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the two probabilities?",
+      "accept": [],
+      "hints": [
+        "How many coins are there in all?",
+        "What fraction of the coins are 50p coins?",
+        "How do you find 'not a ₹5 coin'?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding the total number of coins",
+          "keywords": [
+            "total",
+            "altogether",
+            "add all",
+            "180",
+            "how many coins"
+          ],
+          "hints": [
+            "How many coins are there in all?",
+            "Add all four kinds."
+          ],
+          "answer": "100 + 50 + 20 + 10 = 180."
+        },
+        {
+          "id": "C2",
+          "idea": "favourable ÷ total for 50p",
+          "keywords": [
+            "favourable",
+            "100/180",
+            "÷ 180",
+            "/180",
+            "out of 180",
+            "50p"
+          ],
+          "hints": [
+            "What fraction of the coins are 50p coins?",
+            "Probability = favourable outcomes ÷ total outcomes."
+          ],
+          "answer": "100/180 = 5/9."
+        },
+        {
+          "id": "C3",
+          "idea": "the coins that are not ₹5 (or 1 − P(₹5))",
+          "keywords": [
+            "not ₹5",
+            "not 5",
+            "1 -",
+            "complement",
+            "170",
+            "10/180"
+          ],
+          "hints": [
+            "How do you find 'not a ₹5 coin'?",
+            "Count the other coins, or take P(₹5) away from 1."
+          ],
+          "answer": "170/180 = 17/18."
+        }
+      ],
+      "path_signals": {
+        "m1_count": [
+          "count",
+          "170",
+          "not ₹5 coins"
+        ],
+        "m2_complement": [
+          "1 -",
+          "complement",
+          "10/180"
+        ]
+      },
+      "default_path": "m1_count",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "100/4",
+            "1/4",
+            "four kinds",
+            "one of four",
+            "divide by 4"
+          ],
+          "response": "There are four kinds of coins, but not the same number of each. What should you count?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the two probabilities?",
+      "retry_response": "Use that idea and try the plan again: how will you find the two probabilities?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "A bag has 3 red and 7 blue balls. P(red)?",
+          "understanding": "3/10"
+        },
+        {
+          "id": "K2",
+          "question": "What is 100 + 50 + 20 + 10?",
+          "understanding": "180"
+        },
+        {
+          "id": "K3",
+          "question": "What is 100/180 in simplest form?",
+          "understanding": "5/9"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: find the total (180), then P(50p) = 100/180, and P(not ₹5) = 170/180 (or 1 − 10/180).",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "m1_count",
+      "type": "method",
+      "label": "Path A: Count the Coins That Are Not ₹5",
+      "description": "Coins that are not ₹5: 100 + 50 + 20 = 170, so P(not ₹5) = 170/180 = 17/18.",
+      "prompt": "(ii) How many coins are not ₹5 coins?",
+      "accept": [
+        "count the coins that are not ₹5",
+        "count the other coins"
+      ],
+      "hints": [],
+      "jev_description": "Count favourable outcomes for part (ii): coins that are not ₹5 = 100 + 50 + 20 = 170, P(not ₹5) = 170/180 = 17/18. Writing 170 identifies this path."
+    },
+    {
       "id": "s_total",
       "type": "step",
       "label": "Count All the Coins",
@@ -131,32 +262,6 @@
         "100",
         "180"
       ]
-    },
-    {
-      "id": "method_choice",
-      "type": "choice",
-      "label": "(ii) Choose a Method",
-      "description": "Answer either path's first question.",
-      "prompt": "For part (ii), choose a method by answering either question:\nPath A: How many coins are not ₹5 coins?\nPath B: First find P(₹5 coin). What is it?",
-      "accept": [],
-      "hints": [
-        "Answer just one of the two questions.",
-        "Path A: which coins are not ₹5?",
-        "Path B: how many ₹5 coins are there out of 180?"
-      ]
-    },
-    {
-      "id": "m1_count",
-      "type": "method",
-      "label": "Path A: Count the Coins That Are Not ₹5",
-      "description": "Coins that are not ₹5: 100 + 50 + 20 = 170, so P(not ₹5) = 170/180 = 17/18.",
-      "prompt": "(ii) How many coins are not ₹5 coins?",
-      "accept": [
-        "count the coins that are not ₹5",
-        "count the other coins"
-      ],
-      "hints": [],
-      "jev_description": "Count favourable outcomes for part (ii): coins that are not ₹5 = 100 + 50 + 20 = 170, P(not ₹5) = 170/180 = 17/18. Writing 170 identifies this path."
     },
     {
       "id": "m1_s1",
@@ -304,6 +409,16 @@
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "m1_count",
+      "label": "Path A: Count the Coins That Are Not ₹5"
+    },
+    {
+      "from": "m1_count",
       "to": "s_total",
       "label": "Count All the Coins"
     },
@@ -314,16 +429,6 @@
     },
     {
       "from": "s_part_i",
-      "to": "method_choice",
-      "label": "(ii) Choose a Method"
-    },
-    {
-      "from": "method_choice",
-      "to": "m1_count",
-      "label": "Path A: Count the Coins That Are Not ₹5"
-    },
-    {
-      "from": "m1_count",
       "to": "m1_s1",
       "label": "(ii) Coins That Are Not ₹5"
     },
@@ -344,6 +449,11 @@
     },
     {
       "from": "m2_complement",
+      "to": "s_total",
+      "label": "Count All the Coins"
+    },
+    {
+      "from": "s_part_i",
       "to": "m2_s1",
       "label": "(ii) Probability of a ₹5 Coin"
     },

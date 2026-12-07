@@ -159,6 +159,7 @@ def test_responder_openrouter_mock_and_anti_leak_guard(monkeypatch):
     nav = Navigator(dag, start_at_root=True, emit_conclusion_status=True)
     assert nav.process_input("220 cm, 24 cm, 60 cm, 8 cm and 8 g").status == "ADVANCED"
     assert nav.process_input("the mass of the pole").status == "ADVANCED"
+    assert nav.process_input("find the volume of each cylinder, add the two volumes, then multiply by 8 g").status == "PLAN_ACCEPTED"
 
     # Wrong calculation on `m1_s1` whose uncompleted target is `99475.2` (not in hint[0], input, or problem_text)
     res: NavigatorResult = nav.process_input("12 * 100 = 100000")
@@ -167,7 +168,8 @@ def test_responder_openrouter_mock_and_anti_leak_guard(monkeypatch):
 
     monkeypatch.setattr(openrouter_client, "should_call_remote_llm", lambda: True)
 
-    # Safe Socratic LLM reply (only references numbers already known in student_input) -> preserved verbatim
+    # WRONG_CLAIM keeps the checker's exact words: the LLM is not asked (it once restated a student's
+    # wrong line as a different, correct one: "20×4 plus 35×2 doesn't equal 150")
     monkeypatch.setattr(
         openrouter_client,
         "post_openrouter",
@@ -182,7 +184,9 @@ def test_responder_openrouter_mock_and_anti_leak_guard(monkeypatch):
         history=[],
         concl_node=dag["node_map"]["conclusion"],
     )
-    assert "cylinder volume formula" in safe_reply["feedback_message"]
+    assert "cylinder volume formula" not in safe_reply["feedback_message"]
+    assert safe_reply["feedback_message"].startswith("🔴")
+    assert "12 × 100" in safe_reply["feedback_message"]
 
     # Leaked answer (`99475.2` comes from uncompleted `m1_s1`) -> rejected back to deterministic fallback
     monkeypatch.setattr(
@@ -294,6 +298,11 @@ def test_fail_streak_three_reveals_intermediate_and_conclusion_nodes():
         assert g["verdict"] == "IRRELEVANT_TRUE"
         assert sess.fail_streak == 0
 
+    # New-format graph: given, goal and plan come first (Start -> Given -> Goal -> Plan -> methods)
+    for line in ("3:4 and 72:96", "whether the ratios are proportional", "simplify 72 : 96 using the HCF and compare it with 3 : 4"):
+        assert handle_turn(line, sess)["verdict"] == "ACCEPT"
+    sess.fail_streak = 0
+
     # Three consecutive real failures -> reveal m1_s1 ("24"), reset streak, advance to m1_s2
     f1 = handle_turn("72/8 = 8", sess)
     assert f1["verdict"] == "WRONG_CLAIM" and sess.fail_streak == 1
@@ -328,6 +337,8 @@ def test_fail_streak_reveal_via_http_and_anti_leak_allows_revealed_number(monkey
     # 1. End-to-end HTTP test of 3-failure reveal and seamless continuation
     start = client.post("/api/v1/sessions/start", json={"problem_id": "g08-hegp107-ex001"})
     sid = start.json()["session_id"]
+    for line in ("3:4 and 72:96", "whether the ratios are proportional", "simplify 72 : 96 using the HCF and compare it with 3 : 4"):
+        assert client.post(f"/api/v1/sessions/{sid}/step", json={"student_input": line}).json()["verdict"] == "ACCEPT"
 
     assert client.post(f"/api/v1/sessions/{sid}/step", json={"student_input": "72/8 = 8"}).json()["fail_streak"] == 1
     assert client.post(f"/api/v1/sessions/{sid}/step", json={"student_input": "the hcf value is 50"}).json()["fail_streak"] == 2
@@ -346,6 +357,7 @@ def test_fail_streak_reveal_via_http_and_anti_leak_allows_revealed_number(monkey
     sess6 = new_session("g10-jemh112-ex-12-2-q6")
     assert handle_turn("220 cm, 24 cm, 60 cm, 8 cm and 8 g", sess6)["verdict"] == "ACCEPT"
     assert handle_turn("the mass of the pole", sess6)["verdict"] == "ACCEPT"
+    assert handle_turn("find the volume of each cylinder, add the two volumes, then multiply by 8 g", sess6)["verdict"] == "ACCEPT"
     assert handle_turn("12 * 100 = 100000", sess6)["verdict"] == "WRONG_CLAIM"
     assert handle_turn("12 * 100 = 100000", sess6)["verdict"] == "WRONG_CLAIM"
 
@@ -364,6 +376,7 @@ def test_fail_streak_reveal_via_http_and_anti_leak_allows_revealed_number(monkey
     sess6b = new_session("g10-jemh112-ex-12-2-q6")
     handle_turn("220 cm, 24 cm, 60 cm, 8 cm and 8 g", sess6b)
     handle_turn("the mass of the pole", sess6b)
+    handle_turn("find the volume of each cylinder, add the two volumes, then multiply by 8 g", sess6b)
     handle_turn("12 * 100 = 100000", sess6b)
     handle_turn("12 * 100 = 100000", sess6b)
     monkeypatch.setattr(

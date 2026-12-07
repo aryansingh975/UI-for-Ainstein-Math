@@ -12,19 +12,33 @@
       "second": [
         72,
         96
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 (practice, like Example 1)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Standalone solution DAG for the 6:8 and 72:96 proportionality problem. The reduction-based methods explicitly operate on both ratios before comparing their simplified forms.",
     "created": "2026-10-01",
     "total_methods": 8,
-    "total_nodes": 40,
-    "total_edges": 54
+    "total_nodes": 41,
+    "total_edges": 47,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Are the ratios 6 : 8 and 72 : 96 proportional?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
     {
       "id": "given_extraction",
       "type": "extraction",
@@ -58,38 +72,134 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Are the ratios 6 : 8 and 72 : 96 proportional?",
-      "prompt": "Are the ratios 6 : 8 and 72 : 96 proportional? Explain your reasoning.",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you check whether the ratios are proportional?",
       "accept": [],
       "hints": [
-        "You can test whether both ratios have the same value.",
-        "Try simplifying both ratios or use another valid method.",
-        "Methods include simplification, cross multiplication, scaling, and decimal comparison."
-      ]
-    },
-    {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "Yes, 6 : 8 and 72 : 96 are proportional.",
-      "prompt": "State your conclusion: Are 6 : 8 and 72 : 96 proportional?",
-      "accept": [
-        "yes",
-        "yes they are proportional",
-        "they are proportional",
-        "proportional",
-        "yes proportional",
-        "6:8 and 72:96 are proportional",
-        "yes, proportional"
+        "How can you write 72 : 96 in a simpler form, or relate it to 6 : 8?",
+        "Once both are simple, what do you do with them?"
       ],
-      "hints": [
-        "Both ratios represent the same relationship.",
-        "Both ratios simplify to 3 : 4.",
-        "Yes, they are proportional."
-      ]
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "simplifying or scaling the ratios",
+          "keywords": [
+            "simplif",
+            "simplest",
+            "hcf",
+            "divide",
+            "reduce",
+            "lowest terms",
+            "scale",
+            "multiply",
+            "factor",
+            "cross",
+            "decimal",
+            "fraction",
+            "prime"
+          ],
+          "hints": [
+            "How can you write 72 : 96 in a simpler form, or relate it to 6 : 8?",
+            "Divide both terms by their HCF, or find the factor that scales one ratio into the other."
+          ],
+          "answer": "Write 72 : 96 in its simplest form (or find the scale factor)."
+        },
+        {
+          "id": "C2",
+          "idea": "comparing the two ratios",
+          "keywords": [
+            "compare",
+            "same",
+            "equal",
+            "match",
+            "check",
+            "cross",
+            "both"
+          ],
+          "hints": [
+            "Once both are simple, what do you do with them?",
+            "Proportional ratios have the same simplest form."
+          ],
+          "answer": "Compare: if they are the same, they are proportional."
+        }
+      ],
+      "path_signals": {
+        "m1_simplify": [
+          "hcf",
+          "simplest form",
+          "simplify"
+        ],
+        "m2_fraction": [
+          "fraction"
+        ],
+        "m3_prime": [
+          "prime"
+        ],
+        "m4_reduce": [
+          "step by step",
+          "divide by 2",
+          "keep dividing"
+        ],
+        "m5_cross_multiply": [
+          "cross"
+        ],
+        "m6_scale": [
+          "scale",
+          "factor",
+          "how many times"
+        ],
+        "m7_decimal": [
+          "decimal"
+        ],
+        "m8_equivalent": [
+          "equivalent",
+          "multiply both terms"
+        ]
+      },
+      "default_path": "m1_simplify",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "subtract",
+            "difference",
+            "minus",
+            "add the",
+            "72 - 3",
+            "96 - 4"
+          ],
+          "response": "Proportional ratios are not about adding or subtracting. How else can you compare the two ratios?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you check whether the ratios are proportional?",
+      "retry_response": "Use that idea and try the plan again: how will you check whether the ratios are proportional?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 6 : 8 in its simplest form?",
+          "understanding": "3 : 4"
+        },
+        {
+          "id": "K2",
+          "question": "What is the HCF of 12 and 18?",
+          "understanding": "6"
+        },
+        {
+          "id": "K3",
+          "question": "If two ratios have the same simplest form, are they proportional?",
+          "understanding": "Yes"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write 72 : 96 in its simplest form (divide both terms by their HCF) and compare it with 6 : 8.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_simplify",
@@ -137,7 +247,7 @@
       "type": "step",
       "label": "Simplify 6 : 8",
       "description": "Divide both terms of 6 : 8 by 2 to get 3 : 4.",
-      "prompt": "Divide both terms of 6 : 8 by 2. What ratio do you get?",
+      "prompt": "Write 6 : 8 in its simplest form.",
       "accept": [
         "3:4",
         "3 : 4",
@@ -176,7 +286,7 @@
       "type": "step",
       "label": "Simplify 72 : 96",
       "description": "Divide both terms of 72 : 96 by 24 to get 3 : 4.",
-      "prompt": "Divide both terms of 72 : 96 by 24. What ratio do you get?",
+      "prompt": "Write 72 : 96 in its simplest form.",
       "accept": [
         "3:4",
         "3 : 4",
@@ -439,29 +549,6 @@
       ]
     },
     {
-      "id": "shared_ratio_comparison",
-      "type": "step",
-      "label": "Compare the simplified ratios",
-      "description": "Both original ratios simplify to 3 : 4, so they are equivalent.",
-      "prompt": "Do the two simplified ratios match? Show the comparison.",
-      "accept": [
-        "3:4=3:4",
-        "3/4=3/4",
-        "3:4 equals 3:4",
-        "3/4 equals 3/4",
-        "both ratios simplify to 3:4",
-        "both are 3:4",
-        "they match",
-        "equal",
-        "same"
-      ],
-      "hints": [
-        "The first ratio simplifies to 3 : 4.",
-        "The second ratio also simplifies to 3 : 4.",
-        "Since the simplified ratios are equal, the original ratios are proportional."
-      ]
-    },
-    {
       "id": "m5_cross_multiply",
       "type": "method",
       "label": "Method 5: Cross Multiplication",
@@ -594,7 +681,7 @@
       "type": "step",
       "label": "Verify the second term",
       "description": "8 x 12 = 96, so the same factor works for the second term.",
-      "prompt": "Does multiplying 8 by 12 give 96?",
+      "prompt": "Multiply 8 by the same factor. Do you get 96?",
       "accept": [
         "yes",
         "8*12=96",
@@ -742,7 +829,7 @@
       "type": "step",
       "label": "Recognize equivalent ratios",
       "description": "Multiplying both terms of 6 : 8 by 12 gives 72 : 96, so the ratios are equivalent and proportional.",
-      "prompt": "Since both terms were multiplied by 12 to get the second ratio, what can you conclude?",
+      "prompt": "What does that tell you about 6 : 8 and 72 : 96?",
       "accept": [
         "proportional",
         "equivalent",
@@ -755,148 +842,187 @@
         "This gives an equivalent ratio.",
         "Equivalent ratios are proportional."
       ]
+    },
+    {
+      "id": "shared_ratio_comparison",
+      "type": "step",
+      "label": "Compare the simplified ratios",
+      "description": "Both original ratios simplify to 3 : 4, so they are equivalent.",
+      "prompt": "Do the two simplified ratios match? Show the comparison.",
+      "accept": [
+        "3:4=3:4",
+        "3/4=3/4",
+        "3:4 equals 3:4",
+        "3/4 equals 3/4",
+        "both ratios simplify to 3:4",
+        "both are 3:4",
+        "they match",
+        "equal",
+        "same"
+      ],
+      "hints": [
+        "The first ratio simplifies to 3 : 4.",
+        "The second ratio also simplifies to 3 : 4.",
+        "Since the simplified ratios are equal, the original ratios are proportional."
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "Yes, 6 : 8 and 72 : 96 are proportional.",
+      "prompt": "State your conclusion: Are 6 : 8 and 72 : 96 proportional?",
+      "accept": [
+        "yes",
+        "yes they are proportional",
+        "they are proportional",
+        "proportional",
+        "yes proportional",
+        "6:8 and 72:96 are proportional",
+        "yes, proportional"
+      ],
+      "hints": [
+        "Both ratios represent the same relationship.",
+        "Both ratios simplify to 3 : 4.",
+        "Yes, they are proportional."
+      ]
     }
   ],
   "edges": [
     {
       "from": "start",
+      "to": "given_extraction",
+      "label": "Identify the Ratios"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_simplify",
-      "label": "Method 1: Simplification"
-    },
-    {
-      "from": "start",
-      "to": "m2_fraction",
-      "label": "Method 2: Fraction Simplification"
-    },
-    {
-      "from": "start",
-      "to": "m3_prime",
-      "label": "Method 3: Prime Factorization"
-    },
-    {
-      "from": "start",
-      "to": "m4_reduce",
-      "label": "Method 4: Step-by-Step Reduction"
-    },
-    {
-      "from": "start",
-      "to": "m5_cross_multiply",
-      "label": "Method 5: Cross Multiplication"
-    },
-    {
-      "from": "start",
-      "to": "m6_scale",
-      "label": "Method 6: Scaling"
-    },
-    {
-      "from": "start",
-      "to": "m7_decimal",
-      "label": "Method 7: Decimal Comparison"
-    },
-    {
-      "from": "start",
-      "to": "m8_equivalent",
-      "label": "Method 8: Equivalent Ratio"
+      "label": "Method 1: Simplification (HCF)"
     },
     {
       "from": "m1_simplify",
       "to": "m1_s1",
-      "label": "Find HCF of first ratio"
+      "label": "Find HCF of 6 and 8"
     },
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Simplify first ratio"
+      "label": "Simplify 6 : 8"
     },
     {
       "from": "m1_s2",
       "to": "m1_s3",
-      "label": "Find HCF of second ratio"
+      "label": "Find HCF of 72 and 96"
     },
     {
       "from": "m1_s3",
       "to": "m1_s4",
-      "label": "Simplify second ratio"
+      "label": "Simplify 72 : 96"
     },
     {
       "from": "m1_s4",
       "to": "shared_ratio_comparison",
-      "label": "Compare simplified ratios"
+      "label": "Compare the simplified ratios"
+    },
+    {
+      "from": "method_choice",
+      "to": "m2_fraction",
+      "label": "Method 2: Fraction Simplification"
     },
     {
       "from": "m2_fraction",
       "to": "m2_s1",
-      "label": "Write both fractions"
+      "label": "Write both ratios as fractions"
     },
     {
       "from": "m2_s1",
       "to": "m2_s2",
-      "label": "Simplify first fraction"
+      "label": "Simplify 6/8"
     },
     {
       "from": "m2_s2",
       "to": "m2_s3",
-      "label": "Simplify second fraction"
+      "label": "Simplify 72/96"
     },
     {
       "from": "m2_s3",
       "to": "shared_ratio_comparison",
-      "label": "Compare simplified fractions"
+      "label": "Compare the simplified ratios"
+    },
+    {
+      "from": "method_choice",
+      "to": "m3_prime",
+      "label": "Method 3: Prime Factorization"
     },
     {
       "from": "m3_prime",
       "to": "m3_s1",
-      "label": "Factorize first ratio"
+      "label": "Factorize 6 and 8"
     },
     {
       "from": "m3_s1",
       "to": "m3_s2",
-      "label": "Factorize second ratio"
+      "label": "Factorize 72 and 96"
     },
     {
       "from": "m3_s2",
       "to": "m3_s3",
-      "label": "Simplify both ratios"
+      "label": "Simplify both factored ratios"
     },
     {
       "from": "m3_s3",
       "to": "shared_ratio_comparison",
-      "label": "Compare simplified ratios"
+      "label": "Compare the simplified ratios"
+    },
+    {
+      "from": "method_choice",
+      "to": "m4_reduce",
+      "label": "Method 4: Step-by-Step Reduction"
     },
     {
       "from": "m4_reduce",
       "to": "m4_s1",
-      "label": "Reduce first ratio"
+      "label": "Reduce 6 : 8 to 3 : 4"
     },
     {
       "from": "m4_s1",
       "to": "m4_s2",
-      "label": "Reduce second ratio"
+      "label": "Reduce 72 : 96 to 36 : 48"
     },
     {
       "from": "m4_s2",
       "to": "m4_s3",
-      "label": "Divide by 2"
+      "label": "Reduce 36 : 48 to 18 : 24"
     },
     {
       "from": "m4_s3",
       "to": "m4_s4",
-      "label": "Divide by 2"
+      "label": "Reduce 18 : 24 to 9 : 12"
     },
     {
       "from": "m4_s4",
       "to": "m4_s5",
-      "label": "Divide by 3"
+      "label": "Reduce 9 : 12 to 3 : 4"
     },
     {
       "from": "m4_s5",
       "to": "shared_ratio_comparison",
-      "label": "Compare simplified ratios"
+      "label": "Compare the simplified ratios"
     },
     {
-      "from": "shared_ratio_comparison",
-      "to": "conclusion",
-      "label": "Proportional"
+      "from": "method_choice",
+      "to": "m5_cross_multiply",
+      "label": "Method 5: Cross Multiplication"
     },
     {
       "from": "m5_cross_multiply",
@@ -906,52 +1032,62 @@
     {
       "from": "m5_s1",
       "to": "m5_s2",
-      "label": "Compute first product"
+      "label": "Compute 6 x 96"
     },
     {
       "from": "m5_s2",
       "to": "m5_s3",
-      "label": "Compute second product"
+      "label": "Compute 8 x 72"
     },
     {
       "from": "m5_s3",
       "to": "m5_s4",
-      "label": "Compare products"
+      "label": "Compare cross products"
     },
     {
       "from": "m5_s4",
       "to": "conclusion",
-      "label": "Proportional"
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
+      "to": "m6_scale",
+      "label": "Method 6: Scaling"
     },
     {
       "from": "m6_scale",
       "to": "m6_s1",
-      "label": "Find scaling factor"
+      "label": "Find the scale factor"
     },
     {
       "from": "m6_s1",
       "to": "m6_s2",
-      "label": "Verify second term"
+      "label": "Verify the second term"
     },
     {
       "from": "m6_s2",
       "to": "m6_s3",
-      "label": "Same factor"
+      "label": "Conclude from scaling"
     },
     {
       "from": "m6_s3",
       "to": "conclusion",
-      "label": "Proportional"
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
+      "to": "m7_decimal",
+      "label": "Method 7: Decimal Comparison"
     },
     {
       "from": "m7_decimal",
       "to": "m7_s1",
-      "label": "Convert first ratio"
+      "label": "Convert 6 : 8 to a decimal"
     },
     {
       "from": "m7_s1",
       "to": "m7_s2",
-      "label": "Convert second ratio"
+      "label": "Convert 72 : 96 to a decimal"
     },
     {
       "from": "m7_s2",
@@ -961,72 +1097,32 @@
     {
       "from": "m7_s3",
       "to": "conclusion",
-      "label": "Proportional"
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
+      "to": "m8_equivalent",
+      "label": "Method 8: Equivalent Ratio"
     },
     {
       "from": "m8_equivalent",
       "to": "m8_s1",
-      "label": "Multiply first ratio by 12"
+      "label": "Multiply 6 : 8 by 12"
     },
     {
       "from": "m8_s1",
       "to": "m8_s2",
-      "label": "Recognize equivalence"
+      "label": "Recognize equivalent ratios"
     },
     {
       "from": "m8_s2",
       "to": "conclusion",
-      "label": "Proportional"
+      "label": "Final Conclusion"
     },
     {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_simplify",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_fraction",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m3_prime",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m4_reduce",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m5_cross_multiply",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m6_scale",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m7_decimal",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m8_equivalent",
-      "label": "Choose a solution method"
+      "from": "shared_ratio_comparison",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

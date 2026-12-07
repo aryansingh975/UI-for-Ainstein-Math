@@ -2,7 +2,7 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp107-ex008",
     "problem_uuid": "g08-hegp107-ex008",
-    "problem_text": "For 120 students, the cook makes 15 kg of rice. On a rainy day, only 80 students come. How much rice should be made so that the food is not wasted?",
+    "problem_text": "For the mid-day meal in a school with 120 students, the cook usually makes 15 kg of rice. On a rainy day, only 80 students came to school. How many kilograms of rice should the cook make so that the food is not wasted?",
     "navigation_label": "Rice for 80 students",
     "problem_context": {
       "first": [
@@ -12,31 +12,31 @@
       "second": [
         80,
         10
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 Example 8 (Trairasika, the Rule of Three, p. 167)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for the proportional rice-allocation example. It uses the proportional ratio 120:15 :: 80:x and solves for x = 10.",
     "created": "2026-10-07",
     "total_methods": 3,
-    "total_nodes": 13,
-    "total_edges": 14
+    "total_nodes": 14,
+    "total_edges": 15,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "how much rice should be made"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "For the mid-day meal in a school with 120 students, the cook usually makes 15 kg of rice. On a rainy day, only 80 students came to school. How many kilograms of rice should the cook make so that the food is not wasted?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,37 +54,126 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "The cook uses 15 kg of rice for 120 students. On a rainy day, 80 students come. How much rice should be cooked?",
-      "prompt": "Set up a proportional relation and solve for the amount of rice for 80 students.",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "how much rice should be made"
+      ],
       "hints": [
-        "Use the idea that the ratio of students to rice is proportional.",
-        "Set up 120:15 :: 80:x.",
-        "Solve for x."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "The cook should make 10 kg of rice for 80 students.",
-      "prompt": "State the amount of rice required.",
-      "accept": [
-        "10 kg",
-        "10 kilograms",
-        "10 kg of rice",
-        "the cook should make 10 kg",
-        "10",
-        "10 kg rice"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the rice needed?",
+      "accept": [],
       "hints": [
-        "The scale factor is 2/3.",
-        "15 × 2/3 = 10.",
-        "So the correct amount is 10 kg."
-      ]
+        "What must stay the same as the number of students changes?",
+        "How do you get the rice for 80 students?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "keeping students : rice proportional",
+          "keywords": [
+            "ratio",
+            "proportion",
+            "proportional",
+            "per student",
+            "unit",
+            "factor",
+            "rule of three",
+            "::"
+          ],
+          "hints": [
+            "What must stay the same as the number of students changes?",
+            "Students to rice must stay in the same ratio."
+          ],
+          "answer": "Students : rice stays proportional."
+        },
+        {
+          "id": "C2",
+          "idea": "using it for 80 students",
+          "keywords": [
+            "80",
+            "multiply",
+            "times",
+            "2/3",
+            "scale",
+            "for 80"
+          ],
+          "hints": [
+            "How do you get the rice for 80 students?",
+            "Use the same rate (or factor) for 80 students."
+          ],
+          "answer": "15 × 80/120 = 10 kg."
+        }
+      ],
+      "path_signals": {
+        "m1_ratio": [
+          "factor",
+          "2/3",
+          "scale"
+        ],
+        "m2_unit_rate": [
+          "per student",
+          "unit",
+          "one student"
+        ],
+        "m3_cross": [
+          "cross",
+          "proportion",
+          "::",
+          "rule of three"
+        ]
+      },
+      "default_path": "m3_cross",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "120 - 80",
+            "40 less",
+            "subtract 40",
+            "15 - 40",
+            "minus 40"
+          ],
+          "response": "Fewer students means less rice, but subtracting doesn't keep it fair. How does the rice change when the students go from 120 to 80?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the rice needed?",
+      "retry_response": "Use that idea and try the plan again: how will you find the rice needed?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If 4 students need 2 kg, how much does 1 student need?",
+          "understanding": "1/2 kg"
+        },
+        {
+          "id": "K2",
+          "question": "80 is what fraction of 120?",
+          "understanding": "2/3"
+        },
+        {
+          "id": "K3",
+          "question": "What is 2/3 of 15?",
+          "understanding": "10"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: students and rice stay proportional; 120 : 15 :: 80 : ?, so the rice is 15 × 80/120.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_ratio",
@@ -127,7 +216,7 @@
       "type": "step",
       "label": "Apply the factor to the rice",
       "description": "15 × 2/3 = 10.",
-      "prompt": "Multiply 15 kg by the same factor 2/3.",
+      "prompt": "Use that factor on the rice. How much rice is needed?",
       "accept": [
         "10",
         "10 kg",
@@ -179,7 +268,7 @@
       "type": "step",
       "label": "Multiply by 80 students",
       "description": "80 × 1/8 = 10.",
-      "prompt": "Use the per-student amount for 80 students.",
+      "prompt": "How much rice for 80 students?",
       "accept": [
         "10",
         "10 kg",
@@ -241,23 +330,71 @@
         "120x = 1200.",
         "Divide both sides by 120: x = 10."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "The cook should make 10 kg of rice for 80 students.",
+      "prompt": "State the amount of rice required.",
+      "accept": [
+        "10 kg",
+        "10 kilograms",
+        "10 kg of rice",
+        "the cook should make 10 kg",
+        "10",
+        "10 kg rice"
+      ],
+      "hints": [
+        "The scale factor is 2/3.",
+        "15 × 2/3 = 10.",
+        "So the correct amount is 10 kg."
+      ],
+      "answer_values": [
+        "10"
+      ]
     }
   ],
   "edges": [
     {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "Identify Given Information"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "m1_ratio",
+      "label": "Method 1: Proportional scaling"
+    },
+    {
       "from": "m1_ratio",
       "to": "m1_s1",
-      "label": "Find scale factor"
+      "label": "Find the scale factor"
     },
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Apply factor"
+      "label": "Apply the factor to the rice"
     },
     {
       "from": "m1_s2",
       "to": "conclusion",
-      "label": "Compute answer"
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
+      "to": "m2_unit_rate",
+      "label": "Method 2: Unit rate"
     },
     {
       "from": "m2_unit_rate",
@@ -267,52 +404,32 @@
     {
       "from": "m2_s1",
       "to": "m2_s2",
-      "label": "For 80 students"
+      "label": "Multiply by 80 students"
     },
     {
       "from": "m2_s2",
       "to": "conclusion",
-      "label": "Compute answer"
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
+      "to": "m3_cross",
+      "label": "Method 3: Cross multiplication"
     },
     {
       "from": "m3_cross",
       "to": "m3_s1",
-      "label": "Set up equation"
+      "label": "Set up the proportion"
     },
     {
       "from": "m3_s1",
       "to": "m3_s2",
-      "label": "Solve equation"
+      "label": "Solve the equation"
     },
     {
       "from": "m3_s2",
       "to": "conclusion",
-      "label": "Final amount"
-    },
-    {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_ratio",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_unit_rate",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m3_cross",
-      "label": "Choose a solution method"
+      "label": "Final Conclusion"
     }
   ]
 }

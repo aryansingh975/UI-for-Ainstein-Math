@@ -1,0 +1,354 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-shrines-q5",
+    "problem_uuid": "g08-hegp206-shrines-q5",
+    "problem_text": "There are 3 shrines, each with a magical pond in the front. If anyone dips flowers into these magical ponds, the number of flowers doubles. A person has some flowers. He dips them all in the first pond and then places some flowers in shrine 1. Next, he dips the remaining flowers in the second pond and places some flowers in shrine 2. Finally, he dips the remaining flowers in the third pond and then places them all in shrine 3. If he placed an equal number of flowers in each shrine, how many flowers did he start with? How many flowers did he place in each shrine?",
+    "solver_key": "P2 6.6-5",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Start x, k in each shrine: 2x − k, 4x − 3k, 8x − 6k = k, so 8x = 7k; smallest x = 7, k = 8.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q5 (pp. 145–146)"
+    },
+    "navigation_label": "Three Shrines and Magical Ponds",
+    "total_methods": 1,
+    "identity_vars": [
+      "x",
+      "k"
+    ],
+    "identity_truth": false,
+    "total_nodes": 10,
+    "total_edges": 9
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "There are 3 shrines, each with a magical pond in the front. If anyone dips flowers into these magical ponds, the number of flowers doubles. A person has some flowers. He dips them all in the first pond and then places some flowers in shrine 1. Next, he dips the remaining flowers in the second pond and places some flowers in shrine 2. Finally, he dips the remaining flowers in the third pond and then places them all in shrine 3. If he placed an equal number of flowers in each shrine, how many flowers did he start with? How many flowers did he place in each shrine?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Each pond doubles the flowers; the same number goes into each of the 3 shrines; all the flowers end up in shrine 3.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "each pond doubles the flowers and each shrine gets the same number",
+        "ponds double, equal number in each shrine"
+      ],
+      "hints": [
+        "What do the ponds do?",
+        "What is the same for every shrine?",
+        "Each pond doubles the flowers; each shrine gets the same number"
+      ],
+      "optional": false,
+      "keywords": [
+        "double"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The number of flowers at the start, and the number in each shrine.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "how many flowers at the start and in each shrine",
+        "the starting flowers and flowers per shrine"
+      ],
+      "hints": [
+        "Read the questions.",
+        "There are two things to find.",
+        "The flowers at the start, and in each shrine"
+      ],
+      "optional": false,
+      "keywords": [
+        "shrine|start"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the numbers of flowers?",
+      "accept": [],
+      "hints": [
+        "What don't you know? How can you name them?",
+        "How many flowers are left after the first pond and shrine?",
+        "What happens at the third shrine?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using letters for the unknowns",
+          "keywords": [
+            "let",
+            "x",
+            "k",
+            "letter",
+            "variable",
+            "unknown"
+          ],
+          "hints": [
+            "What don't you know? How can you name them?",
+            "Let the flowers at the start be x and the flowers per shrine be k."
+          ],
+          "answer": "Let x be the starting flowers and k the flowers per shrine."
+        },
+        {
+          "id": "C2",
+          "idea": "following the flowers through each pond and shrine",
+          "keywords": [
+            "double",
+            "2x",
+            "pond",
+            "each step",
+            "remaining",
+            "left"
+          ],
+          "hints": [
+            "How many flowers are left after the first pond and shrine?",
+            "Double, then take away k: 2x − k."
+          ],
+          "answer": "Track the flowers: 2x − k, then 4x − 3k, then 8x − 6k."
+        },
+        {
+          "id": "C3",
+          "idea": "using the last shrine to make an equation",
+          "keywords": [
+            "equation",
+            "equal",
+            "last shrine",
+            "= k",
+            "all the flowers"
+          ],
+          "hints": [
+            "What happens at the third shrine?",
+            "Everything left goes to shrine 3, which gets k."
+          ],
+          "answer": "8x − 6k = k, so 8x = 7k."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "x",
+          "letter"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "halve",
+            "divide by 2 each",
+            "work backwards"
+          ],
+          "response": "Working backwards can work, but how many flowers end in shrine 3? Try naming the unknowns."
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the numbers of flowers?",
+      "retry_response": "Use that idea and try the plan again: how will you find the numbers of flowers?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If you have x flowers and a pond doubles them, how many?",
+          "understanding": "2x"
+        },
+        {
+          "id": "K2",
+          "question": "You have 2x and place k in a shrine. How many are left?",
+          "understanding": "2x − k"
+        },
+        {
+          "id": "K3",
+          "question": "If 8x = 7k, what are the smallest whole numbers x and k?",
+          "understanding": "x = 7, k = 8"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let x be the starting flowers and k the flowers per shrine; follow the flowers through each pond and shrine; the last shrine gives 8x − 6k = k.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Follow the Flowers with Letters",
+      "description": "2x − k, 4x − 3k, 8x − 6k = k.",
+      "prompt": "Let x be the starting flowers and k the flowers per shrine.",
+      "accept": [
+        "Let x be the starting flowers and k the flowers per shrine."
+      ],
+      "hints": [],
+      "jev_description": "Letters: start x, k per shrine; after pond 1 and shrine 1: 2x − k; after pond 2 and shrine 2: 4x − 3k; pond 3: 8x − 6k = k; 8x = 7k; x = 7, k = 8."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "After Shrine 1",
+      "description": "2x − k",
+      "prompt": "Let the starting flowers be x and the flowers per shrine be k. How many are left after shrine 1?",
+      "accept": [
+        "2x - k"
+      ],
+      "hints": [
+        "The pond doubles x.",
+        "Then k go into shrine 1.",
+        "2x − k"
+      ],
+      "identity_step": {
+        "value": "2*x - k"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "After Shrine 2",
+      "description": "2(2x − k) − k = 4x − 3k",
+      "prompt": "How many are left after shrine 2?",
+      "accept": [
+        "2(2x - k) - k = 4x - 3k"
+      ],
+      "hints": [
+        "Double what was left.",
+        "Then take k away again.",
+        "4x − 3k"
+      ],
+      "identity_step": {
+        "value": "4*x - 3*k"
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "The Last Shrine",
+      "description": "2(4x − 3k) = k, i.e. 8x − 6k = k, so 8x = 7k",
+      "prompt": "What happens at the third pond and shrine? Write an equation.",
+      "accept": [
+        "8x - 6k = k",
+        "8x = 7k"
+      ],
+      "hints": [
+        "The third pond doubles what is left.",
+        "All of it goes into shrine 3, which gets k.",
+        "8x − 6k = k"
+      ],
+      "identity_step": {
+        "equation": "8*x - 7*k"
+      }
+    },
+    {
+      "id": "m1_s4",
+      "type": "step",
+      "label": "Smallest Whole Numbers",
+      "description": "8x = 7k, so x = 7 and k = 8.",
+      "prompt": "What are the smallest whole numbers x and k that work?",
+      "accept": [
+        "x = 7, k = 8"
+      ],
+      "hints": [
+        "8x = 7k: x must be a multiple of …?",
+        "Try x = 7.",
+        "x = 7, k = 8"
+      ],
+      "identity_step": {
+        "contains": [
+          "7",
+          "8"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "He started with 7 flowers and placed 8 in each shrine (any multiple also works: 14 and 16, …).",
+      "prompt": "So how many flowers did he start with, and how many in each shrine?",
+      "accept": [
+        "7 flowers at the start and 8 in each shrine",
+        "he started with 7 and placed 8 in each"
+      ],
+      "hints": [
+        "Use x and k.",
+        "x is the start, k is each shrine.",
+        "7 at the start, 8 in each shrine"
+      ],
+      "answer_values": [
+        "7",
+        "8"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Follow the Flowers with Letters"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "After Shrine 1"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "After Shrine 2"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "The Last Shrine"
+    },
+    {
+      "from": "m1_s3",
+      "to": "m1_s4",
+      "label": "Smallest Whole Numbers"
+    },
+    {
+      "from": "m1_s4",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

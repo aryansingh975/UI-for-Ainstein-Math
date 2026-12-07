@@ -9,19 +9,21 @@
     "sympy_can_finish": false,
     "sympy_note": "x is half the chord, AP. sympy_can_finish is false because finding x is not the final answer (the chord is 2x = 8), and x² = 16 also has the root −4; the conclusion node decides when the problem is solved.",
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for NCERT Ex 10.2 Q7 (chord of the larger of two concentric circles touching the smaller). Both methods start with Pythagoras in triangle OPA (OP ⊥ AB) and rearrange to x² = 5² − 3²; they differ at step 3: squaring and subtracting (25 − 9) or factorising as a difference of squares ((5 − 3)(5 + 3)). Then AP = 4 and AB = 2 × AP = 8.",
     "created": "2026-11-01",
     "total_methods": 2,
-    "total_nodes": 16,
-    "total_edges": 18,
+    "total_nodes": 15,
+    "total_edges": 16,
     "problem_context": {
       "chapter": "10",
       "topic": "Circles",
       "grade": "10",
-      "source": "NCERT Class 10 Mathematics, Chapter 10 Circles, Exercise 10.2, Q7"
+      "source": "NCERT Class 10 Mathematics, Chapter 10 Circles, Exercise 10.2 Q7"
     },
-    "navigation_label": "Concentric Circles 5 cm and 3 cm: Length of the Chord"
+    "navigation_label": "Concentric Circles 5 cm and 3 cm: Length of the Chord",
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -31,12 +33,10 @@
       "type": "start",
       "label": "Problem Statement",
       "description": "Two concentric circles are of radii 5 cm and 3 cm. Find the length of the chord of the larger circle which touches the smaller circle.",
-      "prompt": "Read the problem. The chord AB of the larger circle touches the smaller circle at P. Find the length of AB.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Draw both circles with the same centre O and the chord AB touching the inner circle at P.",
-        "OP is perpendicular to AB, and the perpendicular from the centre bisects the chord.",
-        "Find AP with Pythagoras' theorem, then double it."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -77,26 +77,118 @@
       "optional": true
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Answer",
-      "description": "chord = 8 cm",
-      "prompt": "State your final answer: how long is the chord?",
-      "accept": [
-        "the chord is 8 cm",
-        "chord = 8 cm",
-        "the length of the chord is 8 cm",
-        "AB = 8 cm",
-        "length of chord = 8 cm",
-        "8 cm",
-        "chord = 8",
-        "8"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the chord?",
+      "accept": [],
       "hints": [
-        "AP = 4 cm and P is the midpoint of AB.",
-        "AB = 2 × 4 = 8.",
-        "The chord is 8 cm long."
-      ]
+        "The chord touches the small circle. What does that tell you?",
+        "Which right triangle can you use?",
+        "Is AP the whole chord?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "the radius of the small circle is perpendicular to the chord",
+          "keywords": [
+            "perpendicular",
+            "90",
+            "right angle",
+            "tangent",
+            "touches"
+          ],
+          "hints": [
+            "The chord touches the small circle. What does that tell you?",
+            "The chord is a tangent to the small circle, so the radius 3 cm is perpendicular to it."
+          ],
+          "answer": "OP ⊥ AB at P."
+        },
+        {
+          "id": "C2",
+          "idea": "using Pythagoras for half the chord",
+          "keywords": [
+            "pythagoras",
+            "x² + 3²",
+            "x^2 + 3^2",
+            "5² - 3²",
+            "half",
+            "ap"
+          ],
+          "hints": [
+            "Which right triangle can you use?",
+            "O, P and A: OA = 5 is the hypotenuse, OP = 3."
+          ],
+          "answer": "AP² + 3² = 5², so AP = 4."
+        },
+        {
+          "id": "C3",
+          "idea": "doubling to get the whole chord",
+          "keywords": [
+            "double",
+            "2 ×",
+            "midpoint",
+            "bisect",
+            "whole chord",
+            "8"
+          ],
+          "hints": [
+            "Is AP the whole chord?",
+            "The perpendicular from the centre bisects the chord."
+          ],
+          "answer": "AB = 2 × 4 = 8 cm."
+        }
+      ],
+      "path_signals": {
+        "m1_subtract": [
+          "square and subtract",
+          "25 - 9"
+        ],
+        "m2_diff_squares": [
+          "difference of squares",
+          "(5 - 3)(5 + 3)"
+        ]
+      },
+      "default_path": "m1_subtract",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "5 - 3",
+            "2 cm",
+            "difference of the radii",
+            "5 + 3 = 8"
+          ],
+          "response": "The chord isn't found by adding or subtracting the radii. Which right triangle can you draw?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the chord?",
+      "retry_response": "Use that idea and try the plan again: how will you find the chord?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "A chord touches a smaller concentric circle. What angle does the small radius make with it?",
+          "understanding": "90°"
+        },
+        {
+          "id": "K2",
+          "question": "What is √(25 − 9)?",
+          "understanding": "4"
+        },
+        {
+          "id": "K3",
+          "question": "If AP = 4 and P is the midpoint, what is AB?",
+          "understanding": "8"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: the small radius is perpendicular to the chord; use Pythagoras for half the chord (AP² + 3² = 5²), then double it.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_subtract",
@@ -244,46 +336,6 @@
       "jev_description": "Difference of two squares. Steps: (1) OP ⊥ AB so x^2 + 3^2 = 5^2 with x = AP, (2) x^2 = 5^2 - 3^2, (3) factorise: x^2 = (5 - 3)(5 + 3) = 2 × 8 = 16, (4) x = 4, (5) AB = 2 × 4 = 8. Steps 1-2 are the same as square-and-subtract; writing (5 - 3)(5 + 3) is what identifies this method."
     },
     {
-      "id": "m2_s1",
-      "type": "step",
-      "label": "Right angle at the point of contact",
-      "description": "The chord AB touches the smaller circle at P, so OP = 3 cm is perpendicular to AB and P is the midpoint of AB. In triangle OPA: AP² + OP² = OA², i.e. x² + 3² = 5² with AP = x.",
-      "prompt": "OP is perpendicular to the chord AB. Let AP = x. Write Pythagoras' theorem for triangle OPA.",
-      "accept": [
-        "x^2 + 3^2 = 5^2",
-        "x² + 3² = 5²",
-        "x^2+3^2=5^2",
-        "AP^2 + OP^2 = OA^2",
-        "AP² + OP² = OA²",
-        "AP^2 + 3^2 = 5^2",
-        "x^2 + 9 = 25"
-      ],
-      "hints": [
-        "AB is a tangent to the smaller circle at P, so OP ⊥ AB.",
-        "OA is a radius of the larger circle (5 cm) and OP of the smaller one (3 cm).",
-        "x² + 3² = 5²"
-      ]
-    },
-    {
-      "id": "m2_s2",
-      "type": "step",
-      "label": "Make x² the subject",
-      "description": "Subtract 3² from both sides: x² = 5² − 3².",
-      "prompt": "Rearrange to get x² on its own. What is x² equal to?",
-      "accept": [
-        "x^2 = 5^2 - 3^2",
-        "x² = 5² − 3²",
-        "x^2=5^2-3^2",
-        "AP^2 = OA^2 - OP^2",
-        "AP^2 = 5^2 - 3^2"
-      ],
-      "hints": [
-        "Move 3² to the other side.",
-        "Its sign changes from + to −.",
-        "x² = 5² − 3²"
-      ]
-    },
-    {
       "id": "m2_s3",
       "type": "step",
       "label": "Factorise as a difference of squares",
@@ -346,23 +398,60 @@
         "AB = 2 × AP",
         "AB = 2 × 4 = 8"
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "chord = 8 cm",
+      "prompt": "State your final answer: how long is the chord?",
+      "accept": [
+        "the chord is 8 cm",
+        "chord = 8 cm",
+        "the length of the chord is 8 cm",
+        "AB = 8 cm",
+        "length of chord = 8 cm",
+        "8 cm",
+        "chord = 8",
+        "8"
+      ],
+      "hints": [
+        "AP = 4 cm and P is the midpoint of AB.",
+        "AB = 2 × 4 = 8.",
+        "The chord is 8 cm long."
+      ]
     }
   ],
   "edges": [
     {
       "from": "start",
+      "to": "given_extraction",
+      "label": "Identify the Given Information"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_subtract",
       "label": "Method 1: Square and Subtract"
     },
     {
       "from": "m1_subtract",
       "to": "m1_s1",
-      "label": "Pythagoras"
+      "label": "Right angle at the point of contact"
     },
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Rearrange"
+      "label": "Make x² the subject"
     },
     {
       "from": "m1_s2",
@@ -372,72 +461,47 @@
     {
       "from": "m1_s3",
       "to": "m1_s4",
-      "label": "Square root"
+      "label": "Take the square root"
     },
     {
       "from": "m1_s4",
       "to": "m1_s5",
-      "label": "Double"
+      "label": "Double to get the chord"
     },
     {
       "from": "m1_s5",
       "to": "conclusion",
-      "label": "chord = 8 cm"
+      "label": "Final Answer"
     },
     {
-      "from": "start",
+      "from": "method_choice",
       "to": "m2_diff_squares",
       "label": "Method 2: Difference of Two Squares"
     },
     {
       "from": "m2_diff_squares",
-      "to": "m2_s1",
-      "label": "Pythagoras"
+      "to": "m1_s1",
+      "label": "Right angle at the point of contact"
     },
     {
-      "from": "m2_s1",
-      "to": "m2_s2",
-      "label": "Rearrange"
-    },
-    {
-      "from": "m2_s2",
+      "from": "m1_s2",
       "to": "m2_s3",
-      "label": "Factorise"
+      "label": "Factorise as a difference of squares"
     },
     {
       "from": "m2_s3",
       "to": "m2_s4",
-      "label": "Square root"
+      "label": "Take the square root"
     },
     {
       "from": "m2_s4",
       "to": "m2_s5",
-      "label": "Double"
+      "label": "Double to get the chord"
     },
     {
       "from": "m2_s5",
       "to": "conclusion",
-      "label": "chord = 8 cm"
-    },
-    {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_subtract",
-      "label": "Method 1: Square and Subtract"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_diff_squares",
-      "label": "Method 2: Difference of Two Squares"
+      "label": "Final Answer"
     }
   ]
 }

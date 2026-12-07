@@ -2,22 +2,25 @@
   "graph_meta": {
     "graph_id": "sg-b2c3d4e5-f6a7-8901-bcde-f23456789012",
     "problem_uuid": "g08-hegp201-ex-p22-q1",
-    "problem_text": "₹20,000 is deposited at 10% per annum. Find the simple interest and compound interest for 2 years. Find the difference.",
+    "problem_text": "Bank of Yahapur offers an interest of 10% p.a. Compare how much one gets if they deposit ₹20,000 for a period of 2 years with compounding and without compounding annually.",
     "navigation_label": "SI vs CI Comparison",
     "problem_context": {
       "chapter": 9,
       "topic": "Percentages / Fractions in Disguise",
       "difficulty": "Hard",
       "subject": "Mathematics",
-      "grade": 8
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 1 Fractions in Disguise, Figure it Out Q1 (p. 22)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution graph for computing Simple Interest and Compound Interest on ₹20,000 at 10% p.a. for 2 years and finding the difference.",
     "created": "2026-10-12",
     "total_methods": 1,
     "total_nodes": 12,
-    "total_edges": 11
+    "total_edges": 11,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -26,13 +29,11 @@
       "id": "start",
       "type": "start",
       "label": "Problem Statement",
-      "description": "₹20,000 is deposited at 10% per annum. Find the simple interest and compound interest for 2 years and the difference.",
-      "prompt": "₹20,000 is deposited at 10% per annum. Find the simple interest and compound interest for 2 years. Also find the difference. Where will you begin?",
+      "description": "Bank of Yahapur offers an interest of 10% p.a. Compare how much one gets if they deposit ₹20,000 for a period of 2 years with compounding and without compounding annually.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "This problem has three parts: calculate SI, calculate CI, then find the difference.",
-        "Both SI and CI use the same principal (₹20,000), rate (10%), and time (2 years).",
-        "Start by identifying P, R, and T, then apply the SI and CI formulas separately."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -78,6 +79,117 @@
       ]
     },
     {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you compare the two?",
+      "accept": [],
+      "hints": [
+        "Without compounding, how much interest each year?",
+        "With compounding, what is the second year's interest on?",
+        "How do you compare the two?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "simple interest (without compounding)",
+          "keywords": [
+            "simple",
+            "without compounding",
+            "si",
+            "p × r × t",
+            "same interest each year",
+            "2000 each year"
+          ],
+          "hints": [
+            "Without compounding, how much interest each year?",
+            "10% of ₹20,000 every year."
+          ],
+          "answer": "SI = 20000 × 10 × 2 / 100 = 4000."
+        },
+        {
+          "id": "C2",
+          "idea": "compound interest (year by year)",
+          "keywords": [
+            "compound",
+            "ci",
+            "year by year",
+            "on the new amount",
+            "22000",
+            "interest on interest"
+          ],
+          "hints": [
+            "With compounding, what is the second year's interest on?",
+            "On the amount after year 1."
+          ],
+          "answer": "Year 1: 2000 → 22000; year 2: 2200 → 24200."
+        },
+        {
+          "id": "C3",
+          "idea": "comparing them",
+          "keywords": [
+            "difference",
+            "compare",
+            "more",
+            "4200 - 4000",
+            "subtract"
+          ],
+          "hints": [
+            "How do you compare the two?",
+            "Find the difference."
+          ],
+          "answer": "4200 − 4000 = 200."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "simple",
+          "compound",
+          "year"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "20% of 20000",
+            "10% twice is the same",
+            "same for both",
+            "no difference"
+          ],
+          "response": "With compounding, the second year's interest is on more money. Is it really the same?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you compare the two?",
+      "retry_response": "Use that idea and try the plan again: how will you compare the two?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 10% of ₹20,000?",
+          "understanding": "₹2000"
+        },
+        {
+          "id": "K2",
+          "question": "What is 10% of ₹22,000?",
+          "understanding": "₹2200"
+        },
+        {
+          "id": "K3",
+          "question": "What is 4200 − 4000?",
+          "understanding": "200"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: work out simple interest for 2 years, then compound interest year by year, and compare.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
       "id": "method1",
       "type": "method",
       "label": "Method 1: SI then CI then Difference",
@@ -101,7 +213,7 @@
       "type": "step",
       "label": "Calculate Simple Interest",
       "description": "Apply SI = P × R × T / 100 with P=20000, R=10, T=2.",
-      "prompt": "Calculate SI: (20000 × 10 × 2) / 100 = ?",
+      "prompt": "What is the simple interest for 2 years?",
       "accept": [
         "₹4000",
         "4000",
@@ -122,7 +234,7 @@
       "type": "step",
       "label": "Amount with Simple Interest",
       "description": "Total amount after 2 years under SI = P + SI.",
-      "prompt": "What is the total amount after 2 years with simple interest? Amount = P + SI = 20000 + 4000 = ?",
+      "prompt": "What is the amount after 2 years without compounding?",
       "accept": [
         "₹24,000",
         "24000",
@@ -142,7 +254,7 @@
       "type": "step",
       "label": "CI – Year 1 Interest and Amount",
       "description": "Calculate interest for Year 1 on the original principal, then find the amount at end of Year 1.",
-      "prompt": "For Compound Interest, calculate Year 1 interest: 20000 × 10/100 = ? Then find the amount at the end of Year 1.",
+      "prompt": "With compounding, what are the interest and the amount after year 1?",
       "accept": [
         "Interest = ₹2000, Amount = ₹22,000",
         "Year 1 interest = 2000, Amount = 22000",
@@ -162,7 +274,7 @@
       "type": "step",
       "label": "CI – Year 2 Interest and Amount",
       "description": "Calculate interest for Year 2 on ₹22,000 (new principal), then find amount at end of Year 2.",
-      "prompt": "For Year 2, interest is calculated on ₹22,000. Calculate: 22000 × 10/100 = ? Then find the total amount.",
+      "prompt": "And after year 2?",
       "accept": [
         "Interest = ₹2200, Amount = ₹24,200",
         "Year 2 interest = 2200, Amount = 24200",
@@ -182,7 +294,7 @@
       "type": "step",
       "label": "Calculate Total Compound Interest",
       "description": "CI = Final Amount − Original Principal = 24200 − 20000.",
-      "prompt": "What is the total Compound Interest earned? CI = Final Amount − Principal = 24200 − 20000 = ?",
+      "prompt": "What is the total compound interest?",
       "accept": [
         "₹4200",
         "4200",
@@ -203,7 +315,7 @@
       "type": "step",
       "label": "Find the Difference (CI − SI)",
       "description": "Calculate the difference between compound interest and simple interest.",
-      "prompt": "Now find the difference: CI − SI = 4200 − 4000 = ?",
+      "prompt": "How much more does one get with compounding?",
       "accept": [
         "₹200",
         "200",
@@ -217,25 +329,6 @@
         "Subtract the simple interest from the compound interest.",
         "Difference = CI − SI = 4,200 − 4,000.",
         "Difference = ₹200."
-      ]
-    },
-    {
-      "id": "step_verify",
-      "type": "step",
-      "label": "Summarise All Results",
-      "description": "State SI, amount with SI, CI, amount with CI, and the difference.",
-      "prompt": "Summarise all results: SI = ?, Total with SI = ?, CI = ?, Total with CI = ?, Difference = ?",
-      "accept": [
-        "SI = ₹4000, Amount = ₹24000, CI = ₹4200, Amount = ₹24200, Difference = ₹200",
-        "SI 4000, CI 4200, difference 200",
-        "SI=4000, CI=4200, diff=200",
-        "Simple Interest ₹4000, Compound Interest ₹4200, Difference ₹200",
-        "SI ₹4000 CI ₹4200 Difference ₹200"
-      ],
-      "hints": [
-        "Collect all three answers together.",
-        "You found SI = ₹4,000 and CI = ₹4,200 in the previous steps.",
-        "SI = ₹4,000 (Amount ₹24,000); CI = ₹4,200 (Amount ₹24,200); Difference = ₹200."
       ]
     },
     {
@@ -263,47 +356,58 @@
   "edges": [
     {
       "from": "start",
-      "to": "given_extraction"
+      "to": "given_extraction",
+      "label": "Extract Given Information"
     },
     {
       "from": "given_extraction",
-      "to": "goal_extraction"
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
-      "to": "method1"
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Method 1: SI then CI then Difference"
     },
     {
       "from": "method1",
-      "to": "step_si_calc"
+      "to": "step_si_calc",
+      "label": "Calculate Simple Interest"
     },
     {
       "from": "step_si_calc",
-      "to": "step_si_amount"
+      "to": "step_si_amount",
+      "label": "Amount with Simple Interest"
     },
     {
       "from": "step_si_amount",
-      "to": "step_ci_year1"
+      "to": "step_ci_year1",
+      "label": "CI – Year 1 Interest and Amount"
     },
     {
       "from": "step_ci_year1",
-      "to": "step_ci_year2"
+      "to": "step_ci_year2",
+      "label": "CI – Year 2 Interest and Amount"
     },
     {
       "from": "step_ci_year2",
-      "to": "step_ci_total"
+      "to": "step_ci_total",
+      "label": "Calculate Total Compound Interest"
     },
     {
       "from": "step_ci_total",
-      "to": "step_difference"
+      "to": "step_difference",
+      "label": "Find the Difference (CI − SI)"
     },
     {
       "from": "step_difference",
-      "to": "step_verify"
-    },
-    {
-      "from": "step_verify",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

@@ -8,31 +8,31 @@
       "delhi_area": 1484,
       "delhi_pop": 30000000,
       "mumbai_area": 550,
-      "mumbai_pop": 20000000
+      "mumbai_pop": 20000000,
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.6 Figure it Out Q3 (p. 176)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for comparing the population densities of Delhi and Mumbai and identifying the more crowded city.",
     "created": "2026-10-11",
     "total_methods": 1,
-    "total_nodes": 7,
-    "total_edges": 6
+    "total_nodes": 8,
+    "total_edges": 7,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "which city is more crowded and why"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "The area of Delhi is 1,484 sq. km and the area of Mumbai is 550 sq. km. The population of Delhi is approximately 30 million and that of Mumbai is 20 million people. Which city is more crowded? Why do you say so?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -50,37 +50,117 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Compare the two cities by population per square kilometre.",
-      "prompt": "Find the density of each city and compare them.",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "which city is more crowded and why"
+      ],
       "hints": [
-        "Population density means people per square kilometre.",
-        "Delhi density = population ÷ area.",
-        "Mumbai density = population ÷ area."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "Mumbai is more crowded because it has about 36,364 people per sq km, while Delhi has about 20,216 people per sq km.",
-      "prompt": "State which city is more crowded and why.",
-      "accept": [
-        "Mumbai is more crowded",
-        "mumbai",
-        "mumbai is more crowded because it has more people per square kilometre",
-        "mumbai 36364 vs delhi 20216",
-        "mumbai has higher density",
-        "delhi is less crowded"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you decide which city is more crowded?",
+      "accept": [],
       "hints": [
-        "Mumbai density ≈ 36,364 people/sq km.",
-        "Delhi density ≈ 20,216 people/sq km.",
-        "Since 36,364 > 20,216, Mumbai is more crowded."
-      ]
+        "What tells you how crowded a place is?",
+        "Then what do you do?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding people per sq. km for each city",
+          "keywords": [
+            "per sq",
+            "density",
+            "divide",
+            "population ÷ area",
+            "people per",
+            "÷ 1484",
+            "÷ 550"
+          ],
+          "hints": [
+            "What tells you how crowded a place is?",
+            "Divide the people by the area."
+          ],
+          "answer": "People per sq. km for each city."
+        },
+        {
+          "id": "C2",
+          "idea": "comparing them",
+          "keywords": [
+            "compare",
+            "same",
+            "equal",
+            "match",
+            "check",
+            "cross",
+            "both",
+            "more",
+            "bigger",
+            "higher"
+          ],
+          "hints": [
+            "Then what do you do?",
+            "Compare the two numbers."
+          ],
+          "answer": "Mumbai has more people per sq. km."
+        }
+      ],
+      "path_signals": {
+        "m1_density": [
+          "per sq",
+          "density",
+          "divide"
+        ]
+      },
+      "default_path": "m1_density",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "delhi has more people",
+            "30 million is more",
+            "bigger population",
+            "more people in delhi"
+          ],
+          "response": "Delhi has more people, but also much more land. Compare the people for each sq. km."
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you decide which city is more crowded?",
+      "retry_response": "Use that idea and try the plan again: how will you decide which city is more crowded?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "1000 people live on 10 sq. km. How many per sq. km?",
+          "understanding": "100"
+        },
+        {
+          "id": "K2",
+          "question": "What is 20,000,000 ÷ 550, roughly?",
+          "understanding": "About 36,364"
+        },
+        {
+          "id": "K3",
+          "question": "Which is more crowded: 20,000 or 36,000 people per sq. km?",
+          "understanding": "36,000"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: divide each city's population by its area and compare the people per sq. km.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_density",
@@ -105,7 +185,7 @@
       "type": "step",
       "label": "Compute Delhi density",
       "description": "30,000,000 ÷ 1,484 ≈ 20,216 people per sq km.",
-      "prompt": "What is Delhi's population density?",
+      "prompt": "How many people per sq. km are there in Delhi?",
       "accept": [
         "20216",
         "20216 people per sq km",
@@ -122,7 +202,7 @@
       "type": "step",
       "label": "Compute Mumbai density",
       "description": "20,000,000 ÷ 550 ≈ 36,364 people per sq km.",
-      "prompt": "What is Mumbai's population density?",
+      "prompt": "And in Mumbai?",
       "accept": [
         "36364",
         "36364 people per sq km",
@@ -133,38 +213,59 @@
         "20,000,000 ÷ 550 ≈ 36,364.",
         "Mumbai is about 36,364 people per square kilometre."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "Mumbai is more crowded: about 36,364 people per sq. km against about 20,216 in Delhi.",
+      "prompt": "State which city is more crowded and why.",
+      "accept": [
+        "Mumbai is more crowded",
+        "Mumbai, because it has more people per sq. km"
+      ],
+      "hints": [
+        "Mumbai density ≈ 36,364 people/sq km.",
+        "Delhi density ≈ 20,216 people/sq km.",
+        "Since 36,364 > 20,216, Mumbai is more crowded."
+      ]
     }
   ],
   "edges": [
     {
-      "from": "m1_density",
-      "to": "m1_s1",
-      "label": "Delhi density"
-    },
-    {
-      "from": "m1_s1",
-      "to": "m1_s2",
-      "label": "Mumbai density"
-    },
-    {
-      "from": "m1_s2",
-      "to": "conclusion",
-      "label": "Compare densities"
-    },
-    {
       "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_density",
-      "label": "Choose a solution method"
+      "label": "Method 1: Compute population density"
+    },
+    {
+      "from": "m1_density",
+      "to": "m1_s1",
+      "label": "Compute Delhi density"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Compute Mumbai density"
+    },
+    {
+      "from": "m1_s2",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

@@ -2,21 +2,23 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp203-ex003",
     "problem_uuid": "g08-hegp203-ex003",
-    "problem_text": "20 workers can lay a road in 4 days. How many days will 10 workers take to lay the same road?",
+    "problem_text": "20 workers take 4 days to complete laying a road. How many days will 10 workers take to complete laying the same length of road?",
     "navigation_label": "Workers & Road (Inverse)",
     "problem_context": {
       "chapter": "8",
       "topic": "Inverse Proportion",
       "difficulty": "easy",
-      "source": "g08-hegp203-ex003"
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 3 Proportional Reasoning-2, Example 3"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Two-method solution graph for an inverse proportion word problem involving workers and days to lay a road.",
     "created": "2026-10-12",
     "total_methods": 2,
-    "total_nodes": 10,
-    "total_edges": 10
+    "total_nodes": 11,
+    "total_edges": 11,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -25,13 +27,11 @@
       "id": "start",
       "type": "start",
       "label": "Problem Statement",
-      "description": "20 workers can lay a road in 4 days. How many days will 10 workers take to lay the same road?",
-      "prompt": "Read the problem carefully. What type of proportion do you see between workers and days?",
+      "description": "20 workers take 4 days to complete laying a road. How many days will 10 workers take to complete laying the same length of road?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Think about what happens to the number of days when you increase or decrease the number of workers.",
-        "If fewer workers are doing the job, will it take more or fewer days?",
-        "When one quantity increases and the other decreases, it is inverse proportion."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -77,6 +77,127 @@
       ]
     },
     {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the number of days?",
+      "accept": [],
+      "hints": [
+        "If there are fewer workers, will the job take more or fewer days?",
+        "What stays the same for the whole job?",
+        "How do you get the days for 10 workers?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "seeing that it is inverse proportion",
+          "keywords": [
+            "inverse",
+            "fewer workers",
+            "more days",
+            "less workers",
+            "opposite",
+            "product",
+            "constant"
+          ],
+          "hints": [
+            "If there are fewer workers, will the job take more or fewer days?",
+            "Fewer workers take more days: the quantities are inversely proportional."
+          ],
+          "answer": "Workers × days stays the same."
+        },
+        {
+          "id": "C2",
+          "idea": "using workers × days (or the inverse ratio)",
+          "keywords": [
+            "80",
+            "20 × 4",
+            "workers × days",
+            "multiply",
+            "ratio",
+            "half",
+            "double",
+            "inverse ratio"
+          ],
+          "hints": [
+            "What stays the same for the whole job?",
+            "Workers × days is the same for the same road."
+          ],
+          "answer": "20 × 4 = 80 worker-days."
+        },
+        {
+          "id": "C3",
+          "idea": "finding the days for 10 workers",
+          "keywords": [
+            "divide",
+            "80 ÷ 10",
+            "10 workers",
+            "days"
+          ],
+          "hints": [
+            "How do you get the days for 10 workers?",
+            "Share the 80 worker-days among 10 workers."
+          ],
+          "answer": "80 ÷ 10 = 8 days."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "product",
+          "worker-days",
+          "20 × 4",
+          "constant"
+        ],
+        "method2": [
+          "ratio",
+          "half",
+          "double",
+          "inverse ratio"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "2 days",
+            "fewer days",
+            "half the days",
+            "4 ÷ 2",
+            "10 × 4 / 20"
+          ],
+          "response": "With fewer workers, should the job take fewer days or more days?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the number of days?",
+      "retry_response": "Use that idea and try the plan again: how will you find the number of days?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If 2 people take 6 days, how long would 1 person take?",
+          "understanding": "12 days"
+        },
+        {
+          "id": "K2",
+          "question": "What is 20 × 4?",
+          "understanding": "80"
+        },
+        {
+          "id": "K3",
+          "question": "What is 80 ÷ 10?",
+          "understanding": "8"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: fewer workers take more days, so workers × days stays the same: 20 × 4 = 10 × ?",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
       "id": "method1",
       "type": "method",
       "label": "Method 1: Inverse Proportion Formula",
@@ -119,7 +240,7 @@
       "type": "step",
       "label": "Find Days for 10 Workers",
       "description": "Use the constant to find days2: 80 ÷ 10.",
-      "prompt": "Using the constant 80, how many days will 10 workers take? (days2 = 80 ÷ 10)",
+      "prompt": "How many days will 10 workers take?",
       "accept": [
         "8",
         "8 days",
@@ -157,7 +278,7 @@
       "type": "step",
       "label": "Find the Inverse Days Ratio",
       "description": "Since proportion is inverse, flip the workers ratio to get the days ratio.",
-      "prompt": "Since it is inverse proportion, the days ratio is the inverse of the workers ratio. What is the days ratio?",
+      "prompt": "How does the number of days change when the workers are halved? Write the days ratio.",
       "accept": [
         "1:2",
         "days ratio = 1:2",
@@ -175,7 +296,7 @@
       "type": "step",
       "label": "Calculate New Days",
       "description": "Apply the days ratio to find days2: 4 × 2 = 8.",
-      "prompt": "The days ratio is 1:2, and original days = 4. What are the new days? (days2 = 4 × 2)",
+      "prompt": "So how many days will 10 workers take?",
       "accept": [
         "8",
         "8 days",
@@ -213,43 +334,58 @@
   "edges": [
     {
       "from": "start",
-      "to": "given_extraction"
+      "to": "given_extraction",
+      "label": "Identify the Givens"
     },
     {
       "from": "given_extraction",
-      "to": "goal_extraction"
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
-      "to": "method1"
+      "to": "method_choice",
+      "label": "Describe the Plan"
     },
     {
-      "from": "goal_extraction",
-      "to": "method2"
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Method 1: Inverse Proportion Formula"
     },
     {
       "from": "method1",
-      "to": "m1_step1"
+      "to": "m1_step1",
+      "label": "Calculate the Constant (Product)"
     },
     {
       "from": "m1_step1",
-      "to": "m1_step2"
+      "to": "m1_step2",
+      "label": "Find Days for 10 Workers"
     },
     {
       "from": "m1_step2",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Method 2: Ratio Method"
     },
     {
       "from": "method2",
-      "to": "m2_step1"
+      "to": "m2_step1",
+      "label": "Find the Inverse Days Ratio"
     },
     {
       "from": "m2_step1",
-      "to": "m2_step2"
+      "to": "m2_step2",
+      "label": "Calculate New Days"
     },
     {
       "from": "m2_step2",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

@@ -1,76 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="750" font-family="Arial, sans-serif">
-  <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
-      <polygon points="0 0, 10 3.5, 0 7" fill="#333"/>
-    </marker>
-  </defs>
-
-  <!-- Title -->
-  <text x="400" y="30" text-anchor="middle" font-size="16" font-weight="bold" fill="#333">Solution Graph: Simple Interest Rate</text>
-
-  <!-- ═══ START NODE ═══ -->
-  <rect x="280" y="60" width="240" height="50" rx="8" fill="#4CAF50"/>
-  <text x="400" y="85" text-anchor="middle" font-size="12" font-weight="bold" fill="white">START</text>
-  <text x="400" y="102" text-anchor="middle" font-size="11" fill="white">Principal = ₹800, Amount = ₹920, Time = 3 years</text>
-
-  <!-- ═══ EXTRACTION NODES ═══ -->
-  <rect x="280" y="140" width="240" height="50" rx="8" fill="#FF9800"/>
-  <text x="400" y="165" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Extract Given Information</text>
-  <text x="400" y="182" text-anchor="middle" font-size="10" fill="white">What is P, A, and T? [optional]</text>
-
-  <rect x="280" y="210" width="240" height="50" rx="8" fill="#FF9800"/>
-  <text x="400" y="235" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Identify the Goal</text>
-  <text x="400" y="252" text-anchor="middle" font-size="10" fill="white">Find rate of interest r% [optional]</text>
-
-  <!-- ═══ METHOD 1 NODE ═══ -->
-  <rect x="50" y="300" width="300" height="50" rx="8" fill="#2196F3"/>
-  <text x="200" y="325" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Method 1: Simple Interest Formula</text>
-  <text x="200" y="342" text-anchor="middle" font-size="10" fill="white">Use: SI = (P × R × T) / 100</text>
-
-  <!-- ═══ STEP 1: SIMPLE INTEREST ═══ -->
-  <rect x="50" y="380" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="405" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Calculate Simple Interest</text>
-  <text x="200" y="422" text-anchor="middle" font-size="10" fill="white">SI = A - P = 920 - 800 = ?</text>
-
-  <!-- ═══ STEP 2: SUBSTITUTE VALUES ═══ -->
-  <rect x="50" y="460" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="485" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Substitute in SI Formula</text>
-  <text x="200" y="502" text-anchor="middle" font-size="10" fill="white">120 = (800 × R × 3) / 100</text>
-
-  <!-- ═══ STEP 3: SOLVE FOR R ═══ -->
-  <rect x="50" y="540" width="300" height="50" rx="8" fill="#FF9800"/>
-  <text x="200" y="565" text-anchor="middle" font-size="12" font-weight="bold" fill="white">Solve for Rate R</text>
-  <text x="200" y="582" text-anchor="middle" font-size="10" fill="white">R = (120 × 100) / (800 × 3) = ?</text>
-
-  <!-- ═══ CONCLUSION NODE ═══ -->
-  <rect x="280" y="640" width="240" height="50" rx="8" fill="#9C27B0"/>
-  <text x="400" y="665" text-anchor="middle" font-size="12" font-weight="bold" fill="white">CONCLUSION</text>
-  <text x="400" y="682" text-anchor="middle" font-size="11" fill="white">Rate = 5% per annum</text>
-
-  <!-- ═══ CONNECTIONS ═══ -->
-  <!-- Start to extractions -->
-  <line x1="400" y1="110" x2="400" y2="140" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="400" y1="110" x2="400" y2="210" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Extractions to method -->
-  <line x1="400" y1="190" x2="200" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="400" y1="190" x2="600" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Method 1 steps -->
-  <line x1="200" y1="350" x2="200" y2="380" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="430" x2="200" y2="460" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-  <line x1="200" y1="510" x2="200" y2="540" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Steps to conclusion -->
-  <line x1="200" y1="590" x2="400" y2="640" stroke="#333" stroke-width="1.5" marker-end="url(#arrow)"/>
-
-  <!-- Legend -->
-  <rect x="20" y="710" width="18" height="18" fill="#4CAF50" rx="2"/>
-  <text x="42" y="725" font-size="10" fill="#555">Start</text>
-  <rect x="20" y="715" width="18" height="18" fill="#2196F3" rx="2"/>
-  <text x="42" y="730" font-size="10" fill="#555">Method</text>
-  <rect x="20" y="730" width="18" height="18" fill="#FF9800" rx="2"/>
-  <text x="42" y="745" font-size="10" fill="#555">Step/Extraction</text>
-  <rect x="20" y="745" width="18" height="18" fill="#9C27B0" rx="2"/>
-  <text x="42" y="760" font-size="10" fill="#555">Conclusion</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- g08-hegp201-ex-p22-q1: generated from graph.json -->
+<svg width="1144pt" height="946pt" viewBox="0 0 1144 946" xmlns="http://www.w3.org/2000/svg">
+<title>SI vs CI Comparison</title>
+<rect width="100%" height="100%" fill="#111827"/>
+<defs><marker id="arrow-step" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#38bdf8"/></marker><marker id="arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker></defs>
+<g class="edge"><title>start-&gt;given_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,64.0 C572.0,83.0 572.0,83.0 572.0,102.0"/></g>
+<g class="edge"><title>given_extraction-&gt;goal_extraction</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,142.0 C572.0,161.0 572.0,161.0 572.0,180.0"/></g>
+<g class="edge"><title>goal_extraction-&gt;method_choice</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,220.0 C572.0,239.0 572.0,239.0 572.0,258.0"/></g>
+<g class="edge"><title>method_choice-&gt;method1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,298.0 C572.0,317.0 572.0,317.0 572.0,336.0"/></g>
+<g class="edge"><title>method1-&gt;step_si_calc</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,376.0 C572.0,395.0 572.0,395.0 572.0,414.0"/></g>
+<g class="edge"><title>step_si_calc-&gt;step_si_amount</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,454.0 C572.0,473.0 572.0,473.0 572.0,492.0"/></g>
+<g class="edge"><title>step_si_amount-&gt;step_ci_year1</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,532.0 C572.0,551.0 572.0,551.0 572.0,570.0"/></g>
+<g class="edge"><title>step_ci_year1-&gt;step_ci_year2</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,610.0 C572.0,629.0 572.0,629.0 572.0,648.0"/></g>
+<g class="edge"><title>step_ci_year2-&gt;step_ci_total</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,688.0 C572.0,707.0 572.0,707.0 572.0,726.0"/></g>
+<g class="edge"><title>step_ci_total-&gt;step_difference</title><path fill="none" stroke="#38bdf8" stroke-width="1.3" marker-end="url(#arrow-step)" d="M572.0,766.0 C572.0,785.0 572.0,785.0 572.0,804.0"/></g>
+<g class="edge"><title>step_difference-&gt;conclusion</title><path fill="none" stroke="#4ade80" stroke-width="1.3" marker-end="url(#arrow-end)" d="M572.0,844.0 C572.0,863.0 572.0,863.0 572.0,882.0"/></g>
+<g class="node"><title>given_extraction</title><rect x="456.4" y="104.0" width="231.2" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="121.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Extract Given Information</text><text text-anchor="middle" x="572.0" y="136.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">P = ₹20,000, R = 10%, T = 2 years</text></g>
+<g class="node"><title>goal_extraction</title><rect x="389.2" y="182.0" width="365.6" height="40" rx="6" fill="#1f2937" stroke="#fbbf24" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="199.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Identify the Goal</text><text text-anchor="middle" x="572.0" y="214.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Simple Interest, Compound Interest, and the difference</text></g>
+<g class="node"><title>method_choice</title><rect x="408.4" y="260.0" width="327.2" height="40" rx="6" fill="#1e1b4b" stroke="#f472b6" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="277.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Describe the Plan</text><text text-anchor="middle" x="572.0" y="292.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Describe the plan to solve. A correct plan needs</text></g>
+<g class="node"><title>method1</title><rect x="416.9" y="338.0" width="310.2" height="40" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="355.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="13" fill="#f3f4f6">Method 1: SI then CI then Difference</text><text text-anchor="middle" x="572.0" y="370.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">SI = P × R × T / 100</text></g>
+<g class="node"><title>step_si_calc</title><rect x="398.8" y="416.0" width="346.4" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="433.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Calculate Simple Interest</text><text text-anchor="middle" x="572.0" y="448.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Apply SI = P × R × T / 100 with P=20000, R=10, T=2.</text></g>
+<g class="node"><title>step_si_amount</title><rect x="418.0" y="494.0" width="308.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="511.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Amount with Simple Interest</text><text text-anchor="middle" x="572.0" y="526.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Total amount after 2 years under SI = P + SI.</text></g>
+<g class="node"><title>step_ci_year1</title><rect x="274.0" y="572.0" width="596.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="589.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">CI – Year 1 Interest and Amount</text><text text-anchor="middle" x="572.0" y="604.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Calculate interest for Year 1 on the original principal, then find the amount at end of Y…</text></g>
+<g class="node"><title>step_ci_year2</title><rect x="274.0" y="650.0" width="596.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="667.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">CI – Year 2 Interest and Amount</text><text text-anchor="middle" x="572.0" y="682.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Calculate interest for Year 2 on ₹22,000 (new principal), then find amount at end of Year…</text></g>
+<g class="node"><title>step_ci_total</title><rect x="386.0" y="728.0" width="372.0" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="745.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Calculate Total Compound Interest</text><text text-anchor="middle" x="572.0" y="760.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">CI = Final Amount − Original Principal = 24200 − 20000.</text></g>
+<g class="node"><title>step_difference</title><rect x="334.8" y="806.0" width="474.4" height="40" rx="6" fill="#1f2937" stroke="#38bdf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="823.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="12" fill="#f3f4f6">Find the Difference (CI − SI)</text><text text-anchor="middle" x="572.0" y="838.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Calculate the difference between compound interest and simple interest.</text></g>
+<g class="node"><title>start</title><rect x="427.6" y="26.0" width="288.8" height="40" rx="6" fill="#1f2937" stroke="#818cf8" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="43.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">START</text><text text-anchor="middle" x="572.0" y="58.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">Bank of Yahapur offers an interest of 10%…</text></g>
+<g class="node"><title>conclusion</title><rect x="318.8" y="884.0" width="506.4" height="40" rx="6" fill="#14532d" stroke="#4ade80" stroke-width="1.6"/><text text-anchor="middle" x="572.0" y="901.0" font-family="Helvetica,sans-Serif" font-weight="bold" font-size="16" fill="#f3f4f6">✅ CONCLUSION</text><text text-anchor="middle" x="572.0" y="916.0" font-family="Helvetica,sans-Serif" font-size="10" fill="#9ca3af">SI = ₹4,000 (Total ₹24,000); CI = ₹4,200 (Total ₹24,200); Difference = ₹200.</text></g>
 </svg>

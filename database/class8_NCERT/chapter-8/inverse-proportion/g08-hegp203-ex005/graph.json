@@ -2,21 +2,23 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp203-ex005",
     "problem_uuid": "g08-hegp203-ex005",
-    "problem_text": "A school has provisions to feed 80 students for 15 days. If 20 more students join, for how many days will the provisions last?",
+    "problem_text": "A school has food provisions to feed 80 students for 15 days. If 20 more students join the school, for how many days will the provisions last?",
     "navigation_label": "School Provisions",
     "problem_context": {
       "chapter": "8",
       "topic": "Inverse Proportion",
       "difficulty": "moderate",
-      "source": "g08-hegp203-ex005"
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 3 Proportional Reasoning-2, Example 5"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Two-method solution graph for a school provisions word problem involving inverse proportion between students and days.",
     "created": "2026-10-12",
     "total_methods": 2,
-    "total_nodes": 11,
-    "total_edges": 11
+    "total_nodes": 12,
+    "total_edges": 12,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -25,13 +27,11 @@
       "id": "start",
       "type": "start",
       "label": "Problem Statement",
-      "description": "A school has provisions to feed 80 students for 15 days. If 20 more students join, for how many days will the provisions last?",
-      "prompt": "Read the problem carefully. What changes when more students join?",
+      "description": "A school has food provisions to feed 80 students for 15 days. If 20 more students join the school, for how many days will the provisions last?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
       "accept": [],
       "hints": [
-        "Think about whether more students means provisions last longer or shorter.",
-        "As the number of students increases, the provisions will be consumed faster.",
-        "This is an inverse proportion — more students, fewer days the provisions last."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -77,6 +77,122 @@
       ]
     },
     {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find how long the provisions last?",
+      "accept": [],
+      "hints": [
+        "With more students, will the food last more or fewer days?",
+        "How much food is there in all?",
+        "How many students are there now, and how long will the food last?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "seeing that it is inverse proportion",
+          "keywords": [
+            "inverse",
+            "more students",
+            "fewer days",
+            "less days",
+            "opposite",
+            "product",
+            "constant"
+          ],
+          "hints": [
+            "With more students, will the food last more or fewer days?",
+            "More students → fewer days: inversely proportional."
+          ],
+          "answer": "Students × days stays the same."
+        },
+        {
+          "id": "C2",
+          "idea": "finding the total provisions (student-days)",
+          "keywords": [
+            "1200",
+            "80 × 15",
+            "student-days",
+            "total",
+            "multiply"
+          ],
+          "hints": [
+            "How much food is there in all?",
+            "Work it out in student-days."
+          ],
+          "answer": "80 × 15 = 1200 student-days."
+        },
+        {
+          "id": "C3",
+          "idea": "sharing it among 100 students",
+          "keywords": [
+            "100",
+            "divide",
+            "1200 ÷ 100",
+            "80 + 20",
+            "new number"
+          ],
+          "hints": [
+            "How many students are there now, and how long will the food last?",
+            "80 + 20 = 100 students."
+          ],
+          "answer": "1200 ÷ 100 = 12 days."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "student-days",
+          "total",
+          "1200"
+        ],
+        "method2": [
+          "equation",
+          "100d",
+          "80 × 15 = 100"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "20 students",
+            "15 - 20",
+            "divide by 20",
+            "1200 ÷ 20"
+          ],
+          "response": "20 more students join, so how many students are there now? That's who shares the food."
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find how long the provisions last?",
+      "retry_response": "Use that idea and try the plan again: how will you find how long the provisions last?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If 4 students have food for 6 days, how many student-days is that?",
+          "understanding": "24"
+        },
+        {
+          "id": "K2",
+          "question": "What is 80 + 20?",
+          "understanding": "100"
+        },
+        {
+          "id": "K3",
+          "question": "What is 1200 ÷ 100?",
+          "understanding": "12"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: total food = 80 × 15 student-days; now 100 students share it, so days = 1200 ÷ 100.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
       "id": "method1",
       "type": "method",
       "label": "Method 1: Total Provisions Method",
@@ -99,7 +215,7 @@
       "type": "step",
       "label": "Calculate Total Provisions",
       "description": "Find total student-days: 80 × 15 = 1200.",
-      "prompt": "What is the total provision in student-days? (80 × 15 = ?)",
+      "prompt": "What are the total provisions, in student-days?",
       "accept": [
         "1200",
         "1200 student-days",
@@ -137,7 +253,7 @@
       "type": "step",
       "label": "Divide to Find New Days",
       "description": "Divide total provisions by new student count: 1200 ÷ 100 = 12.",
-      "prompt": "How many days will 1200 student-days of provisions last for 100 students?",
+      "prompt": "How many days will the provisions last for 100 students?",
       "accept": [
         "12",
         "12 days",
@@ -193,7 +309,7 @@
       "type": "step",
       "label": "Solve for d",
       "description": "Solve 1200 = 100d → d = 1200 ÷ 100 = 12.",
-      "prompt": "Solve for d: if 100d = 1200, what is d?",
+      "prompt": "Solve for d.",
       "accept": [
         "12",
         "12 days",
@@ -231,47 +347,63 @@
   "edges": [
     {
       "from": "start",
-      "to": "given_extraction"
+      "to": "given_extraction",
+      "label": "Identify the Givens"
     },
     {
       "from": "given_extraction",
-      "to": "goal_extraction"
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
-      "to": "method1"
+      "to": "method_choice",
+      "label": "Describe the Plan"
     },
     {
-      "from": "goal_extraction",
-      "to": "method2"
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Method 1: Total Provisions Method"
     },
     {
       "from": "method1",
-      "to": "m1_step1"
+      "to": "m1_step1",
+      "label": "Calculate Total Provisions"
     },
     {
       "from": "m1_step1",
-      "to": "m1_step2"
+      "to": "m1_step2",
+      "label": "Find New Total Students"
     },
     {
       "from": "m1_step2",
-      "to": "m1_step3"
+      "to": "m1_step3",
+      "label": "Divide to Find New Days"
     },
     {
       "from": "m1_step3",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Method 2: Inverse Proportion Equation"
     },
     {
       "from": "method2",
-      "to": "m2_step1"
+      "to": "m2_step1",
+      "label": "Substitute and Simplify"
     },
     {
       "from": "m2_step1",
-      "to": "m2_step2"
+      "to": "m2_step2",
+      "label": "Solve for d"
     },
     {
       "from": "m2_step2",
-      "to": "conclusion"
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

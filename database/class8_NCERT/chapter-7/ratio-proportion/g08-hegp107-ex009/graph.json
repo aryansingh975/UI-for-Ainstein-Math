@@ -12,31 +12,31 @@
       "second": [
         240,
         144
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 Example 9 (p. 168)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for the car-distance proportion. It converts 4 hours to 240 minutes, sets up a proportional ratio, and solves by cross multiplication.",
     "created": "2026-10-11",
     "total_methods": 2,
-    "total_nodes": 10,
-    "total_edges": 10
+    "total_nodes": 14,
+    "total_edges": 14,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "the distance covered in 4 hours"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "A car travels 90 km in 150 minutes. If it continues at the same speed, what distance will it cover in 4 hours?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,37 +54,141 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "A car travels 90 km in 150 minutes. Find the distance in 4 hours at the same speed.",
-      "prompt": "Convert 4 hours to minutes and set up a correct proportional relation.",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the distance covered in 4 hours"
+      ],
       "hints": [
-        "4 hours = 240 minutes.",
-        "The ratio of time and distance should stay the same.",
-        "Write a proportion using time and distance."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "The car will cover 144 km in 4 hours.",
-      "prompt": "State the final distance covered in 4 hours.",
-      "accept": [
-        "144 km",
-        "144",
-        "the distance is 144 km",
-        "144 kilometres",
-        "the car covers 144 km",
-        "it will travel 144 km"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the distance?",
+      "accept": [],
       "hints": [
-        "Use the proportion 150 : 90 :: 240 : x.",
-        "Cross multiply and solve for x.",
-        "x = 144, so the distance is 144 km."
-      ]
+        "The time is given in minutes and in hours. What should you do first?",
+        "At the same speed, what stays the same?",
+        "How do you find the missing distance?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using the same units of time",
+          "keywords": [
+            "minutes",
+            "240",
+            "hours",
+            "2.5",
+            "convert",
+            "same unit",
+            "60"
+          ],
+          "hints": [
+            "The time is given in minutes and in hours. What should you do first?",
+            "Write both times in the same unit."
+          ],
+          "answer": "4 hours = 240 minutes."
+        },
+        {
+          "id": "C2",
+          "idea": "keeping time : distance proportional",
+          "keywords": [
+            "ratio",
+            "proportion",
+            "proportional",
+            "speed",
+            "per minute",
+            "per hour",
+            "cross",
+            "::",
+            "rule of three"
+          ],
+          "hints": [
+            "At the same speed, what stays the same?",
+            "Time and distance stay in the same ratio (the speed)."
+          ],
+          "answer": "150 : 90 :: 240 : ?"
+        },
+        {
+          "id": "C3",
+          "idea": "solving for the distance",
+          "keywords": [
+            "solve",
+            "multiply",
+            "divide",
+            "find",
+            "x",
+            "distance"
+          ],
+          "hints": [
+            "How do you find the missing distance?",
+            "Cross multiply, or use the speed."
+          ],
+          "answer": "150 × x = 240 × 90, x = 144."
+        }
+      ],
+      "path_signals": {
+        "m1_convert": [
+          "minutes",
+          "240",
+          "cross",
+          "::",
+          "proportion"
+        ],
+        "m2_speed": [
+          "speed",
+          "per hour",
+          "2.5 hours",
+          "36"
+        ]
+      },
+      "default_path": "m1_convert",
+      "misconceptions": [
+        {
+          "signal": "C1",
+          "keywords": [
+            "150 : 90 :: 4",
+            "90 : 150 :: 4",
+            "4 minutes"
+          ],
+          "response": "Careful: 150 is in minutes but 4 is in hours. Are the units the same?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the distance?",
+      "retry_response": "Use that idea and try the plan again: how will you find the distance?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "How many minutes are in 4 hours?",
+          "understanding": "240"
+        },
+        {
+          "id": "K2",
+          "question": "If a car goes 60 km in 60 minutes, how far in 120 minutes?",
+          "understanding": "120 km"
+        },
+        {
+          "id": "K3",
+          "question": "Solve 150x = 21600.",
+          "understanding": "x = 144"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: change 4 hours to 240 minutes, keep time : distance proportional (150 : 90 :: 240 : ?), and solve.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_convert",
@@ -127,7 +231,7 @@
       "type": "step",
       "label": "Set up the proportion",
       "description": "The correct proportion is 150 : 90 :: 240 : x.",
-      "prompt": "Write the proportion in the same units.",
+      "prompt": "Write the proportion with both times in minutes.",
       "accept": [
         "150:90 :: 240:x",
         "150 : 90 :: 240 : x",
@@ -142,30 +246,11 @@
       ]
     },
     {
-      "id": "m2_cross",
-      "type": "method",
-      "label": "Method 2: Cross multiplication",
-      "description": "Solve the proportion by cross multiplication: 150 × x = 240 × 90.",
-      "prompt": "Cross multiply to solve for the unknown distance.",
-      "accept": [
-        "cross multiplication",
-        "cross multiply",
-        "150 × x = 240 × 90",
-        "150*x = 240*90",
-        "150 x = 240 × 90"
-      ],
-      "hints": [
-        "Multiply 240 by 90.",
-        "Then divide by 150.",
-        "This gives the missing distance."
-      ]
-    },
-    {
       "id": "m2_s1",
       "type": "step",
       "label": "Write the cross product equation",
       "description": "150 × x = 240 × 90.",
-      "prompt": "What equation do you get after cross multiplication?",
+      "prompt": "Cross multiply. What equation do you get?",
       "accept": [
         "150 × x = 240 × 90",
         "150*x = 240*90",
@@ -184,7 +269,7 @@
       "type": "step",
       "label": "Solve for x",
       "description": "x = 240 × 90 ÷ 150 = 144.",
-      "prompt": "Solve the equation to find x.",
+      "prompt": "Solve it. What is the distance?",
       "accept": [
         "x = 144",
         "x=144",
@@ -197,28 +282,124 @@
         "21600 ÷ 150 = 144.",
         "So x = 144."
       ]
+    },
+    {
+      "id": "m2_speed",
+      "type": "method",
+      "label": "Path B: Use the Speed per Hour",
+      "description": "150 minutes = 2.5 hours; 90 ÷ 2.5 = 36 km per hour; 36 × 4 = 144 km.",
+      "prompt": "Find the speed in km per hour.",
+      "accept": [
+        "Find the speed in km per hour."
+      ],
+      "hints": [],
+      "jev_description": "Speed: 150 min = 2.5 h; 90 ÷ 2.5 = 36 km/h; 36 × 4 = 144 km."
+    },
+    {
+      "id": "m2b_s1",
+      "type": "step",
+      "label": "Time in Hours",
+      "description": "150 minutes = 2.5 hours",
+      "prompt": "How many hours is 150 minutes?",
+      "accept": [
+        "150 ÷ 60 = 2.5",
+        "2.5 hours"
+      ],
+      "hints": [
+        "There are 60 minutes in an hour.",
+        "150 ÷ 60 = ?",
+        "2.5 hours"
+      ]
+    },
+    {
+      "id": "m2b_s2",
+      "type": "step",
+      "label": "Speed",
+      "description": "90 ÷ 2.5 = 36 km per hour",
+      "prompt": "What is the speed in km per hour?",
+      "accept": [
+        "90 ÷ 2.5 = 36"
+      ],
+      "hints": [
+        "Speed = distance ÷ time.",
+        "90 ÷ 2.5 = ?",
+        "36 km per hour"
+      ]
+    },
+    {
+      "id": "m2b_s3",
+      "type": "step",
+      "label": "Distance in 4 Hours",
+      "description": "36 × 4 = 144 km",
+      "prompt": "How far does it go in 4 hours?",
+      "accept": [
+        "36 × 4 = 144"
+      ],
+      "hints": [
+        "Distance = speed × time.",
+        "36 × 4 = ?",
+        "144 km"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "The car will cover 144 km in 4 hours.",
+      "prompt": "State the final distance covered in 4 hours.",
+      "accept": [
+        "144 km",
+        "144",
+        "the distance is 144 km",
+        "144 kilometres",
+        "the car covers 144 km",
+        "it will travel 144 km"
+      ],
+      "hints": [
+        "Use the proportion 150 : 90 :: 240 : x.",
+        "Cross multiply and solve for x.",
+        "x = 144, so the distance is 144 km."
+      ],
+      "answer_values": [
+        "144"
+      ]
     }
   ],
   "edges": [
     {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "Identify Given Information"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "m1_convert",
+      "label": "Method 1: Convert time units"
+    },
+    {
       "from": "m1_convert",
       "to": "m1_s1",
-      "label": "Get minutes"
+      "label": "Convert 4 hours to minutes"
     },
     {
       "from": "m1_s1",
       "to": "m1_s2",
-      "label": "Set the ratio"
+      "label": "Set up the proportion"
     },
     {
       "from": "m1_s2",
-      "to": "m2_cross",
-      "label": "Cross multiply"
-    },
-    {
-      "from": "m2_cross",
       "to": "m2_s1",
-      "label": "Write equation"
+      "label": "Write the cross product equation"
     },
     {
       "from": "m2_s1",
@@ -228,27 +409,32 @@
     {
       "from": "m2_s2",
       "to": "conclusion",
-      "label": "State the distance"
+      "label": "Final Conclusion"
     },
     {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
+      "from": "method_choice",
+      "to": "m2_speed",
+      "label": "Path B: Use the Speed per Hour"
     },
     {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
+      "from": "m2_speed",
+      "to": "m2b_s1",
+      "label": "Time in Hours"
     },
     {
-      "from": "goal_extraction",
-      "to": "m1_convert",
-      "label": "Choose a solution method"
+      "from": "m2b_s1",
+      "to": "m2b_s2",
+      "label": "Speed"
     },
     {
-      "from": "goal_extraction",
-      "to": "m2_cross",
-      "label": "Choose a solution method"
+      "from": "m2b_s2",
+      "to": "m2b_s3",
+      "label": "Distance in 4 Hours"
+    },
+    {
+      "from": "m2b_s3",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

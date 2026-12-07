@@ -12,31 +12,31 @@
       "second": [
         5,
         2
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.5 Sharing, but Not Equally, Example 12 (p. 174)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for adjusting a sand-cement mixture from 3:1 to 5:2 by finding the original mass and required cement amount.",
     "created": "2026-10-11",
-    "total_methods": 2,
+    "total_methods": 1,
     "total_nodes": 11,
-    "total_edges": 11
+    "total_edges": 10,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "how much cement to add for a 5:2 ratio"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "A mixture of 40 kg contains sand and cement in the ratio of 3 : 1. How much cement should be added to the mixture to make the ratio of sand to cement 5 : 2?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,38 +54,133 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "A 40 kg mixture has sand and cement in the ratio 3 : 1. Find extra cement so the new ratio becomes 5 : 2.",
-      "prompt": "Find the original sand and cement amounts, then determine how much cement is needed for the new ratio.",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "how much cement to add for a 5:2 ratio"
+      ],
       "hints": [
-        "The original mixture is 3 + 1 = 4 parts.",
-        "40 kg total means each part is 10 kg.",
-        "The sand is 30 kg and the cement is 10 kg."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "2 kg of cement must be added so the sand-to-cement ratio becomes 5 : 2.",
-      "prompt": "State how much cement should be added.",
-      "accept": [
-        "2 kg of cement",
-        "2 kg",
-        "add 2 kg",
-        "need to add 2 kg",
-        "the answer is 2 kg",
-        "2 kilograms",
-        "2 kg cement"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the cement to add?",
+      "accept": [],
       "hints": [
-        "The new required cement amount is 12 kg.",
-        "There is already 10 kg cement.",
-        "So the extra amount is 12 - 10 = 2 kg."
-      ]
+        "How much sand and cement are in the 40 kg now?",
+        "Which amount does not change when you add cement?",
+        "How much cement must be added?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding the sand and cement now",
+          "keywords": [
+            "30",
+            "10",
+            "4 parts",
+            "each part",
+            "sand",
+            "original",
+            "40 ÷ 4",
+            "3 : 1"
+          ],
+          "hints": [
+            "How much sand and cement are in the 40 kg now?",
+            "Split 40 kg in the ratio 3 : 1."
+          ],
+          "answer": "Sand 30 kg, cement 10 kg."
+        },
+        {
+          "id": "C2",
+          "idea": "keeping the sand the same in the new ratio",
+          "keywords": [
+            "sand stays",
+            "same sand",
+            "30 : x",
+            "5 : 2",
+            "new ratio",
+            "5 parts"
+          ],
+          "hints": [
+            "Which amount does not change when you add cement?",
+            "The sand stays 30 kg; 30 kg is 5 parts of 5 : 2."
+          ],
+          "answer": "One part = 6 kg, so cement should be 12 kg."
+        },
+        {
+          "id": "C3",
+          "idea": "finding the difference",
+          "keywords": [
+            "difference",
+            "add",
+            "12 - 10",
+            "more cement",
+            "subtract",
+            "extra"
+          ],
+          "hints": [
+            "How much cement must be added?",
+            "Compare the new cement with the old."
+          ],
+          "answer": "12 − 10 = 2 kg."
+        }
+      ],
+      "path_signals": {
+        "m1_original": [
+          "parts",
+          "sand",
+          "30"
+        ]
+      },
+      "default_path": "m1_original",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "add sand",
+            "5 - 3",
+            "2 - 1 = 1",
+            "add 1 kg",
+            "ratio difference"
+          ],
+          "response": "Only cement is added, so the sand stays the same. How much sand is there, and what does 5 : 2 then need?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the cement to add?",
+      "retry_response": "Use that idea and try the plan again: how will you find the cement to add?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Split 40 kg in the ratio 3 : 1.",
+          "understanding": "30 kg and 10 kg"
+        },
+        {
+          "id": "K2",
+          "question": "If 30 kg is 5 parts, how much is one part?",
+          "understanding": "6 kg"
+        },
+        {
+          "id": "K3",
+          "question": "What is 12 − 10?",
+          "understanding": "2"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: find the sand and cement now (30 kg and 10 kg), keep the sand at 30 kg for the ratio 5 : 2, and find the extra cement.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_original",
@@ -141,29 +236,11 @@
       ]
     },
     {
-      "id": "m2_newratio",
-      "type": "method",
-      "label": "Method 2: Solve for the new cement amount",
-      "description": "Keep the sand fixed at 30 kg and let the new ratio 5 : 2 determine the total required cement amount.",
-      "prompt": "If sand remains 30 kg and the ratio becomes 5 : 2, find the cement needed.",
-      "accept": [
-        "new ratio",
-        "5:2",
-        "find new cement amount",
-        "same sand"
-      ],
-      "hints": [
-        "A 5 : 2 ratio means the sand is 5 parts and cement is 2 parts.",
-        "If sand stays 30 kg, then each part is 30 ÷ 5 = 6 kg.",
-        "Cement = 2 × 6 = 12 kg."
-      ]
-    },
-    {
       "id": "m2_s1",
       "type": "step",
       "label": "Find the new part size",
       "description": "If sand is 30 kg and 5 parts correspond to 30 kg, then each part is 6 kg.",
-      "prompt": "What is the value of one part in the new ratio?",
+      "prompt": "The sand stays 30 kg. In the ratio 5 : 2, how much is one part?",
       "accept": [
         "30/5=6",
         "30 ÷ 5 = 6",
@@ -180,7 +257,7 @@
       "type": "step",
       "label": "Compute required cement",
       "description": "Cement required = 2 × 6 = 12 kg.",
-      "prompt": "What is the new cement amount in the ratio 5 : 2?",
+      "prompt": "How much cement is needed for the ratio 5 : 2?",
       "accept": [
         "2 × 6 = 12",
         "12 kg",
@@ -198,7 +275,7 @@
       "type": "step",
       "label": "Subtract the existing cement",
       "description": "12 - 10 = 2, so 2 kg of cement must be added.",
-      "prompt": "How much cement must be added beyond what is already there?",
+      "prompt": "How much cement must be added?",
       "accept": [
         "12 - 10 = 2",
         "2 kg",
@@ -210,63 +287,82 @@
         "The required amount is 12 kg.",
         "The extra amount is 12 - 10 = 2 kg."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "2 kg of cement must be added so the sand-to-cement ratio becomes 5 : 2.",
+      "prompt": "State how much cement should be added.",
+      "accept": [
+        "2 kg of cement",
+        "2 kg",
+        "add 2 kg",
+        "need to add 2 kg",
+        "the answer is 2 kg",
+        "2 kilograms",
+        "2 kg cement"
+      ],
+      "hints": [
+        "The new required cement amount is 12 kg.",
+        "There is already 10 kg cement.",
+        "So the extra amount is 12 - 10 = 2 kg."
+      ],
+      "answer_values": [
+        "2"
+      ]
     }
   ],
   "edges": [
     {
-      "from": "m1_original",
-      "to": "m1_s1",
-      "label": "Part size"
-    },
-    {
-      "from": "m1_s1",
-      "to": "m1_s2",
-      "label": "Original amounts"
-    },
-    {
-      "from": "m1_s2",
-      "to": "m2_newratio",
-      "label": "New ratio"
-    },
-    {
-      "from": "m2_newratio",
-      "to": "m2_s1",
-      "label": "Part size"
-    },
-    {
-      "from": "m2_s1",
-      "to": "m2_s2",
-      "label": "Required cement"
-    },
-    {
-      "from": "m2_s2",
-      "to": "m2_s3",
-      "label": "Extra cement"
-    },
-    {
-      "from": "m2_s3",
-      "to": "conclusion",
-      "label": "Final answer"
-    },
-    {
       "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_original",
-      "label": "Choose a solution method"
+      "label": "Method 1: Find the original quantities"
     },
     {
-      "from": "goal_extraction",
-      "to": "m2_newratio",
-      "label": "Choose a solution method"
+      "from": "m1_original",
+      "to": "m1_s1",
+      "label": "Find the part size"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Compute original sand and cement"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m2_s1",
+      "label": "Find the new part size"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Compute required cement"
+    },
+    {
+      "from": "m2_s2",
+      "to": "m2_s3",
+      "label": "Subtract the existing cement"
+    },
+    {
+      "from": "m2_s3",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

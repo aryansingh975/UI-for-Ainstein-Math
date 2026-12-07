@@ -1,0 +1,449 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-cyclic-37-q3",
+    "problem_uuid": "g08-hegp206-cyclic-37-q3",
+    "problem_text": "Consider any 3-digit number, say abc (100a + 10b + c). Make two other 3-digit numbers from these digits by cycling these digits around, yielding bca and cab. Now add the three numbers. Using algebra, justify that the sum is always divisible by 37. Will it also always be divisible by 3? [Hint: Look at some multiples of 37.]",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "identity_vars": [
+      "a",
+      "b",
+      "c"
+    ],
+    "digit_numbers": {
+      "abc": "100*a + 10*b + c",
+      "bca": "100*b + 10*c + a",
+      "cab": "100*c + 10*a + b"
+    },
+    "sympy_note": "Algebra proof checked by plugins/identity.py: every '=' must be a true identity in a, b, c; digit strings (abc, bca, cab) are numbers by place value, not products.",
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): Q1 given, Q2 goal, Q3 describe the plan (optional: correct working skips it). Then the student proves it alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "description": "abc + bca + cab = 111a + 111b + 111c = 111(a + b + c) = 37 × 3(a + b + c): always divisible by 37 and by 3. Path A writes and adds the three numbers; Path B counts each digit's place values (100 + 10 + 1).",
+    "created": "2026-12-06",
+    "problem_context": {
+      "topic": "Algebra Play – Decoding Divisibility Tricks",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q3 (p. 145)"
+    },
+    "navigation_label": "Cycling Digits: Sum Divisible by 37",
+    "total_methods": 2,
+    "total_nodes": 12,
+    "total_edges": 12,
+    "solver_key": "P2 6.6-3"
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Consider any 3-digit number, say abc (100a + 10b + c). Make two other 3-digit numbers from these digits by cycling these digits around, yielding bca and cab. Now add the three numbers. Using algebra, justify that the sum is always divisible by 37. Will it also always be divisible by 3? [Hint: Look at some multiples of 37.]",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "abc = 100a + 10b + c; cycling the digits gives bca and cab; the three are added.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "a 3-digit number abc = 100a + 10b + c, and the numbers bca and cab made by cycling its digits",
+        "abc, bca and cab are added",
+        "abc = 100a + 10b + c and we add abc, bca and cab"
+      ],
+      "hints": [
+        "What number does the question start with, and how is it written?",
+        "Which two other numbers are made from its digits?",
+        "abc = 100a + 10b + c, and bca and cab are made by cycling the digits; all three are added"
+      ],
+      "optional": false,
+      "keywords": [
+        "abc"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "Show that abc + bca + cab is always divisible by 37, and check whether it is always divisible by 3.",
+      "prompt": "What do we need to show?",
+      "accept": [
+        "show the sum is always divisible by 37 and check if it is divisible by 3",
+        "prove the sum is divisible by 37",
+        "the sum is always divisible by 37, and is it divisible by 3"
+      ],
+      "hints": [
+        "Read the question after 'Using algebra'.",
+        "There are two things: one 'justify', one 'will it also…?'.",
+        "Show the sum is always divisible by 37, and check divisibility by 3"
+      ],
+      "optional": false,
+      "keywords": [
+        "37"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you show the sum is always divisible by 37?",
+      "accept": [],
+      "hints": [
+        "How can you write a 3-digit number like abc using its digits?",
+        "What does the question ask you to do with the three numbers?",
+        "After adding, is there a number every term shares?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing the numbers using place value",
+          "keywords": [
+            "place value",
+            "expand",
+            "expanded",
+            "100a",
+            "100b",
+            "100c",
+            "hundreds",
+            "100 + 10 + 1",
+            "100"
+          ],
+          "hints": [
+            "How can you write a 3-digit number like abc using its digits?",
+            "Example: the 2-digit number ab is 10a + b. What is bca?"
+          ],
+          "answer": "Write each number with place value: abc = 100a + 10b + c, bca = 100b + 10c + a, cab = 100c + 10a + b."
+        },
+        {
+          "id": "C2",
+          "idea": "adding the three numbers",
+          "keywords": [
+            "add",
+            "sum",
+            "total",
+            "plus",
+            "together",
+            "collect",
+            "like terms"
+          ],
+          "hints": [
+            "What does the question ask you to do with the three numbers?",
+            "Once they are written with a, b and c, how do you combine them?"
+          ],
+          "answer": "Add the three numbers and collect like terms."
+        },
+        {
+          "id": "C3",
+          "idea": "taking out a common factor (111 = 3 × 37)",
+          "keywords": [
+            "factor",
+            "common",
+            "111",
+            "37",
+            "take out",
+            "multiple",
+            "divisible"
+          ],
+          "hints": [
+            "After adding, is there a number every term shares?",
+            "Look at some multiples of 37. Does one of them appear in your sum?"
+          ],
+          "answer": "Take out the common factor 111, and use 111 = 3 × 37."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "add the three",
+          "add them",
+          "write bca",
+          "write the numbers",
+          "100b + 10c + a",
+          "100c + 10a + b"
+        ],
+        "method2": [
+          "each digit",
+          "every digit",
+          "each letter",
+          "once in each",
+          "100 + 10 + 1",
+          "each place"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "a × b × c",
+            "a*b*c",
+            "abc = a × b × c",
+            "product of the digits",
+            "multiply the digits"
+          ],
+          "response": "Here abc is a 3-digit number, not a × b × c. What is its value using place value?"
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "try examples",
+            "try some numbers",
+            "check with examples",
+            "use examples",
+            "for example 123",
+            "try 123"
+          ],
+          "response": "Examples show it works for some numbers. How can algebra show it works for every number?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with the three numbers abc, bca and cab. How will you show their sum is divisible by 37?",
+      "retry_response": "Use that idea and try the plan again: how will you show the sum is always divisible by 37?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "How do you write the 2-digit number ab using a and b?",
+          "understanding": "10a + b"
+        },
+        {
+          "id": "K2",
+          "question": "What is 3x + 4x + 5x?",
+          "understanding": "12x: like terms add up"
+        },
+        {
+          "id": "K3",
+          "question": "Why is 6(a + b) always divisible by 3?",
+          "understanding": "6 = 2 × 3, so 3 is a factor"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write abc, bca and cab with place value, add them and collect like terms, then take out the common factor 111 = 3 × 37.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Write and Add the Three Numbers",
+      "description": "bca = 100b + 10c + a, cab = 100c + 10a + b; add all three.",
+      "prompt": "Write bca and cab using place value.",
+      "accept": [
+        "write the three numbers and add them"
+      ],
+      "hints": [],
+      "jev_description": "Write each number with place value (abc = 100a + 10b + c, bca = 100b + 10c + a, cab = 100c + 10a + b), add, collect like terms: 111a + 111b + 111c."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Write bca and cab",
+      "description": "bca = 100b + 10c + a and cab = 100c + 10a + b.",
+      "prompt": "abc = 100a + 10b + c. Write bca and cab in the same way.",
+      "accept": [
+        "bca = 100b + 10c + a and cab = 100c + 10a + b"
+      ],
+      "hints": [
+        "In bca, which digit is in the hundreds place?",
+        "Write each digit times its place value: hundreds, tens, ones.",
+        "bca = 100b + 10c + a and cab = 100c + 10a + b"
+      ],
+      "identity_step": {
+        "defines": {
+          "bca": "100*b + 10*c + a",
+          "cab": "100*c + 10*a + b"
+        }
+      },
+      "optional": true
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Add the Three Numbers",
+      "description": "(100a + 10b + c) + (100b + 10c + a) + (100c + 10a + b) = 111a + 111b + 111c.",
+      "prompt": "Add the three numbers and collect like terms.",
+      "accept": [
+        "(100a + 10b + c) + (100b + 10c + a) + (100c + 10a + b) = 111a + 111b + 111c",
+        "abc + bca + cab = 111a + 111b + 111c"
+      ],
+      "hints": [
+        "Put all the a terms together, then the b terms, then the c terms.",
+        "How many a's are there in all: 100a + a + 10a?",
+        "111a + 111b + 111c"
+      ],
+      "identity_step": {
+        "value": "111*a + 111*b + 111*c",
+        "form": "collected"
+      }
+    },
+    {
+      "id": "method2",
+      "type": "method",
+      "label": "Path B: Count Each Digit's Place Values",
+      "description": "Each digit is once in the hundreds, once in the tens and once in the ones place: a(100 + 10 + 1) + …",
+      "prompt": "Look at where each digit appears in the three numbers.",
+      "accept": [
+        "each digit appears once in each place"
+      ],
+      "hints": [],
+      "jev_description": "Each of a, b, c is once a hundred, once a ten, once a one across abc, bca, cab: a(100 + 10 + 1) + b(100 + 10 + 1) + c(100 + 10 + 1) = 111a + 111b + 111c."
+    },
+    {
+      "id": "m2_s1",
+      "type": "step",
+      "label": "Each Digit in Every Place",
+      "description": "a(100 + 10 + 1) + b(100 + 10 + 1) + c(100 + 10 + 1) = 111a + 111b + 111c.",
+      "prompt": "In abc, bca and cab, where does the digit a appear? Write the sum using that.",
+      "accept": [
+        "a(100 + 10 + 1) + b(100 + 10 + 1) + c(100 + 10 + 1) = 111a + 111b + 111c"
+      ],
+      "hints": [
+        "Look at the digit a in all three numbers: which places is it in?",
+        "a is once a hundred, once a ten and once a one.",
+        "a(100 + 10 + 1) + b(100 + 10 + 1) + c(100 + 10 + 1)"
+      ],
+      "identity_step": {
+        "value": "111*a + 111*b + 111*c",
+        "contains": [
+          "100 + 10 + 1"
+        ]
+      }
+    },
+    {
+      "id": "p_factor",
+      "type": "step",
+      "label": "Take Out the Common Factor",
+      "description": "111a + 111b + 111c = 111(a + b + c).",
+      "prompt": "What do all the terms have in common? Write the sum as a product.",
+      "accept": [
+        "111a + 111b + 111c = 111(a + b + c)",
+        "the sum is 111(a + b + c)"
+      ],
+      "hints": [
+        "Look at the numbers in front of a, b and c.",
+        "Take the common number outside a bracket.",
+        "111(a + b + c)"
+      ],
+      "identity_step": {
+        "value": "111*(a + b + c)",
+        "form": "factored"
+      }
+    },
+    {
+      "id": "p_37",
+      "type": "step",
+      "label": "Use a Multiple of 37",
+      "description": "111 = 3 × 37, so the sum is 37 × 3(a + b + c).",
+      "prompt": "How is 111 related to 37?",
+      "accept": [
+        "111 = 3 × 37",
+        "111(a + b + c) = 37 × 3(a + b + c)"
+      ],
+      "hints": [
+        "Look at some multiples of 37.",
+        "Is 111 one of them? Which one?",
+        "111 = 3 × 37"
+      ],
+      "identity_step": {
+        "contains": [
+          "37"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "The sum is 111(a + b + c) = 37 × 3(a + b + c), so it is always divisible by 37, and also by 3.",
+      "prompt": "So, is the sum always divisible by 37? And by 3?",
+      "accept": [
+        "the sum is always divisible by 37 and also by 3",
+        "yes, it is divisible by 37 and by 3",
+        "the sum 111(a + b + c) = 37 × 3(a + b + c) is always divisible by 37 and by 3"
+      ],
+      "hints": [
+        "Look at the factors of the sum you found.",
+        "37 and 3 are both factors of 111.",
+        "Yes: the sum is 37 × 3(a + b + c), so it is always divisible by 37 and by 3"
+      ],
+      "keywords": [
+        "37",
+        "3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Write and Add the Three Numbers"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Write bca and cab"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Add the Three Numbers"
+    },
+    {
+      "from": "m1_s2",
+      "to": "p_factor",
+      "label": "Take Out the Common Factor"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Path B: Count Each Digit's Place Values"
+    },
+    {
+      "from": "method2",
+      "to": "m2_s1",
+      "label": "Each Digit in Every Place"
+    },
+    {
+      "from": "m2_s1",
+      "to": "p_factor",
+      "label": "Take Out the Common Factor"
+    },
+    {
+      "from": "p_factor",
+      "to": "p_37",
+      "label": "Use a Multiple of 37"
+    },
+    {
+      "from": "p_37",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

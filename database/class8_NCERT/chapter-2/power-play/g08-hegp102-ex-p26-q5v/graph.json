@@ -2,20 +2,35 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp102-ex-p26-q5v",
     "problem_uuid": "g08-hegp102-ex-p26-q5v",
-    "problem_text": "Simplify: m⁵n¹² ÷ (mn)⁹",
+    "problem_text": "Simplify and write in exponential form: m⁵n¹² ÷ (mn)⁹",
     "navigation_label": "m⁵n¹²/(mn)⁹",
-    "problem_context": {},
+    "problem_context": {
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 2 Power Play, Figure it Out Q5 (v) (p. 26)"
+    },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Simplify m⁵n¹² ÷ (mn)⁹ using the quotient rule and power of a product rule.",
     "created": "2026-10-12",
     "total_methods": 2,
-    "total_nodes": 12,
-    "total_edges": 14
+    "total_nodes": 13,
+    "total_edges": 13,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Simplify and write in exponential form: m⁵n¹² ÷ (mn)⁹",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
     {
       "id": "given_extraction",
       "type": "extraction",
@@ -49,17 +64,118 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Simplify m⁵n¹² ÷ (mn)⁹",
-      "prompt": "How would you begin simplifying m⁵n¹² ÷ (mn)⁹?",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you simplify it?",
       "accept": [],
       "hints": [
-        "The denominator has a product raised to a power. Think about expanding it first.",
-        "Use the Power of a Product Rule: (ab)ⁿ = aⁿbⁿ.",
-        "Expand (mn)⁹ = m⁹n⁹, then apply the Quotient Rule."
-      ]
+        "What is (mn)⁹ written with m and n separately?",
+        "How do you divide powers with the same base?",
+        "How do you write m⁻⁴ without a negative exponent?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "expanding (mn)⁹",
+          "keywords": [
+            "m⁹n⁹",
+            "m^9 n^9",
+            "expand",
+            "each letter",
+            "(mn)^9 = "
+          ],
+          "hints": [
+            "What is (mn)⁹ written with m and n separately?",
+            "Each letter gets the power 9."
+          ],
+          "answer": "(mn)⁹ = m⁹n⁹."
+        },
+        {
+          "id": "C2",
+          "idea": "dividing powers of the same letter",
+          "keywords": [
+            "subtract",
+            "quotient rule",
+            "m⁵ ÷ m⁹",
+            "n¹² ÷ n⁹",
+            "same base",
+            "divide"
+          ],
+          "hints": [
+            "How do you divide powers with the same base?",
+            "Subtract the exponents."
+          ],
+          "answer": "m⁻⁴ and n³."
+        },
+        {
+          "id": "C3",
+          "idea": "writing with positive exponents",
+          "keywords": [
+            "positive",
+            "n³/m⁴",
+            "1/m⁴",
+            "denominator",
+            "negative exponent"
+          ],
+          "hints": [
+            "How do you write m⁻⁴ without a negative exponent?",
+            "Move it to the denominator."
+          ],
+          "answer": "n³/m⁴."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "expand",
+          "m⁹n⁹"
+        ],
+        "method2": [
+          "split",
+          "separately",
+          "m⁵/m⁹"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "m^45",
+            "multiply the exponents",
+            "5 × 9",
+            "m⁴⁵"
+          ],
+          "response": "When you divide powers with the same base, do you multiply the exponents or subtract them?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you simplify it?",
+      "retry_response": "Use that idea and try the plan again: how will you simplify it?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is (ab)³?",
+          "understanding": "a³b³"
+        },
+        {
+          "id": "K2",
+          "question": "What is x⁵ ÷ x²?",
+          "understanding": "x³"
+        },
+        {
+          "id": "K3",
+          "question": "Write x⁻² with a positive exponent.",
+          "understanding": "1/x²"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write (mn)⁹ = m⁹n⁹, divide the m's and the n's separately, and write the answer with positive exponents.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "method1",
@@ -123,7 +239,7 @@
       "type": "step",
       "label": "Combine and Write Final Form",
       "description": "m⁻⁴ × n³ = n³/m⁴",
-      "prompt": "Combine m⁻⁴ and n³ into a single simplified expression.",
+      "prompt": "Write the result as one expression with positive exponents.",
       "accept": [
         "n³/m⁴",
         "n^3/m^4",
@@ -238,63 +354,68 @@
   "edges": [
     {
       "from": "start",
-      "to": "method1"
-    },
-    {
-      "from": "start",
-      "to": "method2"
-    },
-    {
-      "from": "method1",
-      "to": "m1_step1"
-    },
-    {
-      "from": "m1_step1",
-      "to": "m1_step2"
-    },
-    {
-      "from": "m1_step2",
-      "to": "m1_step3"
-    },
-    {
-      "from": "m1_step3",
-      "to": "conclusion"
-    },
-    {
-      "from": "method2",
-      "to": "m2_step1"
-    },
-    {
-      "from": "m2_step1",
-      "to": "m2_step2"
-    },
-    {
-      "from": "m2_step2",
-      "to": "m2_step3"
-    },
-    {
-      "from": "m2_step3",
-      "to": "conclusion"
-    },
-    {
-      "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify Variables and Powers"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "method1",
-      "label": "Choose a solution method"
+      "label": "Method 1: Expand Denominator First"
     },
     {
-      "from": "goal_extraction",
+      "from": "method1",
+      "to": "m1_step1",
+      "label": "Apply Quotient Rule to m"
+    },
+    {
+      "from": "m1_step1",
+      "to": "m1_step2",
+      "label": "Apply Quotient Rule to n"
+    },
+    {
+      "from": "m1_step2",
+      "to": "m1_step3",
+      "label": "Combine and Write Final Form"
+    },
+    {
+      "from": "m1_step3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
       "to": "method2",
-      "label": "Choose a solution method"
+      "label": "Method 2: Quotient Rule Step-by-Step"
+    },
+    {
+      "from": "method2",
+      "to": "m2_step1",
+      "label": "Quotient Rule on m: m⁵/m⁹"
+    },
+    {
+      "from": "m2_step1",
+      "to": "m2_step2",
+      "label": "Quotient Rule on n: n¹²/n⁹"
+    },
+    {
+      "from": "m2_step2",
+      "to": "m2_step3",
+      "label": "Combine: m⁻⁴ × n³"
+    },
+    {
+      "from": "m2_step3",
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

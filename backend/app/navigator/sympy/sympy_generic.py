@@ -81,7 +81,7 @@ SPLIT_WORDS = r"\b(?:or|and|so|then|therefore|hence|thus|since|because|where)\b|
 
 _LABEL = re.compile(r"^(?:p\s*\(.*\)|[a-zπ][a-zπ*()+/ ]*)$")
 _NUMERIC = re.compile(r"^[\d\s.+\-*/()]+$")
-_UNIT = re.compile(r"(?<=[\d)])\s*(kg|cm|mm|km|g|m)(?:\s*\*\*\s*([23])|\s?([23])(?![\d.]))?(?![a-z])")
+_UNIT = re.compile(r"(?<=[\d)π])\s*(kg|cm|mm|km|g|m)(?:\s*\*\*\s*([23])|\s?([23])(?![\d.]))?(?![a-z])")
 _FINAL = re.compile(r"^-?\d+(?:\.\d+)?(?:\s*/\s*\d+)?$")
 _RUN = re.compile(r"(?<![\w₹.*])\(?-?\d+(?:\.\d+)?\)?(?:\s*(?:\*\*|[-+*/])\s*\(?-?\d+(?:\.\d+)?\)?)*(?![\w.])")
 _RESULT = re.compile(r"\s*(\d+(?:\.\d+)?)(\s*(?:kg|cm|mm|km|g|m)(?:\s*\*\*\s*[23]|\s?[23](?![\d.]))?)?\s*\.?\s*")
@@ -206,6 +206,8 @@ def _parse(s: str):
 
 def _strip_prose(stmt: str) -> str:
     """Remove surrounding English prose while keeping math variables, functions, and operators."""
+    # A unit with its power goes as one piece: '111532.8 cm³' must not leave '³' behind (it read as cubed)
+    stmt = re.sub(r"(?<=[\d)\s])(?:kg|cm|mm|km|g|m)\s*(?:[²³]|\^\s*[23]|\*\*\s*[23])(?![\d.])", " ", stmt)
     stmt = re.sub(r"\bI\b(?=\s+[A-Za-z\d(])", " ", stmt)
     stmt = re.sub(r"\ba\b(?=\s+(?!(?:sqrt|gcd|lcm|hcf|pi)\b)[A-Za-z]{2,}\b)", " ", stmt)
     stmt = re.sub(r"\b[A-Za-z]{2,}\b", lambda m: m.group(0) if m.group(0) in _MATH_WORDS else " ", stmt)
@@ -369,7 +371,7 @@ def _check_variant(text: str, prob: Problem) -> dict:
                 continue
             if not _same_solutions(u - v, prob):
                 sols = sp.solve(sp.Eq(u, v), X)
-                gives = f" It gives x = {pretty(sols[0])}, but the answer should be x = {pretty(prob.roots[0])}." if len(sols) == 1 and len(prob.roots) == 1 else ""
+                gives = f" It gives x = {pretty(sols[0])}, which does not fit the question." if len(sols) == 1 and len(prob.roots) == 1 else ""  # never reveal the answer
                 return {
                     "status": "invalid",
                     "kind": "equation",
@@ -495,7 +497,7 @@ def validate(student_work: str, equation: str | None = None) -> dict:
             wrong = [v for v in set(roots_claimed) if prob.roots and v not in map(sp.nsimplify, prob.roots)]
             if wrong:
                 if len(prob.roots) == 1:
-                    msg = f"x = {pretty(wrong[0])} does not satisfy the equation; the answer should be x = {pretty(prob.roots[0])}."
+                    msg = f"x = {pretty(wrong[0])} does not satisfy the equation. Check your working."  # never reveal the answer
                 else:
                     msg = f"x = {pretty(wrong[0])} is not a root: it gives {pretty(prob.poly.subs(X, wrong[0]))}, not 0."
                 r.update(status="invalid", message=msg)
@@ -610,8 +612,11 @@ def close_enough(written: str, value: sp.Expr, target: sp.Expr) -> bool:
     if sp.simplify(value - target) == 0:
         return True
     m = re.search(r"\d\.(\d{2,})(?!\d)", written)
-    finite = target.is_Rational and set(sp.factorint(target.q)) <= {2, 5}
-    return bool(m) and finite and abs(float(value) - round(float(target), len(m.group(1)))) < 1e-9
+    # a decimal rounded correctly to the places written ('204/54 = 3.78') is accepted
+    try:
+        return bool(m) and abs(float(value) - round(float(target), len(m.group(1)))) < 1e-9
+    except (TypeError, ValueError):
+        return False
 
 
 def sympy_sides(text: str) -> Optional[List[Tuple[str, Optional[sp.Expr]]]]:
@@ -621,6 +626,16 @@ def sympy_sides(text: str) -> Optional[List[Tuple[str, Optional[sp.Expr]]]]:
     text = next((seg for seg in reversed(segments) if "=" in seg or re.search(r"\d", seg)), cleaned)
     for side in (s.strip() for s in text.split("=")):
         number = _UNIT.sub("", side).strip()
+        if re.search(r"π|(?<![a-z])pi(?![a-z])", number):
+            # 'in terms of π' answers: π is a number here ('(1/3)π × 1² × 1', '2π/3', 'π cm³')
+            number = re.sub(r"(?<![a-z])pi(?![a-z])", "π", number)
+            number = re.sub(r"(?<=[\d)π])\s*(?=[π(])|(?<=π)\s*(?=[\d(])", "*", number)
+            if _NUMERIC.fullmatch(number.replace("π", "1").replace("**", "*")):
+                value = sympy_exact(number.replace("π", "pi"))
+                if value is None:
+                    return None
+                out.append((side, value))
+                continue
         if _NUMERIC.fullmatch(number.replace("**", "*")) and re.search(r"\d", number):
             try:
                 out.append((side, sp.nsimplify(parse_expr(number, transformations=_RATIONAL_TRANSFORMS), rational=True)))
@@ -988,6 +1003,14 @@ def _check_dict_units(prepared: str, dag: Dict[str, Any]) -> Optional[dict]:
     return None
 
 
+_PROPORTION = re.compile(r"([\w.]+)\s*:\s*([\w.]+)\s*::\s*([\w.]+)\s*:\s*([\w.]+)")
+
+
+def proportion_to_equation(text: str) -> str:
+    """The book's rule-of-three notation '120 : 15 :: 80 : x' means 120/15 = 80/x."""
+    return _PROPORTION.sub(r"(\1)/(\2) = (\3)/(\4)", text or "")
+
+
 def check_input_truth(
     raw_input: str,
     dag: Dict[str, Any],
@@ -995,6 +1018,34 @@ def check_input_truth(
     letters: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """Run generic syntax, unit, equality-chain, and SymPy truth verification."""
+    # 'x − 5/2 = ±1/2' stands for two statements: each must give only roots of the problem's equation
+    if "±" in (raw_input or "") and "=" in raw_input:
+        versions = [check_input_truth(raw_input.replace("±", sign), dag, math_ctx, letters) for sign in ("+", "-")]
+        if all(v["status"] in ("valid", "unchecked") for v in versions):
+            return {"status": "valid"}
+        eq = getattr(math_ctx, "equation", None) or ((dag.get("graph_meta") or {}).get("equation"))
+        if eq and "=" in eq:
+            x = sp.Symbol(str(getattr(math_ctx, "primary_variable", None) or (dag.get("graph_meta") or {}).get("variable") or "x"))
+            try:
+                l, r = eq.split("=", 1)
+                roots = set(sp.solve(sp.sympify(l) - sp.sympify(r), x))
+                found = set()
+                for sign in ("+", "-"):
+                    a, b = maths_clean(raw_input.replace("±", sign)).split("=")[-2:]
+                    found |= set(sp.solve(sp.sympify(a, locals={str(x): x}) - sp.sympify(b, locals={str(x): x}), x))
+                if found and found <= roots:
+                    return {"status": "valid"}
+            except Exception:
+                pass
+        return next(v for v in versions if v["status"] not in ("valid", "unchecked"))
+    # Algebra proofs with letters: each '=' must be a true identity ('abc + bca + cab = 111(a + b + c)')
+    from .plugins import identity
+    if identity.active(dag):
+        verdict = identity.truth(raw_input, dag)
+        if verdict is not None:
+            if verdict["status"] == "wrong":
+                return {"status": "wrong_claim", "claim": {"kind": "identity", "isTrue": False, "text": verdict["text"], "message": verdict["message"]}}
+            return {"status": "valid"}
     syntax_err = detect_syntax_error(raw_input)
     if syntax_err:
         return {
@@ -1004,7 +1055,7 @@ def check_input_truth(
 
     meta = dag.get("graph_meta") or {}
     problem_text = meta.get("problem_text", "") if isinstance(meta, dict) else ""
-    prepared = with_pi(clean_verbal_math(raw_input), problem_text)
+    prepared = with_pi(clean_verbal_math(proportion_to_equation(raw_input)), problem_text)
     if letters:
         prepared = apply_letter_map(prepared, letters)
 
@@ -1014,6 +1065,9 @@ def check_input_truth(
         broken = broken_chain_check(nums) if nums else None
         if broken:
             return {"status": "wrong_claim", "claim": broken["claim"]}
+        if len(nums) >= 2 and len(nums) == len(sides):
+            # only numbers, and each '=' holds (a correctly rounded decimal counts: '204/54 = 3.78')
+            return {"status": "valid"}
 
     unit_err = _check_dict_units(prepared, dag)
     if unit_err:
@@ -1289,6 +1343,12 @@ def match_generic_node(
         eq_x = eq if var == "x" else swap_variable(eq, var, "x")
         eq_res = equation_check(norm_in, eq_x)
         if eq_res and eq_res.get("accepted"):
+            # A step whose answer is a value ('x = 6') is done only when that value is written;
+            # an equivalent equation on the way ('5x + 6 = 3x + 18', '2x = 12') is working
+            targets = _expected_targets_for_dict(node_dict, problem_text)
+            last = (sympy_sides(prepared) or [(None, None)])[-1][1]
+            if targets and not (last is not None and any(close_enough(str(last), last, t) for t in targets)):
+                return {"accepted": False, "working": True, "match_type": "SYMPY_WORKING", "have": [], "message": ""}
             return {"accepted": True, "working": False, "match_type": "SYMPY_MATCH"}
 
     # Generic single/multi-equation target comparison (handles `3p + q = 12` when letters={p:x,q:y} or partial equations)

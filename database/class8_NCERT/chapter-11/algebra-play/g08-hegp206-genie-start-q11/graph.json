@@ -1,0 +1,450 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-genie-start-q11",
+    "problem_uuid": "g08-hegp206-genie-start-q11",
+    "problem_text": "Karim and the Genie: The genie tells Karim that each time he goes around the banyan tree, the number of coins in his pocket will double, but he must give the genie 8 coins each time he goes around the tree. Karim went around the tree three times. Each time the number of coins doubled and he gave 8 coins to the genie. After the third time, he was left with only 8 coins, exactly the number of coins he owed the genie! (i) How many coins did Karim initially have?",
+    "solver_key": "P2 6.6-11",
+    "equation": "8*x - 48 = 8",
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Start x: 2x − 8, then 4x − 24, then the third doubling 2(4x − 24) = 8x − 48 = 8, so x = 7. Backwards: 8 ÷ 2 = 4, (4 + 8) ÷ 2 = 6, (6 + 8) ÷ 2 = 7.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q11 (i) (p. 147)"
+    },
+    "navigation_label": "Karim and the Genie (i): Coins at the Start",
+    "total_methods": 2,
+    "identity_vars": [
+      "x"
+    ],
+    "identity_truth": false,
+    "total_nodes": 14,
+    "total_edges": 14
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Karim and the Genie: The genie tells Karim that each time he goes around the banyan tree, the number of coins in his pocket will double, but he must give the genie 8 coins each time he goes around the tree. Karim went around the tree three times. Each time the number of coins doubled and he gave 8 coins to the genie. After the third time, he was left with only 8 coins, exactly the number of coins he owed the genie! (i) How many coins did Karim initially have?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Each round doubles the coins, then Karim pays 8; after the third doubling he has exactly 8.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "the coins double each round and he pays 8; after 3 rounds he has 8",
+        "double, pay 8, three rounds, left with 8"
+      ],
+      "hints": [
+        "What happens in each round?",
+        "What happens after the third doubling?",
+        "Each round doubles the coins, then 8 are paid; at the end 8 are left"
+      ],
+      "optional": false,
+      "keywords": [
+        "8|double"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The number of coins Karim started with.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "how many coins Karim had at the start",
+        "the starting coins"
+      ],
+      "hints": [
+        "Read question (i).",
+        "When?",
+        "The coins Karim had at the start"
+      ],
+      "optional": false,
+      "keywords": [
+        "coin"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the coins Karim started with?",
+      "accept": [],
+      "hints": [
+        "What don't you know? How can you name it?",
+        "What happens to x in round 1?",
+        "What do you know about the end?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "naming the starting coins (or working backwards)",
+          "keywords": [
+            "let",
+            "x",
+            "unknown",
+            "backwards",
+            "reverse",
+            "undo"
+          ],
+          "hints": [
+            "What don't you know? How can you name it?",
+            "Let the starting coins be x (or start from the end)."
+          ],
+          "answer": "Let x be the starting coins."
+        },
+        {
+          "id": "C2",
+          "idea": "following each round",
+          "keywords": [
+            "double",
+            "2x",
+            "pay 8",
+            "- 8",
+            "each round",
+            "round"
+          ],
+          "hints": [
+            "What happens to x in round 1?",
+            "Double, then take away 8."
+          ],
+          "answer": "Round by round: 2x − 8, 4x − 24, 8x − 48."
+        },
+        {
+          "id": "C3",
+          "idea": "using the end to make an equation",
+          "keywords": [
+            "equation",
+            "= 8",
+            "equal",
+            "left with 8",
+            "solve"
+          ],
+          "hints": [
+            "What do you know about the end?",
+            "After the third doubling he had exactly 8."
+          ],
+          "answer": "After the third doubling: 2(4x − 24) = 8, i.e. 8x − 48 = 8; solve."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "x",
+          "equation",
+          "2x"
+        ],
+        "method2": [
+          "backwards",
+          "reverse",
+          "undo",
+          "from the end"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "8 × 3",
+            "3 × 8",
+            "24 coins",
+            "8 + 8 + 8"
+          ],
+          "response": "The coins also double each round. Can you follow what happens to the coins round by round?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the coins karim started with?",
+      "retry_response": "Use that idea and try the plan again: how will you find the coins Karim started with?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If Karim has x coins and they double, then he pays 8, how many?",
+          "understanding": "2x − 8"
+        },
+        {
+          "id": "K2",
+          "question": "Double 2x − 8 and pay 8 again: how many?",
+          "understanding": "4x − 24"
+        },
+        {
+          "id": "K3",
+          "question": "Solve 8x − 48 = 8.",
+          "understanding": "x = 7"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let the starting coins be x; follow each round (double, pay 8); after the third doubling he has 8; solve.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Follow the Rounds with x",
+      "description": "2x − 8, 4x − 24, 2(4x − 24) = 8, x = 7.",
+      "prompt": "Let the starting coins be x.",
+      "accept": [
+        "Let the starting coins be x."
+      ],
+      "hints": [],
+      "jev_description": "Letters: 2x − 8; 4x − 24; third doubling 8x − 48 = 8; x = 7."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "After Round 1",
+      "description": "2x − 8",
+      "prompt": "Let the starting coins be x. How many after the first round?",
+      "accept": [
+        "2x - 8"
+      ],
+      "hints": [
+        "The coins double first.",
+        "Then he pays 8.",
+        "2x − 8"
+      ],
+      "identity_step": {
+        "value": "2*x - 8"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "After Round 2",
+      "description": "2(2x − 8) − 8 = 4x − 24",
+      "prompt": "How many after the second round?",
+      "accept": [
+        "2(2x - 8) - 8 = 4x - 24"
+      ],
+      "hints": [
+        "Double what he had.",
+        "Then pay 8 again.",
+        "4x − 24"
+      ],
+      "identity_step": {
+        "value": "4*x - 24"
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "The Third Doubling",
+      "description": "2(4x − 24) = 8, i.e. 8x − 48 = 8",
+      "prompt": "After the third doubling he had exactly 8. Write an equation.",
+      "accept": [
+        "8x - 48 = 8",
+        "2(4x - 24) = 8"
+      ],
+      "hints": [
+        "Double what he had after round 2.",
+        "That equals 8.",
+        "8x − 48 = 8"
+      ],
+      "identity_step": {
+        "equation": "8*x - 56"
+      }
+    },
+    {
+      "id": "m1_s4",
+      "type": "step",
+      "label": "Solve",
+      "description": "8x = 56, x = 7",
+      "prompt": "Solve for x.",
+      "accept": [
+        "8x = 56, x = 7",
+        "x = 7"
+      ],
+      "hints": [
+        "Add 48 to both sides.",
+        "Then divide by 8.",
+        "x = 7"
+      ],
+      "identity_step": {
+        "equation": "x - 7",
+        "isolate": "x"
+      }
+    },
+    {
+      "id": "method2",
+      "type": "method",
+      "label": "Path B: Work Backwards",
+      "description": "8 ÷ 2 = 4; (4 + 8) ÷ 2 = 6; (6 + 8) ÷ 2 = 7.",
+      "prompt": "Start from the end and undo each step.",
+      "accept": [
+        "Start from the end and undo each step."
+      ],
+      "hints": [],
+      "jev_description": "Backwards: before the third doubling 8 ÷ 2 = 4; before paying, 4 + 8 = 12, ÷ 2 = 6; then 6 + 8 = 14, ÷ 2 = 7."
+    },
+    {
+      "id": "m2_s1",
+      "type": "step",
+      "label": "Before the Third Doubling",
+      "description": "8 ÷ 2 = 4",
+      "prompt": "He ended with 8 after doubling. How many did he have just before?",
+      "accept": [
+        "8 ÷ 2 = 4"
+      ],
+      "hints": [
+        "Undo the doubling.",
+        "Halve 8.",
+        "8 ÷ 2 = 4"
+      ],
+      "identity_step": {
+        "value": "4"
+      }
+    },
+    {
+      "id": "m2_s2",
+      "type": "step",
+      "label": "Before Round 2",
+      "description": "(4 + 8) ÷ 2 = 6",
+      "prompt": "Undo round 2: add back the 8 he paid, then halve.",
+      "accept": [
+        "(4 + 8) ÷ 2 = 6"
+      ],
+      "hints": [
+        "Add back the 8 coins.",
+        "Then halve.",
+        "(4 + 8) ÷ 2 = 6"
+      ],
+      "identity_step": {
+        "value": "6"
+      }
+    },
+    {
+      "id": "m2_s3",
+      "type": "step",
+      "label": "Before Round 1",
+      "description": "(6 + 8) ÷ 2 = 7",
+      "prompt": "Undo round 1 the same way.",
+      "accept": [
+        "(6 + 8) ÷ 2 = 7"
+      ],
+      "hints": [
+        "Add back 8, then halve.",
+        "(6 + 8) ÷ 2.",
+        "(6 + 8) ÷ 2 = 7"
+      ],
+      "identity_step": {
+        "value": "7"
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "Karim started with 7 coins (7 → 14 − 8 = 6 → 12 − 8 = 4 → 8).",
+      "prompt": "So how many coins did Karim start with?",
+      "accept": [
+        "Karim started with 7 coins",
+        "7 coins"
+      ],
+      "hints": [
+        "Use the number you found.",
+        "Check it round by round.",
+        "7 coins"
+      ],
+      "answer_values": [
+        "7"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Follow the Rounds with x"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "After Round 1"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "After Round 2"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "The Third Doubling"
+    },
+    {
+      "from": "m1_s3",
+      "to": "m1_s4",
+      "label": "Solve"
+    },
+    {
+      "from": "m1_s4",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Path B: Work Backwards"
+    },
+    {
+      "from": "method2",
+      "to": "m2_s1",
+      "label": "Before the Third Doubling"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Before Round 2"
+    },
+    {
+      "from": "m2_s2",
+      "to": "m2_s3",
+      "label": "Before Round 1"
+    },
+    {
+      "from": "m2_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

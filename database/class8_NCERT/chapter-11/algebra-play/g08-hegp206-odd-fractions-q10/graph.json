@@ -1,0 +1,333 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-odd-fractions-q10",
+    "problem_uuid": "g08-hegp206-odd-fractions-q10",
+    "problem_text": "Evaluate the following sequence of fractions: 1/3, (1 + 3)/(5 + 7), (1 + 3 + 5)/(7 + 9 + 11), … What do you observe? Can you explain why this happens? [Hint: Recall what you know about the sum of the first n odd numbers.]",
+    "solver_key": "P2 6.6-10",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Every fraction is 1/3: the first n odd numbers add to n², the next n odd numbers add to (2n)² − n² = 3n², and n²/3n² = 1/3.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q10 (p. 146)"
+    },
+    "navigation_label": "Fractions of Odd Numbers: Always 1/3",
+    "total_methods": 1,
+    "identity_vars": [
+      "n"
+    ],
+    "total_nodes": 9,
+    "total_edges": 8
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Evaluate the following sequence of fractions: 1/3, (1 + 3)/(5 + 7), (1 + 3 + 5)/(7 + 9 + 11), … What do you observe? Can you explain why this happens? [Hint: Recall what you know about the sum of the first n odd numbers.]",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "The fractions 1/3, (1 + 3)/(5 + 7), (1 + 3 + 5)/(7 + 9 + 11), …",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "the fractions of sums of odd numbers",
+        "1/3, 4/12, 9/27 …"
+      ],
+      "hints": [
+        "What is given?",
+        "What is in the top and the bottom of each fraction?",
+        "Fractions made from sums of odd numbers"
+      ],
+      "optional": false,
+      "keywords": [
+        "odd|1/3"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "Their values, the pattern, and why it happens.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the value of each fraction and why",
+        "what we observe and why"
+      ],
+      "hints": [
+        "Read the questions.",
+        "Evaluate, observe and …",
+        "Their values, and why the pattern happens"
+      ],
+      "optional": false,
+      "keywords": [
+        "why|observe"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you explain the pattern?",
+      "accept": [],
+      "hints": [
+        "What do you get for the first few fractions?",
+        "What is the sum of the first n odd numbers?",
+        "What do the next n odd numbers add up to?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "working out the fractions",
+          "keywords": [
+            "evaluate",
+            "calculate",
+            "work out",
+            "simplify",
+            "1/3",
+            "values"
+          ],
+          "hints": [
+            "What do you get for the first few fractions?",
+            "Add the top and bottom, then simplify."
+          ],
+          "answer": "Evaluate the first few: all are 1/3."
+        },
+        {
+          "id": "C2",
+          "idea": "using the sum of the first n odd numbers",
+          "keywords": [
+            "n²",
+            "n^2",
+            "square",
+            "sum of odd",
+            "first n odd"
+          ],
+          "hints": [
+            "What is the sum of the first n odd numbers?",
+            "1 + 3 = 4, 1 + 3 + 5 = 9, …"
+          ],
+          "answer": "The first n odd numbers add up to n²."
+        },
+        {
+          "id": "C3",
+          "idea": "finding the bottom sum (3n²)",
+          "keywords": [
+            "3n²",
+            "3n^2",
+            "next n",
+            "2n",
+            "(2n)²",
+            "denominator",
+            "bottom"
+          ],
+          "hints": [
+            "What do the next n odd numbers add up to?",
+            "The first 2n odd numbers minus the first n."
+          ],
+          "answer": "(2n)² − n² = 3n²."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "n²",
+          "n^2",
+          "square",
+          "odd numbers"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "just calculate more",
+            "more examples",
+            "it keeps going"
+          ],
+          "response": "More examples show the pattern. What is the sum of the first n odd numbers, to explain it for every n?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you explain the pattern?",
+      "retry_response": "Use that idea and try the plan again: how will you explain the pattern?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 1 + 3 + 5 + 7?",
+          "understanding": "16 = 4²"
+        },
+        {
+          "id": "K2",
+          "question": "What is the sum of the first n odd numbers?",
+          "understanding": "n²"
+        },
+        {
+          "id": "K3",
+          "question": "What is (2n)² − n²?",
+          "understanding": "3n²"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: evaluate the first fractions, then use 'the first n odd numbers add up to n²' for the top and the bottom.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Use Sums of Odd Numbers",
+      "description": "Top n², bottom 3n², ratio 1/3.",
+      "prompt": "Evaluate, then explain with n².",
+      "accept": [
+        "Evaluate, then explain with n²."
+      ],
+      "hints": [],
+      "jev_description": "Values 1/3, 4/12, 9/27 all 1/3; numerator n²; denominator (2n)² − n² = 3n²; ratio 1/3."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Evaluate the Fractions",
+      "description": "(1 + 3)/(5 + 7) = 4/12 = 1/3, (1 + 3 + 5)/(7 + 9 + 11) = 9/27 = 1/3",
+      "prompt": "Work out the first few fractions.",
+      "accept": [
+        "4/12 = 1/3",
+        "9/27 = 1/3"
+      ],
+      "hints": [
+        "Add the numbers on top and on the bottom.",
+        "Then simplify.",
+        "4/12 = 1/3 and 9/27 = 1/3"
+      ],
+      "identity_step": {
+        "value": "1/3",
+        "contains": [
+          "/"
+        ]
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "The Top: n²",
+      "description": "1 + 3 + … + (2n − 1) = n²",
+      "prompt": "What do the first n odd numbers add up to?",
+      "accept": [
+        "n²",
+        "the sum of the first n odd numbers is n^2"
+      ],
+      "hints": [
+        "1 = 1, 1 + 3 = 4, 1 + 3 + 5 = 9 …",
+        "These are square numbers.",
+        "n²"
+      ],
+      "identity_step": {
+        "value": "n**2"
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "The Bottom: 3n²",
+      "description": "The next n odd numbers add up to (2n)² − n² = 3n².",
+      "prompt": "What do the next n odd numbers (the bottom) add up to?",
+      "accept": [
+        "(2n)^2 - n^2 = 3n^2",
+        "3n²"
+      ],
+      "hints": [
+        "Top and bottom together are the first 2n odd numbers.",
+        "(2n)² − n² = ?",
+        "3n²"
+      ],
+      "identity_step": {
+        "value": "3*n**2"
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "Every fraction equals 1/3, because it is n²/(3n²).",
+      "prompt": "So what do you observe, and why?",
+      "accept": [
+        "every fraction is 1/3 because it is n²/3n²",
+        "they are all 1/3",
+        "always 1/3"
+      ],
+      "hints": [
+        "Look at the top and bottom you found.",
+        "n² ÷ 3n² = ?",
+        "Always 1/3, because it is n²/(3n²)"
+      ],
+      "keywords": [
+        "1/3|one third|one-third"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Use Sums of Odd Numbers"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Evaluate the Fractions"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "The Top: n²"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "The Bottom: 3n²"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

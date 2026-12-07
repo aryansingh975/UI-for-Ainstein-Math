@@ -9,22 +9,23 @@
     "guided": true,
     "sympy_can_finish": false,
     "sympy_note": "x is P(same birthday); 124/125 = 0.992 is written as a fraction so SymPy reports the root as 1/125. SymPy also checks numeric lines such as 1 − 0.992 = 0.008.",
-    "guided_note": "Guided mode (probability_hints.pdf): one question at a time. A correct answer moves on; a wrong answer shows Hint 1, then 2, then 3. At method_choice the student answers either method's first question; Jev picks which method's hints to show for a wrong answer.",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
     "graph_type": "directed_acyclic_graph",
     "version": "2.0.0",
     "description": "Guided solution DAG for NCERT Class 10 Ex 14.1 Q7 (P(not same birthday) = 0.992; answer 0.008). Questions: what is given, what to find, complementary events, then Method 1 (complement rule P(E) + P(not E) = 1) or Method 2 (let x = P(same birthday), x + 0.992 = 1), then the final answer.",
     "created": "2026-11-02",
     "total_methods": 2,
-    "total_nodes": 14,
-    "total_edges": 14,
+    "total_nodes": 13,
+    "total_edges": 13,
     "problem_context": {
       "chapter": "14",
       "topic": "Probability",
       "grade": "10",
-      "source": "NCERT Class 10 Mathematics, Chapter 14 Probability, Exercise 14.1, Q7 (p. 214)",
+      "source": "NCERT Class 10 Mathematics, Chapter 14 Probability, Exercise 14.1 Q7",
       "question_type": "short_answer"
     },
-    "navigation_label": "Ex 14.1 Q7: Same Birthday, Given P(not) = 0.992"
+    "navigation_label": "Ex 14.1 Q7: Same Birthday, Given P(not) = 0.992",
+    "updated": "2026-12-07"
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
@@ -87,39 +88,103 @@
       ]
     },
     {
-      "id": "concept_complementary",
-      "type": "concept",
-      "label": "Complementary Events",
-      "description": "'Same birthday' and 'not the same birthday' are complementary events.",
-      "prompt": "Look at the two events: 'same birthday' and 'not the same birthday'. How are they related?",
-      "accept": [
-        "complementary events",
-        "complementary",
-        "they are complementary events",
-        "complement",
-        "they are complements"
-      ],
-      "hints": [
-        "Can both happen at the same time?",
-        "They are opposites of each other. What do we call such events?",
-        "They are called complementary events."
-      ],
-      "keywords": [
-        "complement"
-      ]
-    },
-    {
       "id": "method_choice",
       "type": "choice",
-      "label": "Let's Solve the Problem",
-      "description": "Answer either question: how are P(E) and P(not E) related (Method 1), or what does x stand for (Method 2).",
-      "prompt": "Let's solve the problem. You can answer either one of the questions:\n1. How are P(E) and P(not E) related?\n2. Let the unknown probability be x. What does x stand for?",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the probability?",
       "accept": [],
       "hints": [
-        "Answer just one of the two questions.",
-        "Question 1: what do P(E) and P(not E) add up to?",
-        "Question 2: x is the probability we don't know yet."
-      ]
+        "How are 'same birthday' and 'not the same birthday' related?",
+        "So how do you find P(same)?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "the event and its complement add to 1",
+          "keywords": [
+            "1 -",
+            "complement",
+            "add up to 1",
+            "sum is 1",
+            "p(not e)",
+            "opposite",
+            "= 1"
+          ],
+          "hints": [
+            "How are 'same birthday' and 'not the same birthday' related?",
+            "They are complementary events: their probabilities add up to 1."
+          ],
+          "answer": "P(same) + P(not same) = 1."
+        },
+        {
+          "id": "C2",
+          "idea": "subtracting from 1",
+          "keywords": [
+            "subtract",
+            "1 - 0.992",
+            "minus",
+            "0.008",
+            "take away"
+          ],
+          "hints": [
+            "So how do you find P(same)?",
+            "Take 0.992 away from 1."
+          ],
+          "answer": "1 − 0.992 = 0.008."
+        }
+      ],
+      "path_signals": {
+        "m1_complement": [
+          "1 -",
+          "complement",
+          "p(not e)"
+        ],
+        "m2_equation": [
+          "let x",
+          "equation",
+          "x +"
+        ]
+      },
+      "default_path": "m1_complement",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "0.992 ÷ 3",
+            "divide by 3",
+            "3 students",
+            "0.992 × 2"
+          ],
+          "response": "The 3 in the question doesn't change the rule. How are 'same' and 'not the same' related?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the probability?",
+      "retry_response": "Use that idea and try the plan again: how will you find the probability?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "P(rain) = 0.3. What is P(no rain)?",
+          "understanding": "0.7"
+        },
+        {
+          "id": "K2",
+          "question": "What is 1 − 0.992?",
+          "understanding": "0.008"
+        },
+        {
+          "id": "K3",
+          "question": "What do P(E) and P(not E) add up to?",
+          "understanding": "1"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: P(same) + P(not same) = 1, so P(same) = 1 − 0.992.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_complement",
@@ -162,7 +227,7 @@
       "type": "step",
       "label": "Put in P(not E) = 0.992",
       "description": "P(E) = 1 − 0.992.",
-      "prompt": "Put P(not E) = 0.992 in the rule. What is P(E)?",
+      "prompt": "Use that rule with P(not E) = 0.992. What is P(E)?",
       "accept": [
         "P(E) = 1 - 0.992",
         "P(E) = 1 − 0.992",
@@ -321,22 +386,17 @@
     {
       "from": "start",
       "to": "given_extraction",
-      "label": "What is given?"
+      "label": "What Is Given"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "What do we need to find?"
+      "label": "What We Need to Find"
     },
     {
       "from": "goal_extraction",
-      "to": "concept_complementary",
-      "label": "How are the events related?"
-    },
-    {
-      "from": "concept_complementary",
       "to": "method_choice",
-      "label": "Let's solve"
+      "label": "Describe the Plan"
     },
     {
       "from": "method_choice",

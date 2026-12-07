@@ -1,0 +1,403 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-dosa-count-q9",
+    "problem_uuid": "g08-hegp206-dosa-count-q9",
+    "problem_text": "I run a small dosa cart and my expenses are as follows: rent for the dosa cart is ₹5000 per day; the cost of making one dosa (including all the ingredients and fuel) is ₹10. (ii) If my customers are willing to pay only ₹50 for a dosa, how many dosas should I aim to sell in a day to make a profit of ₹2000?",
+    "solver_key": "P2 6.6-9",
+    "equation": "50*x - (5000 + 10*x) = 2000",
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "50n − (5000 + 10n) = 2000; 40n = 7000; n = 175. Or: ₹40 profit per dosa; 7000 ÷ 40 = 175.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q9 (ii) (p. 146)"
+    },
+    "navigation_label": "Dosa Cart (ii): How Many Dosas",
+    "total_methods": 2,
+    "total_nodes": 13,
+    "total_edges": 13,
+    "solver_part": "(ii)"
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "I run a small dosa cart and my expenses are as follows: rent for the dosa cart is ₹5000 per day; the cost of making one dosa (including all the ingredients and fuel) is ₹10. (ii) If my customers are willing to pay only ₹50 for a dosa, how many dosas should I aim to sell in a day to make a profit of ₹2000?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Rent ₹5000 a day, ₹10 per dosa, price ₹50, profit ₹2000.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "rent 5000, cost 10, price 50, profit 2000",
+        "5000 rent, 10 each, 50 price, 2000 profit"
+      ],
+      "hints": [
+        "What are the costs?",
+        "What is the price, and the profit wanted?",
+        "Rent ₹5000, ₹10 per dosa, price ₹50, profit ₹2000"
+      ],
+      "optional": false,
+      "keywords": [
+        "50",
+        "2000"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The number of dosas to sell in a day.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "how many dosas to sell",
+        "the number of dosas"
+      ],
+      "hints": [
+        "Read the question.",
+        "How many of what?",
+        "The number of dosas to sell"
+      ],
+      "optional": false,
+      "keywords": [
+        "dosa"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the number of dosas?",
+      "accept": [],
+      "hints": [
+        "What don't you know? How can you name it?",
+        "How much do n dosas bring in, and cost?",
+        "How do you use the profit of ₹2000?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "naming the number of dosas",
+          "keywords": [
+            "let",
+            "n",
+            "x",
+            "number of dosas",
+            "unknown"
+          ],
+          "hints": [
+            "What don't you know? How can you name it?",
+            "Let the number of dosas be n."
+          ],
+          "answer": "Let n be the number of dosas."
+        },
+        {
+          "id": "C2",
+          "idea": "writing income and cost with n",
+          "keywords": [
+            "50n",
+            "10n",
+            "income",
+            "cost",
+            "per dosa",
+            "40"
+          ],
+          "hints": [
+            "How much do n dosas bring in, and cost?",
+            "Income 50n; cost 5000 + 10n."
+          ],
+          "answer": "Income 50n, cost 5000 + 10n."
+        },
+        {
+          "id": "C3",
+          "idea": "using the profit to make an equation",
+          "keywords": [
+            "profit",
+            "equation",
+            "= 2000",
+            "solve",
+            "7000"
+          ],
+          "hints": [
+            "How do you use the profit of ₹2000?",
+            "Profit = income − cost."
+          ],
+          "answer": "50n − (5000 + 10n) = 2000; solve."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "n",
+          "equation",
+          "50n"
+        ],
+        "method2": [
+          "40",
+          "per dosa profit",
+          "7000",
+          "each dosa makes"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "2000 / 50",
+            "2000 ÷ 50",
+            "divide 2000 by 50"
+          ],
+          "response": "Each dosa also costs ₹10, and the rent must be paid too. What does one dosa really earn?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the number of dosas?",
+      "retry_response": "Use that idea and try the plan again: how will you find the number of dosas?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "If you sell n dosas at ₹50, what is the income?",
+          "understanding": "50n"
+        },
+        {
+          "id": "K2",
+          "question": "Each dosa sells for 50 and costs 10. Gain per dosa?",
+          "understanding": "₹40"
+        },
+        {
+          "id": "K3",
+          "question": "Solve 40n = 7000.",
+          "understanding": "n = 175"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let n be the number of dosas; income 50n, cost 5000 + 10n; set income − cost = 2000 and solve.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Form an Equation",
+      "description": "50n − (5000 + 10n) = 2000; n = 175.",
+      "prompt": "Let the number of dosas be n.",
+      "accept": [
+        "Let the number of dosas be n."
+      ],
+      "hints": [],
+      "jev_description": "Equation: 50n − (5000 + 10n) = 2000; 40n = 7000; n = 175."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Form the Equation",
+      "description": "50n − (5000 + 10n) = 2000",
+      "prompt": "Let the number of dosas be n. Write an equation for the profit.",
+      "accept": [
+        "50n - (5000 + 10n) = 2000"
+      ],
+      "hints": [
+        "Profit = income − cost.",
+        "Income 50n; cost 5000 + 10n.",
+        "50n − (5000 + 10n) = 2000"
+      ]
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Simplify",
+      "description": "40n − 5000 = 2000, 40n = 7000",
+      "prompt": "Simplify the equation.",
+      "accept": [
+        "40n - 5000 = 2000",
+        "40n = 7000"
+      ],
+      "hints": [
+        "Open the bracket.",
+        "50n − 10n = ?",
+        "40n = 7000"
+      ]
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Solve",
+      "description": "n = 175",
+      "prompt": "What is n?",
+      "accept": [
+        "n = 175"
+      ],
+      "hints": [
+        "Divide both sides by 40.",
+        "7000 ÷ 40 = ?",
+        "n = 175"
+      ]
+    },
+    {
+      "id": "method2",
+      "type": "method",
+      "label": "Path B: Profit per Dosa",
+      "description": "Each dosa gains ₹40; need 5000 + 2000 = 7000; 7000 ÷ 40 = 175.",
+      "prompt": "Work out what one dosa earns.",
+      "accept": [
+        "Work out what one dosa earns."
+      ],
+      "hints": [],
+      "jev_description": "Arithmetic: 50 − 10 = 40 per dosa; 5000 + 2000 = 7000; 7000 ÷ 40 = 175."
+    },
+    {
+      "id": "m2_s1",
+      "type": "step",
+      "label": "Gain per Dosa",
+      "description": "50 − 10 = 40",
+      "prompt": "How much does one dosa earn after its making cost?",
+      "accept": [
+        "50 - 10 = 40"
+      ],
+      "hints": [
+        "Price minus making cost.",
+        "50 − 10.",
+        "50 − 10 = 40"
+      ]
+    },
+    {
+      "id": "m2_s2",
+      "type": "step",
+      "label": "Money Needed",
+      "description": "5000 + 2000 = 7000",
+      "prompt": "How much must the dosas earn in all?",
+      "accept": [
+        "5000 + 2000 = 7000"
+      ],
+      "hints": [
+        "Pay the rent and make the profit.",
+        "Rent + profit.",
+        "5000 + 2000 = 7000"
+      ]
+    },
+    {
+      "id": "m2_s3",
+      "type": "step",
+      "label": "Number of Dosas",
+      "description": "7000 ÷ 40 = 175",
+      "prompt": "How many dosas is that?",
+      "accept": [
+        "7000 ÷ 40 = 175"
+      ],
+      "hints": [
+        "Share it by what one dosa earns.",
+        "7000 ÷ 40.",
+        "7000 ÷ 40 = 175"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "I should aim to sell 175 dosas a day.",
+      "prompt": "So how many dosas should be sold?",
+      "accept": [
+        "175 dosas",
+        "sell 175 dosas a day"
+      ],
+      "hints": [
+        "Use the number you found.",
+        "Write it as a number of dosas.",
+        "175 dosas"
+      ],
+      "answer_values": [
+        "175"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Form an Equation"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "Form the Equation"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Simplify"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Solve"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "method2",
+      "label": "Path B: Profit per Dosa"
+    },
+    {
+      "from": "method2",
+      "to": "m2_s1",
+      "label": "Gain per Dosa"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Money Needed"
+    },
+    {
+      "from": "m2_s2",
+      "to": "m2_s3",
+      "label": "Number of Dosas"
+    },
+    {
+      "from": "m2_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

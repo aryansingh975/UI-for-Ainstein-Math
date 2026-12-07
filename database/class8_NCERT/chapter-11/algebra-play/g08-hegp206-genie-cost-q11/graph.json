@@ -1,0 +1,305 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-genie-cost-q11",
+    "problem_uuid": "g08-hegp206-genie-cost-q11",
+    "problem_text": "Karim and the Genie: The genie tells Karim that each time he goes around the banyan tree, the number of coins in his pocket will double, but he must give the genie 8 coins each time he goes around the tree. Karim went around the tree three times. Each time the number of coins doubled and he gave 8 coins to the genie. After the third time, he was left with only 8 coins, exactly the number of coins he owed the genie! (ii) For what cost per round should Karim agree to the deal, if he wants to increase the number of coins he has?",
+    "solver_key": "P2 6.6-12",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "Start x, cost c: after 3 rounds 8x − 7c; gain 8x − 7c − x = 7(x − c) > 0 exactly when c < x.",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q11 (ii) (p. 147)"
+    },
+    "navigation_label": "Karim and the Genie (ii): A Fair Cost",
+    "total_methods": 1,
+    "identity_vars": [
+      "x",
+      "c"
+    ],
+    "total_nodes": 8,
+    "total_edges": 7
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Karim and the Genie: The genie tells Karim that each time he goes around the banyan tree, the number of coins in his pocket will double, but he must give the genie 8 coins each time he goes around the tree. Karim went around the tree three times. Each time the number of coins doubled and he gave 8 coins to the genie. After the third time, he was left with only 8 coins, exactly the number of coins he owed the genie! (ii) For what cost per round should Karim agree to the deal, if he wants to increase the number of coins he has?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Each round doubles the coins and then the genie takes a cost per round.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "each round doubles the coins and then he pays a cost",
+        "double then pay the cost each round"
+      ],
+      "hints": [
+        "What happens in each round?",
+        "This time the cost per round can change.",
+        "Each round doubles the coins, then a cost is paid"
+      ],
+      "optional": false,
+      "keywords": [
+        "double|cost"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The cost per round that makes Karim's coins grow.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the cost per round for Karim to gain",
+        "which cost makes his coins increase"
+      ],
+      "hints": [
+        "Read question (ii).",
+        "What should Karim want?",
+        "The cost per round that increases his coins"
+      ],
+      "optional": false,
+      "keywords": [
+        "cost"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find a fair cost per round?",
+      "accept": [],
+      "hints": [
+        "What don't you know? How can you name it?",
+        "How many coins after each round?",
+        "When does Karim end up with more than he started with?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using letters for the coins and the cost",
+          "keywords": [
+            "let",
+            "x",
+            "c",
+            "letter",
+            "unknown",
+            "variable"
+          ],
+          "hints": [
+            "What don't you know? How can you name it?",
+            "Let the starting coins be x and the cost per round be c."
+          ],
+          "answer": "Let x be the coins and c the cost."
+        },
+        {
+          "id": "C2",
+          "idea": "following the rounds",
+          "keywords": [
+            "double",
+            "2x",
+            "each round",
+            "8x",
+            "7c",
+            "after 3 rounds"
+          ],
+          "hints": [
+            "How many coins after each round?",
+            "Double, then pay c."
+          ],
+          "answer": "After 3 rounds: 8x − 7c."
+        },
+        {
+          "id": "C3",
+          "idea": "comparing with the start",
+          "keywords": [
+            "more than",
+            "increase",
+            "gain",
+            "greater",
+            "> x",
+            "compare",
+            "less than"
+          ],
+          "hints": [
+            "When does Karim end up with more than he started with?",
+            "Compare 8x − 7c with x."
+          ],
+          "answer": "8x − 7c > x, i.e. c < x."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "c",
+          "letters"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "less than 8",
+            "cost below 8",
+            "under 8 coins"
+          ],
+          "response": "8 was the genie's cost in the story. Does a fair cost depend on how many coins Karim starts with?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find a fair cost per round?",
+      "retry_response": "Use that idea and try the plan again: how will you find a fair cost per round?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "With x coins and cost c, how many after one round?",
+          "understanding": "2x − c"
+        },
+        {
+          "id": "K2",
+          "question": "After three rounds?",
+          "understanding": "8x − 7c"
+        },
+        {
+          "id": "K3",
+          "question": "When is 7(x − c) positive?",
+          "understanding": "When c < x"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let x be the coins and c the cost; after 3 rounds he has 8x − 7c; he gains when this is more than x.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Use Letters x and c",
+      "description": "8x − 7c; gain 7(x − c).",
+      "prompt": "Let the coins be x and the cost c.",
+      "accept": [
+        "Let the coins be x and the cost c."
+      ],
+      "hints": [],
+      "jev_description": "After rounds: 2x − c, 4x − 3c, 8x − 7c; gain 8x − 7c − x = 7(x − c); gain when c < x."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "After Three Rounds",
+      "description": "2x − c → 4x − 3c → 8x − 7c",
+      "prompt": "Let the coins be x and the cost per round c. How many coins after 3 rounds?",
+      "accept": [
+        "8x - 7c"
+      ],
+      "hints": [
+        "Each round: double, then pay c.",
+        "2x − c, then 4x − 3c, then …",
+        "8x − 7c"
+      ],
+      "identity_step": {
+        "value": "8*x - 7*c"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "The Gain",
+      "description": "8x − 7c − x = 7x − 7c = 7(x − c)",
+      "prompt": "How many more coins than at the start?",
+      "accept": [
+        "8x - 7c - x = 7(x - c)"
+      ],
+      "hints": [
+        "Subtract what he started with.",
+        "Take out a common factor.",
+        "7(x − c)"
+      ],
+      "identity_step": {
+        "value": "7*(x - c)"
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "Karim should agree only if the cost per round is less than the number of coins he starts with (c < x).",
+      "prompt": "So for what cost should Karim agree?",
+      "accept": [
+        "the cost must be less than the coins he starts with",
+        "c < x",
+        "cost less than his starting coins"
+      ],
+      "hints": [
+        "Look at the gain you found.",
+        "When is 7(x − c) positive?",
+        "When the cost is less than his starting coins"
+      ],
+      "keywords": [
+        "less|c < x|smaller"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Use Letters x and c"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "After Three Rounds"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "The Gain"
+    },
+    {
+      "from": "m1_s2",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

@@ -12,31 +12,31 @@
       "second": [
         1000,
         800
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 Example 10 (p. 169)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for comparing tea price ratios and identifying the more expensive tea.",
     "created": "2026-10-11",
     "total_methods": 2,
-    "total_nodes": 11,
-    "total_edges": 11
+    "total_nodes": 12,
+    "total_edges": 12,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "whether the ratios are proportional and which tea costs more"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "A small farmer in Himachal Pradesh sells each 200 g packet of tea for ₹200. A large estate in Meghalaya sells each 1 kg packet of tea for ₹800. Are the weight-to-price ratios in both places proportional? Which tea is more expensive?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,39 +54,120 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Compare the weight-to-price ratio for tea in Himachal Pradesh and Meghalaya and decide which tea is more expensive.",
-      "prompt": "Write the weight-to-price ratios in the same units and compare them.",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "whether the ratios are proportional and which tea costs more"
+      ],
       "hints": [
-        "Use the same units for weight in both cases.",
-        "200 g is one-fifth of 1 kg.",
-        "Compare the simplified ratios or the cost for 1 kg."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "The tea from Himachal Pradesh is more expensive because 1 kg costs ₹1000, while Meghalaya costs ₹800.",
-      "prompt": "State which tea is more expensive and justify it.",
-      "accept": [
-        "the tea from Himachal Pradesh is more expensive",
-        "Himachal tea is more expensive",
-        "the tea from Himachal is more expensive",
-        "the Himachal tea is more expensive",
-        "Himachal Pradesh tea is more expensive",
-        "1 kg of Himachal tea costs ₹1000 and Meghalaya costs ₹800",
-        "1 kg of tea from Himachal costs ₹1000, while Meghalaya costs ₹800",
-        "the tea from Himachal Pradesh is more expensive because 1 kg costs ₹1000"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you compare the two teas?",
+      "accept": [],
       "hints": [
-        "Compare the cost for the same weight, such as 1 kg.",
-        "The Himachal tea costs ₹1000 per kg, while the Meghalaya tea costs ₹800 per kg.",
-        "So Himachal tea is more expensive."
-      ]
+        "One weight is in grams, one in kilograms. What should you do?",
+        "What will you compare?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using the same units",
+          "keywords": [
+            "1000",
+            "grams",
+            "same unit",
+            "1 kg = 1000",
+            "convert",
+            "per kg",
+            "kg"
+          ],
+          "hints": [
+            "One weight is in grams, one in kilograms. What should you do?",
+            "Write both weights in grams (or both prices per kg)."
+          ],
+          "answer": "1 kg = 1000 g."
+        },
+        {
+          "id": "C2",
+          "idea": "comparing weight-to-price (or price per kg)",
+          "keywords": [
+            "ratio",
+            "per kg",
+            "price per",
+            "compare",
+            "simplif",
+            "same weight",
+            "1000 : 800",
+            "200 : 200"
+          ],
+          "hints": [
+            "What will you compare?",
+            "Compare weight : price for both, or the price of the same weight."
+          ],
+          "answer": "200 : 200 = 1 : 1 but 1000 : 800 = 5 : 4."
+        }
+      ],
+      "path_signals": {
+        "m1_compare": [
+          "ratio",
+          "200 : 200",
+          "1000 : 800"
+        ],
+        "m2_cost": [
+          "per kg",
+          "same weight",
+          "1 kg costs"
+        ]
+      },
+      "default_path": "m1_compare",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "200 is cheaper",
+            "₹200 is less",
+            "cheaper packet",
+            "200 is less than 800"
+          ],
+          "response": "The ₹200 packet costs less, but it is much smaller. Compare prices for the same weight."
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you compare the two teas?",
+      "retry_response": "Use that idea and try the plan again: how will you compare the two teas?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "How many grams are in 1 kg?",
+          "understanding": "1000"
+        },
+        {
+          "id": "K2",
+          "question": "If 200 g costs ₹200, what does 1 kg cost?",
+          "understanding": "₹1000"
+        },
+        {
+          "id": "K3",
+          "question": "Which is more expensive: ₹1000 per kg or ₹800 per kg?",
+          "understanding": "₹1000 per kg"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write both weights in grams, compare weight : price (or the price of 1 kg), and see which costs more.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_compare",
@@ -220,63 +301,90 @@
         "Compare ₹1000 and ₹800.",
         "Since ₹1000 > ₹800, Himachal tea is more expensive."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "Not proportional: 200 : 200 = 1 : 1 but 1000 : 800 = 5 : 4. Himachal tea costs ₹1000 per kg against ₹800, so it is more expensive.",
+      "prompt": "Are the ratios proportional, and which tea is more expensive?",
+      "accept": [
+        "the tea from Himachal Pradesh is more expensive",
+        "Himachal tea is more expensive",
+        "the tea from Himachal is more expensive",
+        "the Himachal tea is more expensive",
+        "Himachal Pradesh tea is more expensive",
+        "1 kg of Himachal tea costs ₹1000 and Meghalaya costs ₹800",
+        "1 kg of tea from Himachal costs ₹1000, while Meghalaya costs ₹800",
+        "the tea from Himachal Pradesh is more expensive because 1 kg costs ₹1000"
+      ],
+      "hints": [
+        "Compare the cost for the same weight, such as 1 kg.",
+        "The Himachal tea costs ₹1000 per kg, while the Meghalaya tea costs ₹800 per kg.",
+        "So Himachal tea is more expensive."
+      ]
     }
   ],
   "edges": [
     {
-      "from": "m1_compare",
-      "to": "m1_s1",
-      "label": "Himachal ratio"
-    },
-    {
-      "from": "m1_s1",
-      "to": "m1_s2",
-      "label": "Meghalaya ratio"
-    },
-    {
-      "from": "m1_s2",
-      "to": "conclusion",
-      "label": "State the answer"
-    },
-    {
-      "from": "m2_cost",
-      "to": "m2_s1",
-      "label": "Convert 1 kg"
-    },
-    {
-      "from": "m2_s1",
-      "to": "m2_s2",
-      "label": "Find 1 kg price"
-    },
-    {
-      "from": "m2_s2",
-      "to": "m2_s3",
-      "label": "Compare prices"
-    },
-    {
-      "from": "m2_s3",
-      "to": "conclusion",
-      "label": "Conclude"
-    },
-    {
       "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify Given Information"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_compare",
-      "label": "Choose a solution method"
+      "label": "Method 1: Equivalent ratios"
     },
     {
-      "from": "goal_extraction",
+      "from": "m1_compare",
+      "to": "m1_s1",
+      "label": "Write the Himachal ratio"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Write the Meghalaya ratio"
+    },
+    {
+      "from": "m1_s2",
+      "to": "conclusion",
+      "label": "Final Conclusion"
+    },
+    {
+      "from": "method_choice",
       "to": "m2_cost",
-      "label": "Choose a solution method"
+      "label": "Method 2: Cost for the same weight"
+    },
+    {
+      "from": "m2_cost",
+      "to": "m2_s1",
+      "label": "Convert 1 kg to grams"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Find the cost of 1 kg from Himachal"
+    },
+    {
+      "from": "m2_s2",
+      "to": "m2_s3",
+      "label": "Compare the two prices"
+    },
+    {
+      "from": "m2_s3",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

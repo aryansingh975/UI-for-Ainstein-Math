@@ -4,18 +4,33 @@
     "problem_uuid": "g08-hegp102-ex-p11-q1",
     "problem_text": "Simplify: 2⁻⁴ × 2⁷",
     "navigation_label": "2⁻⁴ × 2⁷",
-    "problem_context": {},
+    "problem_context": {
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 2 Power Play, Figure it Out (p. 11)"
+    },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Simplify the expression 2⁻⁴ × 2⁷ using laws of exponents or by expanding.",
     "created": "2026-10-12",
     "total_methods": 2,
-    "total_nodes": 10,
-    "total_edges": 12
+    "total_nodes": 11,
+    "total_edges": 11,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Simplify: 2⁻⁴ × 2⁷",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
     {
       "id": "given_extraction",
       "type": "extraction",
@@ -49,17 +64,103 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Simplify 2⁻⁴ × 2⁷",
-      "prompt": "How would you begin simplifying 2⁻⁴ × 2⁷?",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you simplify 2⁻⁴ × 2⁷?",
       "accept": [],
       "hints": [
-        "Notice that both terms have the same base (2).",
-        "When the bases are the same, there is a multiplication law of exponents you can apply.",
-        "Try adding the exponents: −4 + 7."
-      ]
+        "What happens to the exponents when you multiply powers with the same base?",
+        "What is the final number?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using the product rule (add the exponents)",
+          "keywords": [
+            "add the exponents",
+            "add the powers",
+            "product rule",
+            "-4 + 7",
+            "same base",
+            "2^3",
+            "2³"
+          ],
+          "hints": [
+            "What happens to the exponents when you multiply powers with the same base?",
+            "Add them."
+          ],
+          "answer": "2⁻⁴ × 2⁷ = 2³."
+        },
+        {
+          "id": "C2",
+          "idea": "finding the value",
+          "keywords": [
+            "value",
+            "8",
+            "calculate",
+            "work out",
+            "evaluate"
+          ],
+          "hints": [
+            "What is the final number?",
+            "Work out the power."
+          ],
+          "answer": "2³ = 8."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "add",
+          "product rule",
+          "exponents"
+        ],
+        "method2": [
+          "fraction",
+          "1/2",
+          "divide"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "multiply the exponents",
+            "-28",
+            "2^-28",
+            "4 × 7"
+          ],
+          "response": "When you multiply powers with the same base, do you multiply the exponents or add them?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you simplify 2⁻⁴ × 2⁷?",
+      "retry_response": "Use that idea and try the plan again: how will you simplify 2⁻⁴ × 2⁷?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 2² × 2³?",
+          "understanding": "2⁵"
+        },
+        {
+          "id": "K2",
+          "question": "What is −4 + 7?",
+          "understanding": "3"
+        },
+        {
+          "id": "K3",
+          "question": "What is 2³?",
+          "understanding": "8"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: same base, so add the exponents (−4 + 7), then find the value.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "method1",
@@ -86,7 +187,7 @@
       "type": "step",
       "label": "Add the Exponents",
       "description": "Apply the product rule: 2⁻⁴ × 2⁷ = 2^(−4+7) = 2³.",
-      "prompt": "What is −4 + 7? Write the result as a power of 2.",
+      "prompt": "Add the exponents. What power of 2 do you get?",
       "accept": [
         "2³",
         "2^3",
@@ -164,7 +265,7 @@
       "type": "step",
       "label": "Divide 128 ÷ 16",
       "description": "1/16 × 128 = 128/16 = 8.",
-      "prompt": "What is 128 ÷ 16?",
+      "prompt": "So what is 2⁷ ÷ 2⁴?",
       "accept": [
         "8",
         "128/16 = 8",
@@ -199,55 +300,58 @@
   "edges": [
     {
       "from": "start",
-      "to": "method1"
-    },
-    {
-      "from": "start",
-      "to": "method2"
-    },
-    {
-      "from": "method1",
-      "to": "m1_step1"
-    },
-    {
-      "from": "m1_step1",
-      "to": "m1_step2"
-    },
-    {
-      "from": "m1_step2",
-      "to": "conclusion"
-    },
-    {
-      "from": "method2",
-      "to": "m2_step1"
-    },
-    {
-      "from": "m2_step1",
-      "to": "m2_step2"
-    },
-    {
-      "from": "m2_step2",
-      "to": "conclusion"
-    },
-    {
-      "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify Base and Powers"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "method1",
-      "label": "Choose a solution method"
+      "label": "Method 1: Product Rule"
     },
     {
-      "from": "goal_extraction",
+      "from": "method1",
+      "to": "m1_step1",
+      "label": "Add the Exponents"
+    },
+    {
+      "from": "m1_step1",
+      "to": "m1_step2",
+      "label": "Evaluate 2³"
+    },
+    {
+      "from": "m1_step2",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
       "to": "method2",
-      "label": "Choose a solution method"
+      "label": "Method 2: Expand & Cancel"
+    },
+    {
+      "from": "method2",
+      "to": "m2_step1",
+      "label": "Expand 2⁷"
+    },
+    {
+      "from": "m2_step1",
+      "to": "m2_step2",
+      "label": "Divide 128 ÷ 16"
+    },
+    {
+      "from": "m2_step2",
+      "to": "conclusion",
+      "label": "Final Answer"
     }
   ]
 }

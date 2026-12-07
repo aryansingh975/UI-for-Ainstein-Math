@@ -2,7 +2,7 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp107-ex007",
     "problem_uuid": "g08-hegp107-ex007",
-    "problem_text": "Fill in the missing numbers for ratios proportional to 14 : 21. __ : 42, 6 : __, 2 : __",
+    "problem_text": "Fill in the missing numbers for the following ratios that are proportional to 14 : 21. ___ : 42, 6 : ___, 2 : ___",
     "navigation_label": "Ratio fill-ins: 14:21",
     "problem_context": {
       "first": [
@@ -12,19 +12,33 @@
       "second": [
         42,
         9
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 Example 7 (p. 165)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for the missing-number ratio example. It shows that 14:21 simplifies to 2:3, and then the missing values are found by scaling the simplified ratio.",
     "created": "2026-10-11",
     "total_methods": 1,
-    "total_nodes": 9,
-    "total_edges": 9
+    "total_nodes": 10,
+    "total_edges": 9,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Fill in the missing numbers for the following ratios that are proportional to 14 : 21. ___ : 42, 6 : ___, 2 : ___",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
     {
       "id": "given_extraction",
       "type": "extraction",
@@ -58,38 +72,106 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Fill in the missing numbers for ratios proportional to 14:21.",
-      "prompt": "Simplify 14:21 first and then use the same scale to fill the blanks.",
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you fill in the missing numbers?",
       "accept": [],
       "hints": [
-        "14:21 reduces to 2:3.",
-        "Scale 2:3 to match each blank.",
-        "The missing values are found by multiplying both parts by the same factor."
-      ]
-    },
-    {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "The correct proportional ratios are 28:42, 6:9, and 2:3.",
-      "prompt": "State the completed proportional ratios.",
-      "accept": [
-        "28:42, 6:9, 2:3",
-        "28 : 42, 6 : 9, 2 : 3",
-        "28 to 42, 6 to 9, 2 to 3",
-        "the missing numbers are 28, 9, and 3",
-        "28, 9, 3",
-        "28:42 and 6:9 and 2:3"
+        "Can you make 14 : 21 simpler first?",
+        "How do you get a ratio with 42 as the second term?"
       ],
-      "hints": [
-        "14:21 simplifies to 2:3.",
-        "To get 42, multiply 21 by 2; so 14 × 2 = 28.",
-        "6 corresponds to 2 in the simplified ratio, so the missing value is 9.",
-        "And 2:3 is already the simplified ratio."
-      ]
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "simplifying 14 : 21",
+          "keywords": [
+            "simplif",
+            "simplest",
+            "hcf",
+            "divide",
+            "reduce",
+            "lowest terms",
+            "scale",
+            "multiply",
+            "factor",
+            "cross",
+            "decimal",
+            "fraction",
+            "prime"
+          ],
+          "hints": [
+            "Can you make 14 : 21 simpler first?",
+            "Divide both terms by their HCF."
+          ],
+          "answer": "14 : 21 = 2 : 3."
+        },
+        {
+          "id": "C2",
+          "idea": "scaling to each blank",
+          "keywords": [
+            "multiply",
+            "scale",
+            "times",
+            "factor",
+            "same number",
+            "both terms"
+          ],
+          "hints": [
+            "How do you get a ratio with 42 as the second term?",
+            "Multiply both terms by the same number."
+          ],
+          "answer": "Scale 2 : 3 (or 14 : 21) for each blank."
+        }
+      ],
+      "path_signals": {
+        "m1_simplify": [
+          "simplif",
+          "2 : 3",
+          "2:3"
+        ]
+      },
+      "default_path": "m1_simplify",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "add",
+            "+ 21",
+            "42 - 21",
+            "subtract",
+            "minus"
+          ],
+          "response": "Proportional ratios come from multiplying or dividing both terms, not adding. How is 42 related to 21?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you fill in the missing numbers?",
+      "retry_response": "Use that idea and try the plan again: how will you fill in the missing numbers?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 14 : 21 in simplest form?",
+          "understanding": "2 : 3"
+        },
+        {
+          "id": "K2",
+          "question": "How many times is 42 bigger than 21?",
+          "understanding": "2"
+        },
+        {
+          "id": "K3",
+          "question": "2 : 3 = 6 : ?",
+          "understanding": "9"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: simplify 14 : 21 to 2 : 3, then multiply both terms by the same number to fill each blank.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_simplify",
@@ -133,7 +215,7 @@
       "type": "step",
       "label": "Find the first missing number",
       "description": "Since 42 is 2 × 21, the first missing number is 2 × 14 = 28.",
-      "prompt": "What number goes in the first blank: __ : 42?",
+      "prompt": "Fill in the first blank: ___ : 42.",
       "accept": [
         "28",
         "28:42",
@@ -152,7 +234,7 @@
       "type": "step",
       "label": "Find the second missing number",
       "description": "For 6:__, scale 2:3 by 3 because 6 = 2 × 3, so the missing value is 9.",
-      "prompt": "What number goes in the second blank: 6 : __?",
+      "prompt": "Fill in the second blank: 6 : ___.",
       "accept": [
         "9",
         "6:9",
@@ -171,7 +253,7 @@
       "type": "step",
       "label": "Finish the last ratio",
       "description": "The ratio 2:3 is already in the simplest form, so the last blank is 3.",
-      "prompt": "What is the last missing number in 2 : __ ?",
+      "prompt": "Fill in the last blank: 2 : ___.",
       "accept": [
         "3",
         "2:3",
@@ -183,53 +265,70 @@
         "The simplified ratio is already 2:3.",
         "So the final ratio is 2:3."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "28 : 42, 6 : 9, 2 : 3.",
+      "prompt": "Write the three completed ratios.",
+      "accept": [
+        "28 : 42, 6 : 9, 2 : 3",
+        "28:42, 6:9, 2:3"
+      ],
+      "hints": [
+        "14:21 simplifies to 2:3.",
+        "To get 42, multiply 21 by 2; so 14 × 2 = 28.",
+        "6 corresponds to 2 in the simplified ratio, so the missing value is 9.",
+        "And 2:3 is already the simplified ratio."
+      ]
     }
   ],
   "edges": [
     {
       "from": "start",
-      "to": "m1_simplify",
-      "label": "Simplify the ratio"
-    },
-    {
-      "from": "m1_simplify",
-      "to": "m1_s1",
-      "label": "Read the simplified form"
-    },
-    {
-      "from": "m1_s1",
-      "to": "m1_s2",
-      "label": "Scale to 42"
-    },
-    {
-      "from": "m1_s2",
-      "to": "m1_s3",
-      "label": "Scale to 6"
-    },
-    {
-      "from": "m1_s3",
-      "to": "m1_s4",
-      "label": "Finish the third ratio"
-    },
-    {
-      "from": "m1_s4",
-      "to": "conclusion",
-      "label": "State the full answer"
-    },
-    {
-      "from": "start",
       "to": "given_extraction",
-      "label": "Identify the given information"
+      "label": "Identify the Base Ratio"
     },
     {
       "from": "given_extraction",
       "to": "goal_extraction",
-      "label": "Identify what to find"
+      "label": "Identify the Goal"
     },
     {
       "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
       "to": "m1_simplify",
-      "label": "Choose a solution method"
+      "label": "Method 1: Simplify first"
+    },
+    {
+      "from": "m1_simplify",
+      "to": "m1_s1",
+      "label": "Simplify 14:21"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Find the first missing number"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Find the second missing number"
+    },
+    {
+      "from": "m1_s3",
+      "to": "m1_s4",
+      "label": "Finish the last ratio"
+    },
+    {
+      "from": "m1_s4",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

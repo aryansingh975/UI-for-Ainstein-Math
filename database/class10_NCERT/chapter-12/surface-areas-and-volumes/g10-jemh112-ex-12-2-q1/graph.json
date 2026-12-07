@@ -1,0 +1,544 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g10-jemh112-ex-12-2-q1",
+    "problem_uuid": "g10-jemh112-ex-12-2-q1",
+    "problem_text": "A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius. Find the volume of the solid in terms of π.",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "sympy_note": "There is no unknown, so there is no equation: SymPy checks each line exactly with π kept as a symbol (π/3, 2π/3, π cm³); cm³ is read as a unit.",
+    "guided_note": "Guided mode (same pattern as Q6): Q1 given, Q2 goal, Q3 describe the plan. A correct plan needs no hints; a wrong plan or I-don't-know gets K1, then K2, then K3, each followed by a new try at the plan (after K3 the plan is shown). Then the student solves alone (solve_freely): any line, any order, either path; SymPy checks each line and only mistakes get feedback; done at π cm³.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "description": "Guided solution DAG for NCERT Class 10 Ex 12.2 Q1 (cone on a hemisphere, r = 1 cm, cone height h = r = 1 cm; answer π cm³). Path A (NCERT) adds the cone and hemisphere volumes; Path B takes π out: π(1²×1/3 + 2×1³/3) = π.",
+    "created": "2026-12-03",
+    "total_methods": 2,
+    "total_nodes": 12,
+    "total_edges": 12,
+    "problem_context": {
+      "chapter": "12",
+      "topic": "Surface Areas and Volumes",
+      "grade": "10",
+      "source": "NCERT Class 10 Mathematics, Chapter 12 Surface Areas and Volumes, Exercise 12.2, Q1",
+      "question_type": "short_answer"
+    },
+    "navigation_label": "Ex 12.2 Q1: Volume of a Cone on a Hemisphere"
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "A solid is in the shape of a cone standing on a hemisphere with both their radii being equal to 1 cm and the height of the cone is equal to its radius. Find the volume of the solid in terms of π.",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Cone on a hemisphere. Radius of both r = 1 cm. Height of the cone h = r = 1 cm.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "cone on a hemisphere; r = 1 cm for both; height of cone h = 1 cm",
+        "r = 1 cm, h = 1 cm",
+        "radius 1 cm and height 1 cm",
+        "both radii are 1 cm and the cone's height equals its radius"
+      ],
+      "hints": [
+        "The solid has two parts. What are their radii, and how tall is the cone?",
+        "Both parts have the same radius. The cone's height is equal to that radius.",
+        "r = 1 cm (cone and hemisphere), h = 1 cm (cone)"
+      ],
+      "optional": false,
+      "keywords": [
+        "1 cm",
+        "radius",
+        "height"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The volume of the solid in terms of π.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the volume of the solid in terms of π",
+        "volume of the solid",
+        "volume",
+        "the volume in terms of pi"
+      ],
+      "hints": [
+        "Read the last sentence of the question.",
+        "The question says: Find the ___ of the solid.",
+        "The volume of the solid, in terms of π"
+      ],
+      "optional": false,
+      "keywords": [
+        "volume"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan to solve the problem. How will you find the volume of the solid?",
+      "accept": [],
+      "hints": [
+        "Picture the solid described in the question. What shapes is it made of?",
+        "Each part has its own volume formula. Which formulas do you need?",
+        "The solid has two parts. How do you get the volume of the whole solid?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "finding the volume of each part",
+          "keywords": [
+            "volume",
+            "1/3",
+            "2/3",
+            "πr²h",
+            "πr³",
+            "r²h",
+            "r³"
+          ],
+          "hints": [
+            "The solid is a cone and a hemisphere. What do you need to find for each part?",
+            "Volume of a cone = (1/3)πr²h and volume of a hemisphere = (2/3)πr³. Which do you need here?"
+          ],
+          "answer": "Find the volume of the cone with (1/3)πr²h and of the hemisphere with (2/3)πr³.",
+          "explain": {
+            "question": "Why do we find the volume of each part separately?",
+            "expected_keywords": [
+              "two parts",
+              "different shape",
+              "different formula",
+              "own formula",
+              "cone and hemisphere",
+              "made of"
+            ],
+            "understanding": "The cone and the hemisphere are different shapes, so each has its own volume formula."
+          }
+        },
+        {
+          "id": "C2",
+          "idea": "adding the two volumes",
+          "keywords": [
+            "add",
+            "sum",
+            "plus",
+            "+",
+            "total",
+            "together",
+            "combine",
+            "volume of both",
+            "volumes of both"
+          ],
+          "needs_any": [
+            "volume",
+            "1/3",
+            "2/3",
+            "πr²h",
+            "πr³",
+            "r²h",
+            "r³"
+          ],
+          "hints": [
+            "The solid is made of two parts. How do you get the volume of the whole solid from its parts?",
+            "The cone stands on the hemisphere; nothing is cut out. Do you take one away, or put them together?"
+          ],
+          "answer": "Add the two volumes: the solid's volume is the cone's plus the hemisphere's.",
+          "explain": {
+            "question": "Why do we add the two volumes instead of subtracting?",
+            "expected_keywords": [
+              "both",
+              "whole",
+              "together",
+              "on top",
+              "standing",
+              "two parts",
+              "made of",
+              "solid",
+              "nothing is cut",
+              "not hollow"
+            ],
+            "understanding": "The cone stands on the hemisphere, so the solid is both parts together. Nothing is cut out, so nothing is subtracted."
+          }
+        }
+      ],
+      "path_signals": {
+        "m1_add_volumes": [
+          "each part",
+          "both parts",
+          "both volumes",
+          "two volumes",
+          "volume of each",
+          "volume of the cone",
+          "volume of cone",
+          "add the volumes"
+        ],
+        "m2_factor_pi": [
+          "take π out",
+          "π out",
+          "π common",
+          "factor",
+          "π(r"
+        ]
+      },
+      "default_path": "m1_add_volumes",
+      "misconceptions": [
+        {
+          "signal": "C2",
+          "keywords": [
+            "minus",
+            "subtract",
+            "difference",
+            "take away"
+          ],
+          "response": "The cone stands on the hemisphere, so the solid has both volumes. Should you take one away, or put them together?"
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "surface area",
+            "curved surface",
+            "csa",
+            "tsa",
+            "πrl",
+            "2πr²"
+          ],
+          "response": "The question asks how much space the solid takes up, not the area of its outside. Which quantity measures that?"
+        },
+        {
+          "signal": "",
+          "keywords": [
+            "volume of sphere",
+            "volume of the sphere",
+            "4/3",
+            "whole sphere",
+            "full sphere"
+          ],
+          "response": "The bottom part is only half a sphere. How does that change its volume?"
+        }
+      ],
+      "contradiction_response": "You said both add and subtract. The solid is made of both parts: which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with the solid. How would you find its volume?",
+      "retry_response": "Use that idea and try the plan again: how will you find the volume of the solid?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "Picture the solid described in the question. What shapes is it made of?",
+          "understanding": "A cone standing on a hemisphere"
+        },
+        {
+          "id": "K2",
+          "question": "Each part has its own volume formula. Which formulas do you need?",
+          "understanding": "Cone: (1/3)πr²h; hemisphere: (2/3)πr³"
+        },
+        {
+          "id": "K3",
+          "question": "The solid has two parts. How do you get the volume of the whole solid?",
+          "understanding": "Find each part's volume and add them"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: find the volume of the cone, (1/3)πr²h, and of the hemisphere, (2/3)πr³, then add the two volumes.",
+      "solve_freely": true,
+      "formulas": [
+        {
+          "name": "volume of a cone",
+          "expression": "pi*r**2*h/3",
+          "labels": [
+            "cone",
+            "volume of the cone",
+            "v1"
+          ]
+        },
+        {
+          "name": "volume of a hemisphere",
+          "expression": "2*pi*r**3/3",
+          "labels": [
+            "hemisphere",
+            "volume of the hemisphere",
+            "v2"
+          ]
+        },
+        {
+          "name": "total volume",
+          "expression": "v1 + v2",
+          "labels": [
+            "total volume",
+            "volume of the solid",
+            "total"
+          ],
+          "words": {
+            "volume of the cone": "v1",
+            "volume of cone": "v1",
+            "cone": "v1",
+            "volume of the hemisphere": "v2",
+            "volume of hemisphere": "v2",
+            "hemisphere": "v2"
+          }
+        },
+        {
+          "name": "total volume",
+          "expression": "pi*r**2*h/3 + 2*pi*r**3/3",
+          "labels": [
+            "total volume",
+            "volume of the solid",
+            "total"
+          ]
+        }
+      ],
+      "plan_formula": {
+        "expression": "pi*r**2*h/3 + 2*pi*r**3/3",
+        "symbols": {
+          "r": "radius of the cone and the hemisphere",
+          "h": "height of the cone"
+        },
+        "values": {
+          "r": 1,
+          "h": 1
+        }
+      },
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "m1_add_volumes",
+      "type": "method",
+      "label": "Path A: Add the Volumes of the Cone and the Hemisphere",
+      "description": "V₁ = (1/3)π × 1² × 1 = π/3, V₂ = (2/3)π × 1³ = 2π/3, V = π cm³ (NCERT method).",
+      "prompt": "What is the volume of the cone?",
+      "accept": [
+        "volume of the solid = volume of cone + volume of hemisphere",
+        "add the two volumes"
+      ],
+      "hints": [],
+      "jev_description": "NCERT method: find the cone's volume with (1/3)πr²h and the hemisphere's with (2/3)πr³, then add. Writing π/3 or 2π/3 identifies this path."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "Volume of the Cone",
+      "description": "V₁ = (1/3)π × 1² × 1 = π/3 cm³.",
+      "prompt": "What is the volume of the cone?",
+      "accept": [
+        "V1 = (1/3)π × 1² × 1 = π/3 cm³",
+        "V1 = (1/3)πr²h = (1/3) × π × 1 × 1 × 1 = π/3",
+        "(1/3) × π × 1² × 1 = π/3",
+        "V1 = π/3 cm³",
+        "π/3"
+      ],
+      "hints": [
+        "Volume of a cone = (1/3)πr²h.",
+        "r = 1 cm and h = 1 cm. Keep π as π.",
+        "(1/3) × π × 1² × 1 = π/3 cm³"
+      ],
+      "keywords": [
+        "π/3"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Volume of the Hemisphere",
+      "description": "V₂ = (2/3)π × 1³ = 2π/3 cm³.",
+      "prompt": "What is the volume of the hemisphere?",
+      "accept": [
+        "V2 = (2/3)π × 1³ = 2π/3 cm³",
+        "V2 = (2/3)πr³ = (2/3) × π × 1 × 1 × 1 = 2π/3",
+        "(2/3) × π × 1³ = 2π/3",
+        "V2 = 2π/3 cm³",
+        "2π/3"
+      ],
+      "hints": [
+        "Volume of a hemisphere = (2/3)πr³.",
+        "r = 1 cm. Keep π as π.",
+        "(2/3) × π × 1³ = 2π/3 cm³"
+      ],
+      "keywords": [
+        "2π/3"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Total Volume",
+      "description": "V = π/3 + 2π/3 = π cm³.",
+      "prompt": "What is the volume of the whole solid?",
+      "accept": [
+        "V = π/3 + 2π/3 = π cm³",
+        "π/3 + 2π/3 = π",
+        "V = 3π/3 = π cm³",
+        "V = π cm³"
+      ],
+      "hints": [
+        "The solid is made of both parts.",
+        "Add the two volumes.",
+        "π/3 + 2π/3 = π cm³"
+      ],
+      "keywords": [
+        "π cm³"
+      ],
+      "depends_on": [
+        "m1_s1",
+        "m1_s2"
+      ]
+    },
+    {
+      "id": "m2_factor_pi",
+      "type": "method",
+      "label": "Path B: Take π Out: V = π(r²h/3 + 2r³/3)",
+      "description": "1² × 1/3 + 2 × 1³/3 = 1, V = π × 1 = π cm³.",
+      "prompt": "Take π out first. What is 1² × 1/3 + 2 × 1³/3?",
+      "accept": [
+        "V = π(1² × 1/3 + 2 × 1³/3)",
+        "V = π(r²h/3 + 2r³/3)",
+        "take π common",
+        "take π out"
+      ],
+      "hints": [],
+      "jev_description": "Single formula with π taken out: 1/3 + 2/3 = 1, then × π. Writing 1/3 + 2/3 = 1 identifies this path."
+    },
+    {
+      "id": "m2_s1",
+      "type": "step",
+      "label": "Add the Parts Without π",
+      "description": "1² × 1/3 + 2 × 1³/3 = 1/3 + 2/3 = 1.",
+      "prompt": "Take π out first. What is 1² × 1/3 + 2 × 1³/3?",
+      "accept": [
+        "1² × 1/3 + 2 × 1³/3 = 1/3 + 2/3 = 1",
+        "1/3 + 2/3 = 1",
+        "(1/3) × 1² × 1 + (2/3) × 1³ = 1"
+      ],
+      "hints": [
+        "Work out each part separately, then add.",
+        "1² × 1/3 = 1/3 and 2 × 1³/3 = 2/3.",
+        "1/3 + 2/3 = 1"
+      ],
+      "keywords": [
+        "1/3 + 2/3"
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "m2_s2",
+      "type": "step",
+      "label": "Multiply by π",
+      "description": "V = π × 1 = π cm³.",
+      "prompt": "Now multiply by π. What is the volume of the solid?",
+      "accept": [
+        "V = π × 1 = π cm³",
+        "π × 1 = π",
+        "V = π cm³"
+      ],
+      "hints": [
+        "V = π × (the number you just found).",
+        "π × 1 = ?",
+        "π × 1 = π cm³"
+      ],
+      "keywords": [
+        "π cm³"
+      ],
+      "depends_on": [
+        "m2_s1"
+      ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "The volume of the solid is π cm³.",
+      "prompt": "State the volume of the solid.",
+      "accept": [
+        "The volume of the solid is π cm³",
+        "volume = π cm³",
+        "π cm³"
+      ],
+      "hints": [
+        "Use the volume you just found.",
+        "Write it in terms of π, with its unit.",
+        "The volume of the solid is π cm³"
+      ],
+      "answer_values": [
+        "pi"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "m1_add_volumes",
+      "label": "Path A: Add the Volumes of the Cone and the Hemisphere"
+    },
+    {
+      "from": "m1_add_volumes",
+      "to": "m1_s1",
+      "label": "Volume of the Cone"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Volume of the Hemisphere"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Total Volume"
+    },
+    {
+      "from": "m1_s3",
+      "to": "conclusion",
+      "label": "Final Answer"
+    },
+    {
+      "from": "method_choice",
+      "to": "m2_factor_pi",
+      "label": "Path B: Take π Out: V = π(r²h/3 + 2r³/3)"
+    },
+    {
+      "from": "m2_factor_pi",
+      "to": "m2_s1",
+      "label": "Add the Parts Without π"
+    },
+    {
+      "from": "m2_s1",
+      "to": "m2_s2",
+      "label": "Multiply by π"
+    },
+    {
+      "from": "m2_s2",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}

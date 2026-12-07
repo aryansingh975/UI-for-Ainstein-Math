@@ -3,7 +3,7 @@
 Re-exports the public `navigator/` API used by `tutor/`, `web/`, tests, and CLI tools.
 """
 
-from . import jev_matcher, path_validator, sympy
+from . import jev_matcher, path_validator, plan_matcher, sympy
 from .graph_loader import (
     Edge,
     FormulaSpec,

@@ -2,7 +2,7 @@
   "graph_meta": {
     "graph_id": "sg-g08-hegp107-ex005",
     "problem_uuid": "g08-hegp107-ex005",
-    "problem_text": "Measure the width and height (to the nearest cm) of the blackboard in your classroom. What is the ratio of width to height of the blackboard? Can you draw a rectangle in your notebook whose width and height are proportional to the ratio of the blackboard? Compare the rectangle you have drawn to those drawn by your classmates. Do they all look the same?",
+    "problem_text": "Measure the width and height (to the nearest cm) of the blackboard in your classroom. Suppose your blackboard is 120 cm wide and 90 cm high. What is the ratio of width to height of the blackboard? Can you draw a rectangle in your notebook whose width and height are proportional to the ratio of the blackboard? Compare the rectangle you have drawn to those drawn by your classmates. Do they all look the same?",
     "navigation_label": "Blackboard proportion",
     "problem_context": {
       "first": [
@@ -12,31 +12,31 @@
       "second": [
         8,
         6
-      ]
+      ],
+      "source": "Ganita Prakash Grade 8 Part I, Chapter 7 Proportional Reasoning-1, 7.4 Example 5 (p. 164; the book asks you to measure: example numbers used here)"
     },
     "graph_type": "directed_acyclic_graph",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "description": "Solution DAG for the blackboard ratio problem. It shows that a rectangle retains the same shape when width and height are scaled by the same factor, so similar rectangles all look the same.",
     "created": "2026-10-11",
     "total_methods": 2,
-    "total_nodes": 10,
-    "total_edges": 10
+    "total_nodes": 11,
+    "total_edges": 12,
+    "updated": "2026-12-07",
+    "guided_note": "Guided mode (same pattern as Algebra Play): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback."
   },
   "start_node": "start",
   "conclusion_node": "conclusion",
   "nodes": [
     {
-      "id": "goal_extraction",
-      "type": "extraction",
-      "optional": false,
-      "label": "Identify the Goal",
-      "description": "Identify the quantity or decision the problem asks for.",
-      "prompt": "What do we need to find?",
-      "accept": [
-        "the width-to-height ratio and a proportional rectangle"
-      ],
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Measure the width and height (to the nearest cm) of the blackboard in your classroom. Suppose your blackboard is 120 cm wide and 90 cm high. What is the ratio of width to height of the blackboard? Can you draw a rectangle in your notebook whose width and height are proportional to the ratio of the blackboard? Compare the rectangle you have drawn to those drawn by your classmates. Do they all look the same?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
       "hints": [
-        "State clearly what the question asks you to determine."
+        "Answer the question shown above the box."
       ]
     },
     {
@@ -54,37 +54,142 @@
       ]
     },
     {
-      "id": "start",
-      "type": "start",
-      "label": "Problem Statement",
-      "description": "Measure the blackboard and compare its width-height ratio with a proportional rectangle.",
-      "prompt": "Write the width-to-height ratio of the blackboard and then use that same ratio to draw a similar rectangle.",
-      "accept": [],
+      "id": "goal_extraction",
+      "type": "extraction",
+      "optional": false,
+      "label": "Identify the Goal",
+      "description": "Identify the quantity or decision the problem asks for.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the width-to-height ratio and a proportional rectangle"
+      ],
       "hints": [
-        "Use the measured blackboard dimensions.",
-        "Write width : height.",
-        "Simplify the ratio if possible."
+        "State clearly what the question asks you to determine."
       ]
     },
     {
-      "id": "conclusion",
-      "type": "conclusion",
-      "label": "Final Conclusion",
-      "description": "All the rectangles look the same when their width and height are in the same proportion, such as 4:3.",
-      "prompt": "Do all the proportional rectangles look the same?",
-      "accept": [
-        "yes",
-        "yes, they all look the same",
-        "they look the same because the ratio is the same",
-        "same shape",
-        "all rectangles with the same ratio look alike",
-        "yes, same proportion"
-      ],
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how will you find the ratio and draw a matching rectangle?",
+      "accept": [],
       "hints": [
-        "If the ratio is the same, the rectangle keeps the same shape.",
-        "For example, 120:90 simplifies to 4:3.",
-        "A scaled version such as 8:6 or 12:9 still has the same shape."
-      ]
+        "What two measurements make the ratio?",
+        "Can you make the ratio simpler?",
+        "How do you get sizes that fit in your notebook?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "writing width : height",
+          "keywords": [
+            "ratio",
+            "width : height",
+            "120 : 90",
+            "width to height",
+            "120:90"
+          ],
+          "hints": [
+            "What two measurements make the ratio?",
+            "Write the width, then the height."
+          ],
+          "answer": "Write 120 : 90."
+        },
+        {
+          "id": "C2",
+          "idea": "simplifying the ratio",
+          "keywords": [
+            "simplif",
+            "simplest",
+            "hcf",
+            "divide",
+            "reduce",
+            "lowest terms",
+            "scale",
+            "multiply",
+            "factor",
+            "cross",
+            "decimal",
+            "fraction",
+            "prime"
+          ],
+          "hints": [
+            "Can you make the ratio simpler?",
+            "Divide both terms by their HCF."
+          ],
+          "answer": "120 : 90 = 4 : 3."
+        },
+        {
+          "id": "C3",
+          "idea": "scaling it to draw",
+          "keywords": [
+            "draw",
+            "scale",
+            "multiply",
+            "same shape",
+            "4 cm",
+            "8 cm",
+            "smaller",
+            "notebook"
+          ],
+          "hints": [
+            "How do you get sizes that fit in your notebook?",
+            "Multiply both terms of 4 : 3 by the same small number."
+          ],
+          "answer": "Draw e.g. 8 cm by 6 cm."
+        }
+      ],
+      "path_signals": {
+        "m1_measure": [
+          "ratio",
+          "simplif",
+          "120"
+        ],
+        "m2_draw": [
+          "draw",
+          "rectangle"
+        ]
+      },
+      "default_path": "m1_measure",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "subtract",
+            "120 - 90",
+            "30 cm smaller",
+            "add the same"
+          ],
+          "response": "Taking the same amount off both sides changes the shape. What keeps a rectangle the same shape?"
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How will you find the ratio and draw a matching rectangle?",
+      "retry_response": "Use that idea and try the plan again: how will you find the ratio and draw a matching rectangle?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "What is 120 : 90 in simplest form?",
+          "understanding": "4 : 3"
+        },
+        {
+          "id": "K2",
+          "question": "Is 8 : 6 proportional to 4 : 3?",
+          "understanding": "Yes"
+        },
+        {
+          "id": "K3",
+          "question": "Do two rectangles with sides in the same ratio have the same shape?",
+          "understanding": "Yes"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: write width : height = 120 : 90, simplify it to 4 : 3, and draw a rectangle with sides in that ratio.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
     },
     {
       "id": "m1_measure",
@@ -195,13 +300,50 @@
         "Same ratio means same shape.",
         "Different sizes are still proportional rectangles."
       ]
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Conclusion",
+      "description": "The ratio is 120 : 90 = 4 : 3; rectangles with sides in the ratio 4 : 3 (e.g. 8 cm by 6 cm) all have the same shape, only different sizes.",
+      "prompt": "Do the rectangles all look the same?",
+      "accept": [
+        "yes, they have the same shape",
+        "yes, same shape different size",
+        "yes"
+      ],
+      "hints": [
+        "If the ratio is the same, the rectangle keeps the same shape.",
+        "For example, 120:90 simplifies to 4:3.",
+        "A scaled version such as 8:6 or 12:9 still has the same shape."
+      ]
     }
   ],
   "edges": [
     {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "Identify Given Information"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "Identify the Goal"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "m1_measure",
+      "label": "Method 1: Measure and simplify"
+    },
+    {
       "from": "m1_measure",
       "to": "m1_s1",
-      "label": "Write width:height"
+      "label": "Measure the dimensions"
     },
     {
       "from": "m1_s1",
@@ -211,12 +353,17 @@
     {
       "from": "m1_s2",
       "to": "m2_draw",
-      "label": "Build a proportional rectangle"
+      "label": "Method 2: Draw a similar rectangle"
+    },
+    {
+      "from": "method_choice",
+      "to": "m2_draw",
+      "label": "Method 2: Draw a similar rectangle"
     },
     {
       "from": "m2_draw",
       "to": "m2_s1",
-      "label": "Use a scale factor"
+      "label": "Scale the rectangle"
     },
     {
       "from": "m2_s1",
@@ -226,27 +373,12 @@
     {
       "from": "m2_s2",
       "to": "conclusion",
-      "label": "Same shape"
+      "label": "Final Conclusion"
     },
     {
-      "from": "start",
-      "to": "given_extraction",
-      "label": "Identify the given information"
-    },
-    {
-      "from": "given_extraction",
-      "to": "goal_extraction",
-      "label": "Identify what to find"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m1_measure",
-      "label": "Choose a solution method"
-    },
-    {
-      "from": "goal_extraction",
-      "to": "m2_draw",
-      "label": "Choose a solution method"
+      "from": "m2_draw",
+      "to": "conclusion",
+      "label": "Final Conclusion"
     }
   ]
 }

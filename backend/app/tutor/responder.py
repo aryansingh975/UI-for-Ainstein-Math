@@ -24,6 +24,8 @@ DEFAULT_RESPONDER_MODEL = "qwen/qwen3.5-flash-02-23"
 
 def pick_hint(result: NavigatorResult, fail_streak: int) -> Optional[str]:
     """Select the appropriate progressive hint for the current/next target node."""
+    if result.status.startswith("PLAN_"):
+        return result.hint  # chosen by navigator/plan_matcher.py from graph.json
     if result.status in ("FIRST_MATCH", "ADVANCED", "WORKING", "CONCLUSION_REACHED", "STEP_JUMP", "STEP_REVEALED"):
         return None
     target = (result.skipped_nodes[0] if result.skipped_nodes else None) or result.next_node or result.current_node
@@ -93,6 +95,11 @@ def _resolve_prompt_state(result: NavigatorResult, concl_node: Optional[Dict[str
     }
 
 
+# One reply for every mandatory step jump (a whole step, or the working of a step, skipped).
+# The next question is shown under it by the UI, so it is not repeated here.
+STEP_JUMP_REPLY = "Your answer is correct, but you can't skip the steps."
+
+
 def _deterministic_feedback(
     result: NavigatorResult,
     verdict: str,
@@ -101,8 +108,12 @@ def _deterministic_feedback(
 ) -> str:
     """Build deterministic Socratic feedback when LLM phrasing is off, offline, or guarded."""
     status = result.status
-    if status in ("FIRST_MATCH", "ADVANCED"):
+    if status.startswith("PLAN_"):
+        return result.message  # graph.json text: partial prefix, misconception response, reveal
+    if status in ("FIRST_MATCH", "ADVANCED", "EARLY_STEP"):
         return "That's correct."
+    if status == "WORKING" and result.match_type == "FORMULA_WORKING":
+        return result.message  # "Right formula. Now use it to find the value."
     if status == "WORKING":
         return "Good start — keep going! What else is needed for this step?"
     if status == "CONCLUSION_REACHED":
@@ -112,15 +123,18 @@ def _deterministic_feedback(
         lbl = (result.matched_node or {}).get("label") or "this step"
         prefix = f"🔴 {claim_explanation} " if claim_explanation else ""
         return f"{prefix}Since that was your third try, here is {lbl}: {revealed}."
-    if status == "STEP_JUMP" and result.skipped_nodes:
-        skipped = result.skipped_nodes[0]
-        lbl = skipped.get("label") or skipped.get("id") or "an earlier step"
-        prompt = skipped.get("prompt") or "what is the intermediate step?"
-        return f"That jumps ahead of {lbl}. Please show your work step-by-step first: {prompt}"
+    if status in ("STEP_JUMP", "SKIPPED_WORKING"):
+        return STEP_JUMP_REPLY
+    if status == "STEPS_REVEALED":
+        return result.message  # "You skipped the steps 3 times, so here they are: 1. ... 2. ..."
+    if status == "WRONG_STEP":
+        return f"🔴 {result.message}"  # "That doesn't match the question. Check the numbers you used."
     if status == "INVALID_PATH":
         return "That does not follow from your current step yet. Check the active path and try the next step."
     if status == "ALREADY_AT_CURRENT_NODE":
-        return "You have already completed that step. What comes next?"
+        return "You have already done that step. What comes next?"
+    if status == "OTHER_METHOD_MATCH":
+        return "That's right, but it belongs to the other method. Keep going with the method you started."
     if status == "WRONG_CLAIM":
         if claim_explanation:
             return f"🔴 {claim_explanation} Fix this step and try again."
@@ -133,11 +147,18 @@ def _deterministic_feedback(
     return "I could not match that to a step yet. Try writing a calculation or statement for the current prompt."
 
 
-def _leaks_unsolved_answer(reply_text: str, result: NavigatorResult, problem_text: str, student_input: str, hint: Optional[str]) -> bool:
+def _leaks_unsolved_answer(
+    reply_text: str,
+    result: NavigatorResult,
+    problem_text: str,
+    student_input: str,
+    hint: Optional[str],
+    extra_protected: Optional[List[Dict[str, Any]]] = None,
+) -> bool:
     """Reject LLM wording if it exposes numeric answers from uncompleted upcoming/skipped steps."""
     if result.status == "CONCLUSION_REACHED":
         return False
-    protected_nodes = [n for n in [result.next_node, *result.skipped_nodes] if n]
+    protected_nodes = [n for n in [result.next_node, *result.skipped_nodes, *(extra_protected or [])] if n]
     if not protected_nodes:
         return False
 
@@ -154,6 +175,137 @@ def _leaks_unsolved_answer(reply_text: str, result: NavigatorResult, problem_tex
     return False
 
 
+# ---------------------------------------------------------------------------
+# Mistakes after the plan: Qwen writes the error and the hint for the step the student is on
+# ---------------------------------------------------------------------------
+_MISTAKES = ("WRONG_CLAIM", "WRONG_STEP", "UNIT_ISSUE", "IRRELEVANT_TRUE")
+
+_MISTAKE_SYSTEM = (
+    "You are a school maths tutor. A checker found a mistake in the student's line. "
+    "Input JSON: problem, step (the step the student is working on: label and question), student (their line), "
+    "checker (what is wrong, already verified; 'true but not helpful' means the line is correct maths that does not answer this step), wrong_part (the exact wrong statement, if any), try (1 = first mistake on this step). "
+    'Reply ONLY with JSON {"error": "...", "hint": "..."}. '
+    "error: one short sentence saying what is wrong, using the student's own numbers exactly as written in wrong_part "
+    "(never re-write their numbers differently, never give the correct value). "
+    "hint: one short question or nudge that helps the student fix THIS step themselves; try 1: a general idea "
+    "(what to check), try 2: more specific (which part, which formula or which quantity). "
+    "Never state the answer of the step or of the problem, never do the calculation for them. Max 20 words each."
+)
+
+
+def _nums(text: str) -> set:
+    return {n.lstrip("0") or "0" for n in re.findall(r"\d+(?:\.\d+)?", str(text or "").replace("²", " 2").replace("³", " 3"))}
+
+
+def _qwen_mistake_reply(
+    result: NavigatorResult,
+    problem_text: str,
+    student_input: str,
+    fail_streak: int,
+    protected_nodes: Optional[List[Dict[str, Any]]],
+) -> Optional[tuple]:
+    """(error, hint) from Qwen for the step the navigator found, or None (offline / unsafe -> fixed text is used)."""
+    step = (result.skipped_nodes[0] if result.skipped_nodes else None) or result.matched_node or result.next_node or result.current_node or {}
+    claim = result.claim or {}
+    checker = claim.get("message") or format_claim_explanation(claim) or result.message or ""
+    wrong_part = claim.get("text") if claim.get("text") and claim.get("text") != student_input else ""
+    payload = {
+        "problem": problem_text,
+        "step": {"label": step.get("label"), "question": step.get("prompt")},
+        "student": student_input,
+        "checker": checker,
+        "wrong_part": wrong_part or None,
+        "try": max(1, fail_streak),
+    }
+    body = {
+        "model": os.getenv("AINSTEIN_QWEN_MODEL", DEFAULT_RESPONDER_MODEL),
+        "messages": [{"role": "system", "content": _MISTAKE_SYSTEM}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
+        "response_format": {"type": "json_object"},
+        "reasoning": {"enabled": False},
+        "temperature": 0.3,
+        "max_tokens": 160,
+    }
+    try:
+        out = openrouter_client.post_openrouter(body)
+    except Exception as exc:  # offline or bad reply: fixed text
+        logger.warning("Qwen mistake reply fallback (%s): %s", type(exc).__name__, exc)
+        return None
+    error, hint = str(out.get("error") or "").strip(), str(out.get("hint") or "").strip()
+    if not error or not hint:
+        return None
+    text = f"{error} {hint}"
+    # Guard 1: no number that is not in the student's line, the question or the checker's verdict
+    allowed = _nums(student_input) | _nums(problem_text) | _nums(checker)
+    allowed |= {str(int(float(n)) ** k) for n in _nums(student_input) if float(n).is_integer() for k in (2, 3)}   # 8² -> 64
+    if not _nums(text) <= allowed:
+        return None
+    # Guard 2: the student's wrong numbers are quoted as written ('(204)+(352)' must not become '20×4 + 35×2')
+    if wrong_part and not _nums(wrong_part.split("=")[0]) <= _nums(error):
+        return None
+    # Guard 3: no answer of this step or of a step still ahead
+    if _leaks_unsolved_answer(text, result, problem_text, f"{student_input} {checker}", None, protected_nodes):
+        return None
+    return f"🔴 {error}", hint
+
+
+_PLAN_SYSTEM = (
+    "You are a school maths tutor. A student is describing their PLAN for solving a problem (no calculation yet). "
+    "Input JSON: problem, plan_question, student (their plan), ideas_found (plan ideas they already have), "
+    "ideas_missing (ideas still needed, in order), note (the checker's note, e.g. a known misconception), try. "
+    'Reply ONLY with JSON {"feedback": "...", "hint": "..."}. '
+    "feedback: one short sentence: if note describes a mistake, say what is wrong kindly; otherwise say which "
+    "idea is already right (from ideas_found), or that the plan is not there yet. "
+    "hint: one short question that leads the student towards the FIRST idea in ideas_missing, WITHOUT stating it "
+    "(do not say the operation or formula itself); try 1: general, try 2 or more: more specific. "
+    "Never give the full plan, never give numbers or answers. Max 20 words each."
+)
+
+
+def _qwen_plan_reply(
+    result: NavigatorResult,
+    problem_text: str,
+    student_input: str,
+    fail_streak: int,
+    protected_nodes: Optional[List[Dict[str, Any]]],
+) -> Optional[tuple]:
+    """(feedback, hint) from Qwen for a partly right or wrong plan, or None (fixed graph text is used)."""
+    node = result.next_node or {}
+    ideas = {str(c.get("id")): str(c.get("idea")) for c in node.get("concepts_required") or []}
+    plan = result.plan or {}
+    payload = {
+        "problem": problem_text,
+        "plan_question": node.get("prompt"),
+        "student": student_input,
+        "ideas_found": [ideas.get(i, i) for i in plan.get("found") or []],
+        "ideas_missing": [ideas.get(i, i) for i in plan.get("missing") or []],
+        "note": result.message,
+        "try": max(1, fail_streak),
+    }
+    body = {
+        "model": os.getenv("AINSTEIN_QWEN_MODEL", DEFAULT_RESPONDER_MODEL),
+        "messages": [{"role": "system", "content": _PLAN_SYSTEM}, {"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
+        "response_format": {"type": "json_object"},
+        "reasoning": {"enabled": False},
+        "temperature": 0.3,
+        "max_tokens": 160,
+    }
+    try:
+        out = openrouter_client.post_openrouter(body)
+    except Exception as exc:
+        logger.warning("Qwen plan reply fallback (%s): %s", type(exc).__name__, exc)
+        return None
+    feedback, hint = str(out.get("feedback") or "").strip(), str(out.get("hint") or "").strip()
+    if not feedback or not hint:
+        return None
+    text = f"{feedback} {hint}"
+    # Same guards as for mistakes: no new numbers, no answer of a step still ahead
+    if not _nums(text) <= (_nums(student_input) | _nums(problem_text) | _nums(result.message)):
+        return None
+    if _leaks_unsolved_answer(text, result, problem_text, f"{student_input} {result.message}", None, protected_nodes):
+        return None
+    return feedback, hint
+
+
 def generate_reply(
     result: NavigatorResult,
     verdict: str,
@@ -162,6 +314,7 @@ def generate_reply(
     fail_streak: int,
     history: List[Dict[str, Any]],
     concl_node: Optional[Dict[str, Any]] = None,
+    protected_nodes: Optional[List[Dict[str, Any]]] = None,
 ) -> Dict[str, Any]:
     """Produce final Socratic feedback, hint, and active prompt fields from `NavigatorResult`."""
     hint = pick_hint(result, fail_streak)
@@ -171,7 +324,32 @@ def generate_reply(
     revealed_step = _revealed_text_for(result) if result.status == "STEP_REVEALED" else None
 
     feedback_msg = fallback_msg
-    if openrouter_client.should_call_remote_llm():
+    # A mistake after the plan: Qwen writes the error and the hint for the step the navigator found;
+    # the fixed checker text and the graph hint are only the fallback (offline, or Qwen's reply failed a guard)
+    if result.status in _MISTAKES and openrouter_client.should_call_remote_llm():
+        qwen = _qwen_mistake_reply(result, problem_text, student_input, fail_streak, protected_nodes)
+        if qwen is not None:
+            feedback_msg, hint = qwen
+    # A partly right or wrong plan: Qwen writes the feedback and the hint towards the first missing idea
+    # (the graph's reply and K-hints are the fallback); an accepted or revealed plan keeps its fixed text
+    if (
+        result.status in ("PLAN_PARTIAL", "PLAN_WRONG")
+        and result.match_type != "PLAN_VARIABLES"   # letters not named: fixed message, no Qwen
+        and openrouter_client.should_call_remote_llm()
+    ):
+        qwen = _qwen_plan_reply(result, problem_text, student_input, fail_streak, protected_nodes)
+        if qwen is not None:
+            feedback_msg, hint = qwen
+    # Plan phase otherwise keeps the graph's own wording (no LLM rephrasing)
+    # Correct steps get a plain "That's correct." (no LLM): the next prompt is shown below it, and the LLM
+    # tended to spoon-feed the next step ("Now multiply that total volume by 8").
+    if (
+        not result.status.startswith("PLAN_")
+        # IRRELEVANT_TRUE: the LLM turned "true but not helpful" into "Your ages are correct" for a wrong answer
+        and result.status not in ("FIRST_MATCH", "ADVANCED", "EARLY_STEP", "WRONG_CLAIM", "WRONG_STEP", "ALREADY_AT_CURRENT_NODE", "OTHER_METHOD_MATCH", "IRRELEVANT_TRUE", "SKIPPED_WORKING", "STEP_JUMP", "STEPS_REVEALED", "WORKING")
+        and result.match_type != "FORMULA_WORKING"
+        and openrouter_client.should_call_remote_llm()
+    ):
         payload = {
             "problem_text": problem_text,
             "student_input": student_input,
@@ -208,7 +386,10 @@ def generate_reply(
                         "include the exact calculation/answer from revealed_step in feedback_message so we can move forward. "
                         "(4) If navigator_status is STEP_JUMP, acknowledge their idea briefly and ask them to handle skipped_step first. "
                         "(5) If navigator_status is WORKING, praise their partial progress and nudge them to add the remaining part (NEVER tell, quote, or reveal what sentence/answer to write next). "
-                        '(6) Be super brief (e.g. "29 doesnt divide 72 cleanly — use 24!" or "Nice! Now divide both by 24."). '
+                        '(6) Be super brief (e.g. "29 doesnt divide 72 cleanly — check again."). '
+                        "(7) NEVER spoon-feed: do not say which operation to do next (add, multiply, divide...), which "
+                        "values to use (like r=8, h=60), or which formula to apply. Ask a short question that makes the "
+                        "student think instead. "
                         "Never repeat opening phrases from recent_turns, and never explain/repeat next_step_prompt since the UI shows it below."
                         "never tell the student the right value when correcting claim_error."
                     ),
@@ -228,7 +409,7 @@ def generate_reply(
                 cand_nums = set(re.findall(r"(?<![A-Za-z])\d+(?:\.\d+)?", candidate))
                 if not req_nums.issubset(cand_nums):
                     candidate = f"{candidate} ({revealed_step})".strip()
-            if candidate and not _leaks_unsolved_answer(candidate, result, problem_text, student_input, hint):
+            if candidate and not _leaks_unsolved_answer(candidate, result, problem_text, student_input, hint, protected_nodes):
                 feedback_msg = candidate
         except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError, Exception) as exc:
             logger.warning("OpenRouter responder fallback (%s): %s", type(exc).__name__, exc)

@@ -1,0 +1,358 @@
+{
+  "graph_meta": {
+    "graph_id": "sg-g08-hegp206-genie-all-q11",
+    "problem_uuid": "g08-hegp206-genie-all-q11",
+    "problem_text": "Karim and the Genie: The genie tells Karim that each time he goes around the banyan tree, the number of coins in his pocket will double, but he must give the genie 8 coins each time he goes around the tree. Karim went around the tree three times. Each time the number of coins doubled and he gave 8 coins to the genie. After the third time, he was left with only 8 coins, exactly the number of coins he owed the genie! (iii) Through its magical powers, the genie knows the number of coins that Karim has. How should the genie set the cost per round so that it gets all of Karim's coins?",
+    "solver_key": "P2 6.6-13",
+    "equation": null,
+    "variable": "x",
+    "use_jev": true,
+    "guided": true,
+    "llm_tutor": true,
+    "sympy_can_finish": false,
+    "guided_note": "Guided mode (same pattern as the other Algebra Play problems): given, goal, plan (optional: correct working skips it), then the student solves alone; only mistakes get feedback.",
+    "graph_type": "directed_acyclic_graph",
+    "version": "2.0.0",
+    "created": "2026-12-06",
+    "description": "After 3 rounds Karim has 8x − 7c; all taken when 8x − 7c = 0, so c = 8x/7 (with 7 coins, c = 8).",
+    "problem_context": {
+      "topic": "Algebra Play",
+      "chapter": "Chapter 11 – Algebra Play",
+      "grade": 8,
+      "source": "Ganita Prakash Grade 8 Part II, Chapter 6 Algebra Play, 6.6 Decoding Divisibility Tricks, Figure it Out Q11 (iii) (p. 147)"
+    },
+    "navigation_label": "Karim and the Genie (iii): Take All the Coins",
+    "total_methods": 1,
+    "identity_vars": [
+      "x",
+      "c"
+    ],
+    "identity_truth": false,
+    "total_nodes": 10,
+    "total_edges": 9
+  },
+  "start_node": "start",
+  "conclusion_node": "conclusion",
+  "nodes": [
+    {
+      "id": "start",
+      "type": "start",
+      "label": "Problem Statement",
+      "description": "Karim and the Genie: The genie tells Karim that each time he goes around the banyan tree, the number of coins in his pocket will double, but he must give the genie 8 coins each time he goes around the tree. Karim went around the tree three times. Each time the number of coins doubled and he gave 8 coins to the genie. After the third time, he was left with only 8 coins, exactly the number of coins he owed the genie! (iii) Through its magical powers, the genie knows the number of coins that Karim has. How should the genie set the cost per round so that it gets all of Karim's coins?",
+      "prompt": "Read the problem. Answer each question to solve it step by step.",
+      "accept": [],
+      "hints": [
+        "Answer the question shown above the box."
+      ]
+    },
+    {
+      "id": "given_extraction",
+      "type": "extraction",
+      "label": "What Is Given",
+      "description": "Each round doubles the coins and then the genie takes a cost per round; the genie knows how many coins Karim has.",
+      "prompt": "What is given in the question?",
+      "accept": [
+        "the coins double each round, then the genie takes the cost, and it knows Karim's coins",
+        "double then pay; genie knows the coins"
+      ],
+      "hints": [
+        "What happens in each round?",
+        "What does the genie know?",
+        "Each round doubles the coins, then a cost is paid; the genie knows Karim's coins"
+      ],
+      "optional": false,
+      "keywords": [
+        "double|cost"
+      ]
+    },
+    {
+      "id": "goal_extraction",
+      "type": "extraction",
+      "label": "What We Need to Find",
+      "description": "The cost per round that takes all of Karim's coins.",
+      "prompt": "What do we need to find?",
+      "accept": [
+        "the cost per round to take all his coins",
+        "how to set the cost"
+      ],
+      "hints": [
+        "Read question (iii).",
+        "What does the genie want?",
+        "The cost that leaves Karim with nothing"
+      ],
+      "optional": false,
+      "keywords": [
+        "cost"
+      ]
+    },
+    {
+      "id": "method_choice",
+      "type": "choice",
+      "label": "Describe the Plan",
+      "description": "Describe the plan. Each missing idea gets a question, then a nudge, then the step itself; ideas said once are kept. If nothing is found: K1, K2, K3, then the reveal.",
+      "prompt": "Describe your plan: how should the genie set the cost?",
+      "accept": [],
+      "hints": [
+        "What don't you know? How can you name it?",
+        "How many coins after each round?",
+        "What does 'all his coins' mean at the end?"
+      ],
+      "concepts_required": [
+        {
+          "id": "C1",
+          "idea": "using letters for the coins and the cost",
+          "keywords": [
+            "let",
+            "x",
+            "c",
+            "letter",
+            "unknown",
+            "variable"
+          ],
+          "hints": [
+            "What don't you know? How can you name it?",
+            "Let Karim's coins be x and the cost c."
+          ],
+          "answer": "Let x be the coins and c the cost."
+        },
+        {
+          "id": "C2",
+          "idea": "following the rounds",
+          "keywords": [
+            "double",
+            "2x",
+            "each round",
+            "8x",
+            "7c",
+            "after 3 rounds"
+          ],
+          "hints": [
+            "How many coins after each round?",
+            "Double, then pay c."
+          ],
+          "answer": "After 3 rounds: 8x − 7c."
+        },
+        {
+          "id": "C3",
+          "idea": "making the end zero",
+          "keywords": [
+            "zero",
+            "0",
+            "nothing",
+            "none left",
+            "= 0",
+            "solve"
+          ],
+          "hints": [
+            "What does 'all his coins' mean at the end?",
+            "Karim has nothing left."
+          ],
+          "answer": "8x − 7c = 0; solve for c."
+        }
+      ],
+      "path_signals": {
+        "method1": [
+          "let",
+          "c",
+          "letters"
+        ]
+      },
+      "default_path": "method1",
+      "misconceptions": [
+        {
+          "signal": "",
+          "keywords": [
+            "c = x",
+            "cost = x",
+            "same as his coins",
+            "equal to his coins"
+          ],
+          "response": "If the cost equals his coins, does Karim end with nothing? Follow the rounds and check."
+        }
+      ],
+      "contradiction_response": "You said two different things. Which one is it?",
+      "dont_know_response": "That's fine. Think about this question, then try the plan again.",
+      "off_topic_response": "Let's stay with this problem. How should the genie set the cost?",
+      "retry_response": "Use that idea and try the plan again: how should the genie set the cost?",
+      "concept_hints": [
+        {
+          "id": "K1",
+          "question": "With x coins and cost c, how many after three rounds?",
+          "understanding": "8x − 7c"
+        },
+        {
+          "id": "K2",
+          "question": "What should that be for the genie to take everything?",
+          "understanding": "0"
+        },
+        {
+          "id": "K3",
+          "question": "Solve 8x − 7c = 0 for c.",
+          "understanding": "c = 8x/7"
+        }
+      ],
+      "partial_prefix": "Good, {found} is right.",
+      "max_hints": 4,
+      "reveal": "Here is the plan: let x be the coins and c the cost; after 3 rounds Karim has 8x − 7c; make it 0 and solve for c.",
+      "solve_freely": true,
+      "solve_prompt": "Now solve it on your own, one step per line. I'll only stop you if something is wrong."
+    },
+    {
+      "id": "method1",
+      "type": "method",
+      "label": "Path A: Use Letters x and c",
+      "description": "8x − 7c = 0; c = 8x/7.",
+      "prompt": "Let the coins be x and the cost c.",
+      "accept": [
+        "Let the coins be x and the cost c."
+      ],
+      "hints": [],
+      "jev_description": "After 3 rounds 8x − 7c; 8x − 7c = 0; c = 8x/7; with 7 coins c = 8."
+    },
+    {
+      "id": "m1_s1",
+      "type": "step",
+      "label": "After Three Rounds",
+      "description": "8x − 7c",
+      "prompt": "Let Karim's coins be x and the cost per round c. How many coins after 3 rounds?",
+      "accept": [
+        "8x - 7c"
+      ],
+      "hints": [
+        "Each round: double, then pay c.",
+        "2x − c, then 4x − 3c, then …",
+        "8x − 7c"
+      ],
+      "identity_step": {
+        "value": "8*x - 7*c"
+      }
+    },
+    {
+      "id": "m1_s2",
+      "type": "step",
+      "label": "Nothing Left",
+      "description": "8x − 7c = 0",
+      "prompt": "The genie wants Karim to end with nothing. Write an equation.",
+      "accept": [
+        "8x - 7c = 0"
+      ],
+      "hints": [
+        "What should 8x − 7c be?",
+        "Nothing left means 0.",
+        "8x − 7c = 0"
+      ],
+      "identity_step": {
+        "equation": "8*x - 7*c"
+      }
+    },
+    {
+      "id": "m1_s3",
+      "type": "step",
+      "label": "Solve for c",
+      "description": "c = 8x/7",
+      "prompt": "Solve for the cost c.",
+      "accept": [
+        "c = 8x/7"
+      ],
+      "hints": [
+        "Move 7c to the other side.",
+        "Then divide by 7.",
+        "c = 8x/7"
+      ],
+      "identity_step": {
+        "equation": "8*x - 7*c",
+        "isolate": "c"
+      }
+    },
+    {
+      "id": "m1_s4",
+      "type": "step",
+      "label": "With 7 Coins",
+      "description": "c = 8 × 7/7 = 8",
+      "prompt": "In the story Karim had 7 coins. What cost takes them all?",
+      "accept": [
+        "c = 8"
+      ],
+      "hints": [
+        "Put x = 7.",
+        "8 × 7 ÷ 7 = ?",
+        "c = 8"
+      ],
+      "optional": true,
+      "identity_step": {
+        "contains_any": [
+          "c=8",
+          "8coins",
+          "=8"
+        ]
+      }
+    },
+    {
+      "id": "conclusion",
+      "type": "conclusion",
+      "label": "Final Answer",
+      "description": "The genie should set the cost per round to 8x/7 coins (8 coins if Karim starts with 7).",
+      "prompt": "So how should the genie set the cost?",
+      "accept": [
+        "the cost should be 8x/7",
+        "c = 8x/7",
+        "8x/7 coins per round"
+      ],
+      "hints": [
+        "Use the c you found.",
+        "Write it in terms of x.",
+        "c = 8x/7"
+      ],
+      "keywords": [
+        "8x/7|8/7"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "start",
+      "to": "given_extraction",
+      "label": "What Is Given"
+    },
+    {
+      "from": "given_extraction",
+      "to": "goal_extraction",
+      "label": "What We Need to Find"
+    },
+    {
+      "from": "goal_extraction",
+      "to": "method_choice",
+      "label": "Describe the Plan"
+    },
+    {
+      "from": "method_choice",
+      "to": "method1",
+      "label": "Path A: Use Letters x and c"
+    },
+    {
+      "from": "method1",
+      "to": "m1_s1",
+      "label": "After Three Rounds"
+    },
+    {
+      "from": "m1_s1",
+      "to": "m1_s2",
+      "label": "Nothing Left"
+    },
+    {
+      "from": "m1_s2",
+      "to": "m1_s3",
+      "label": "Solve for c"
+    },
+    {
+      "from": "m1_s3",
+      "to": "m1_s4",
+      "label": "With 7 Coins"
+    },
+    {
+      "from": "m1_s4",
+      "to": "conclusion",
+      "label": "Final Answer"
+    }
+  ]
+}
